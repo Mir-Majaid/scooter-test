@@ -191,6 +191,10 @@ h1.pg{font-size:34px;margin:6px 0 14px;font-weight:800}
 .glink{display:inline-block;margin-top:12px;border:0;background:none;color:var(--tintD);font:800 14px inherit;font-family:inherit;cursor:pointer}
 .gerr{color:#e5484d;font-weight:700;font-size:14px;margin:6px 2px}
 .macct{margin:22px 0 8px;padding:16px;border:2px solid var(--line);border-radius:16px;text-align:center}.macct small{display:block;color:var(--mute);font-weight:700}.macct b{display:block;margin:2px 0 4px;word-break:break-all}.macct .go{margin-top:10px}
+.toast{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(96px + env(safe-area-inset-bottom));z-index:80;width:fit-content;max-width:88vw;background:#3c3c3c;color:#fff;border-radius:14px;padding:12px 16px;font-weight:800;font-size:15px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:fixin .3s both}
+.ln.nope .lb{animation:shake .4s}
+.ln.lk .in{background:linear-gradient(160deg,#eef0f2,#cfd5da)!important}.ln.lk .num{color:#9aa3ab!important;text-shadow:none!important}
+.lkb{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:#fff;color:#9aa3ab;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15);z-index:3}.lkb svg{width:16px;height:16px}
 .seg{display:flex;gap:2px;background:light-dark(rgba(35,65,58,.08),rgba(160,200,185,.14));padding:2px;border-radius:10px;margin:0 0 16px}
 .seg button{flex:1;min-height:36px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
 .seg button.on{background:light-dark(#fff,#2c5248);box-shadow:0 3px 8px rgba(0,0,0,.12);font-weight:800}
@@ -537,6 +541,7 @@ function play(k){if(ST.snd===false)return;
   mk();if(!SND[k])return;const a=new Audio(SND[k]);a.volume=.5;a.play().catch(()=>{})}catch(e){}}
 const sOk=()=>{play('ok');hap()},sBad=()=>{play('bad');hap('bad')},sDone=()=>play('done');
 /* haptics: Android vibrate; iPhone (iOS 18+) hidden switch trick */
+let TT=0;function toast(m){let d=document.querySelector('.toast');if(!d){d=document.createElement('div');d.className='toast';document.body.appendChild(d)}d.textContent=m;clearTimeout(TT);TT=setTimeout(()=>d.remove(),2600)}
 function hapOnce(){try{if(typeof navigator.vibrate=='function'){navigator.vibrate(15);return}}catch(e){}
   try{const l=document.createElement('label');l.ariaHidden='true';l.style.display='none';const n=document.createElement('input');n.type='checkbox';n.setAttribute('switch','');l.appendChild(n);document.head.appendChild(l);l.click();document.head.removeChild(l)}catch(e){}}
 function hap(kind){if(kind==='bad'){try{if(navigator.vibrate&&navigator.vibrate([40,60,40]))return}catch(e){}hapOnce();setTimeout(hapOnce,130)}else hapOnce()}
@@ -548,7 +553,7 @@ function hzFill(){if(!HZON())return;
     const l=document.createElement('label');l.className='hz';l.setAttribute('aria-hidden','true');l.innerHTML='<input type="checkbox" switch tabindex="-1">';el.appendChild(l)})}
 let HZT=0;new MutationObserver(()=>{clearTimeout(HZT);HZT=setTimeout(hzFill,30)}).observe(document.documentElement,{childList:true,subtree:true});
 /* auto update: on the GitHub site, reload to the newest build when the app opens */
-const BUILD='b14';let VCt=0;
+const BUILD='b15';let VCt=0;
 function vcheck(){if(!/github\.io$/.test(location.hostname)||Date.now()-VCt<60000)return;VCt=Date.now();
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.b||j.b==BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('vcb')||''}catch(e){}if(tried==j.b)return;
@@ -599,7 +604,7 @@ function mapView(){
   let road=`M${pts[0][0]} ${pts[0][1]}`+rsegs.map(([a,c1,c2,b])=>` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${b[0]} ${b[1]}`).join('');
   const allDue=dueIn(Q());const dueSet=new Set(allDue.map(q=>q[0]));
   const nodes=L.slice(r0,r1).map((l,k)=>{const i=r0+k,nd=l.filter(q=>dueSet.has(q[0])).length;const [a,c]=LCOL[i%LCOL.length],best=b.best[i],dn=passed(i),on=i==cur&&!dn,y=ys(i),C=2*Math.PI*49;
-    return `<div class="ln ${dn?'done':on?'on':'later'} ${xs(i)<=CX?'lr':'ll'}" style="left:${xs(i)}%;top:${y}px;--c:${c}">${on?`<span class="sb">${best!=null?'CONTINUE':'START'}</span>`:''}<button class="lb" data-act="lesson" data-v="${i}" aria-label="Lesson ${i+1}">${on&&best?`<svg class="pr" viewBox="0 0 106 106"><circle cx="53" cy="53" r="49" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="6"/><circle cx="53" cy="53" r="49" fill="none" stroke="#ffc800" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*best/l.length} ${C}"/></svg>`:''}<span class="in" style="--k:${c};background:linear-gradient(160deg,${a},${c})"><b class="num">${i+1}</b></span>${on?'<span class="spk a">'+SPK+'</span><span class="spk b">'+SPK+'</span><span class="spk c">'+SPK+'</span>':''}${nd?`<span class="due" title="${nd} questions to review">${nd}</span>`:''}</button><span class="nl">${l[0][0]}–${l[l.length-1][0]}${best!=null?`<br><i>Best ${best}/${l.length}</i>`:''}</span></div>`}).join('');
+    return `<div class="ln ${dn?'done':on?'on':'later'} ${lessonOpen(i)?'':'lk'} ${xs(i)<=CX?'lr':'ll'}" style="left:${xs(i)}%;top:${y}px;--c:${c}">${on?`<span class="sb">${best!=null?'CONTINUE':'START'}</span>`:''}<button class="lb" data-act="lesson" data-v="${i}" aria-label="Lesson ${i+1}">${on&&best?`<svg class="pr" viewBox="0 0 106 106"><circle cx="53" cy="53" r="49" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="6"/><circle cx="53" cy="53" r="49" fill="none" stroke="#ffc800" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*best/l.length} ${C}"/></svg>`:''}<span class="in" style="--k:${c};background:linear-gradient(160deg,${a},${c})"><b class="num">${i+1}</b></span>${lessonOpen(i)?'':`<span class="lkb">${IC.lock}</span>`}${on?'<span class="spk a">'+SPK+'</span><span class="spk b">'+SPK+'</span><span class="spk c">'+SPK+'</span>':''}${nd?`<span class="due" title="${nd} questions to review">${nd}</span>`:''}</button><span class="nl">${l[0][0]}–${l[l.length-1][0]}${best!=null?`<br><i>Best ${best}/${l.length}</i>`:''}</span></div>`}).join('');
   const chests=[];for(let i=r0;i<r1;i++)if(i%5==4)chests.push(`<button class="ex2" data-act="review" data-v="${i-4}" style="left:${xs(i)>CX?Math.max(19,xs(i)-AMP-22):Math.min(86,xs(i)+AMP+22)}%;top:${ys(i)+130}px"><span>${IC.test}</span>Review ${i-3}–${i+1}</button>`);
   const decos=[];for(let i=r0;i<r1-1;i++){if(i%5==4)continue;const y=(ys(i)+ys(i+1))/2+46,rx=(xs(i)+xs(i+1))/2,left=rx>50,x=left?(i%2?9:14):(i%2?91:86),x2=left?x+13:x-13;
     decos.push(`<span class="deco" style="left:${x}%;top:${y-38}px">${DECO[i%DECO.length]}</span>`,`<span class="deco sm" style="left:${x2}%;top:${y+42}px">${DECO[(i*3+2)%DECO.length]}</span>`)}
@@ -640,7 +645,7 @@ function lessonView(){
   ${op?`<button class="go calm" data-act="stp" data-v="${cur}">${dn?'Take the test again':n?'Continue':'Start'}</button>`:`<button class="go calm" disabled>Locked</button><p class="muted" style="text-align:center;margin:10px 0 0;font-weight:700">Pass the Lesson ${i} test to open this lesson.</p>`}
   <p class="ph2">Practice this lesson</p><section class="part" style="--c:${c};margin-top:8px"><div>`+
   extra.map(([v,ic,t,em])=>`<button class="step" data-act="lsn" data-v="${v}"><span class="dot">${IC[ic]}</span><b>${t}</b><em>${em}</em>${CHEV}</button>`).join('')+`</div></section>
-  ${i<L.length-1?`<button class="go ghost" style="margin-top:16px;text-transform:none" data-act="lesson" data-v="${i+1}">Lesson ${i+2} ›</button>`:''}`;
+  ${i<L.length-1&&lessonOpen(i+1)?`<button class="go ghost" style="margin-top:16px;text-transform:none" data-act="lesson" data-v="${i+1}">Lesson ${i+2} ›</button>`:''}`;
 }
 function practiceView(){
   const b=B(),q=Q(),seen=Object.keys(b.seen).length,right=Object.values(b.seen).filter(v=>v===1).length,L=lessons(),pas=L.filter((_,i)=>passed(i)).length,pics=q.filter(x=>x[4]).length;
@@ -806,6 +811,7 @@ document.addEventListener('click',async e=>{
   if(a=='tab'){S.tab=v;if(v=='learn'&&S.view!='map')S.view='map';render();scrollTo(0,0)}
   else if(a=='map'){S.view='map';render()}
   else if(a=='sec'){S.sec=+v;render();scrollTo(0,0)}
+  else if(a=='lesson'&&!lessonOpen(+v)){let j=0;while(passed(j))j++;toast(`Lesson ${+v+1} is locked. Pass the Lesson ${j+1} test first.`);hap('bad');const el=t.closest('.ln');if(el){el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope')}}
   else if(a=='lesson'){S.tab='learn';S.view='lesson';S.lesson=+v;S.sec=+v>=20?1:0;render();scrollTo(0,0)}
   else if(a=='go-cur'&&GEO&&(GEO.cur<GEO.r0||GEO.cur>=GEO.r1)){S.sec=GEO.cur>=20?1:0;render()}
   else if(a=='go-cur'){const el=document.querySelector('.ln.on')||document.querySelector('.ln.later');el&&el.scrollIntoView({behavior:'smooth',block:'center'})}
