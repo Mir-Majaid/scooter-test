@@ -1,0 +1,36 @@
+# Scooter Test Lessons
+
+Study app for the Taiwan scooter (motorcycle) licence written test.
+Uses the 2026 English question bank from the Highway Bureau (806 questions, 41 lessons of 20).
+
+## Files
+
+| File | What it is |
+|---|---|
+| index.html | The whole app (screens, styles, code) |
+| bank2026.json | Questions and answers |
+| bank2026-img.json | Sign and picture images for the questions |
+| correct.mp3, wrong.mp3, finished.mp3, completed.mp3, click.mp3 | Sound effects |
+| manifest.json, icon-*.png | Lets the phone install it as an app with the Bao icon |
+| sw.js | Lets the app open without internet after the first visit |
+
+## Put it online with GitHub Pages (free)
+
+1. On GitHub, create a new **public** repository, for example `scooter-test`.
+2. Upload all files in this folder to it (Add file → Upload files), or clone it to your PC and push.
+3. In the repository: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main, folder: / (root) → Save**.
+4. After a minute the app is live at `https://YOUR-USERNAME.github.io/scooter-test/`.
+
+## Install on iPhone
+
+Open the link in **Safari** → Share button → **Add to Home Screen** → Add.
+It opens full screen with its own icon, like a normal app.
+
+## Updating
+
+Change the files on your PC, then commit and push. GitHub Pages updates in about a minute.
+Open the app once with internet and it picks up the new version.
+Your progress (lessons, mistakes, stars, reviews) stays saved on the phone between updates.
+
+## Auto update
+When you push a new version, also change the number in `version.json` (for example `{"b":"b2"}`) to match `BUILD` at the top of the script in `index.html`. The app on your phone then reloads itself to the new version when you open it.
