@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Scooter Test Lessons</title>
+<title>Scooter Test</title>
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Scooter Test">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Scooter">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
@@ -184,6 +184,13 @@ h1.pg{font-size:34px;margin:6px 0 14px;font-weight:800}
 .wl img{flex:none;width:64px;height:64px;object-fit:contain;border-radius:8px;background:#fff}
 .wl .m{flex:1;font-size:15px;font-weight:700;line-height:1.3}
 .wl .m small{display:block;color:var(--mute);font-size:12px;font-weight:700}
+#gate{position:fixed;inset:0;z-index:70;background:linear-gradient(180deg,#eafbe0,#fff 70%);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.gbox{width:min(380px,100%);text-align:center}.gbox svg.bao{width:110px;height:102px}.gbox h2{margin:6px 0 2px;font-size:26px;font-weight:900}.gbox .go{width:100%;margin-top:8px}.gbox .muted{margin:4px 0}
+.syi{display:block;width:100%;box-sizing:border-box;padding:12px 14px;margin:6px 0;border:2px solid var(--line);border-radius:12px;background:#fff;color:inherit;font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;outline:0}.syi:focus{border-color:var(--g)}
+.pwrap{position:relative}.pwrap .syi{padding-right:48px}.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center}.eye svg{width:22px;height:22px}
+.glink{display:inline-block;margin-top:12px;border:0;background:none;color:var(--tintD);font:800 14px inherit;font-family:inherit;cursor:pointer}
+.gerr{color:#e5484d;font-weight:700;font-size:14px;margin:6px 2px}
+.macct{margin:22px 0 8px;padding:16px;border:2px solid var(--line);border-radius:16px;text-align:center}.macct small{display:block;color:var(--mute);font-weight:700}.macct b{display:block;margin:2px 0 4px;word-break:break-all}.macct .go{margin-top:10px}
 .seg{display:flex;gap:2px;background:light-dark(rgba(35,65,58,.08),rgba(160,200,185,.14));padding:2px;border-radius:10px;margin:0 0 16px}
 .seg button{flex:1;min-height:36px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
 .seg button.on{background:light-dark(#fff,#2c5248);box-shadow:0 3px 8px rgba(0,0,0,.12);font-weight:800}
@@ -363,7 +370,90 @@ const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Stri
 const today=()=>ds(new Date());
 let ST={};try{ST=JSON.parse(localStorage.getItem('scooterTW')||'{}')}catch(e){}
 ST.days=ST.days||[];ST.snd=true;
-const save=()=>{try{localStorage.setItem('scooterTW',JSON.stringify(ST))}catch(e){}};
+function save(){ST.ts=Date.now();try{localStorage.setItem('scooterTW',JSON.stringify(ST))}catch(e){}try{syLater()}catch(e){}}
+
+/* ---------- accounts and cloud sync (same Supabase accounts as the Chinese app; own table) ---------- */
+const SBU='https://nslbjomuacdllcgoaket.supabase.co',SBK='sb_publishable_LMRsJ8HHhfp5801Nf3ClUQ_dCoC5CGw',SBT='scooter_progress';
+const PREV=!/github\.io$/.test(location.hostname);   /* Claude preview: no login */
+let SY={};try{SY=JSON.parse(localStorage.getItem('scsb')||'{}')}catch(e){}
+const sySave=()=>{try{localStorage.setItem('scsb',JSON.stringify(SY))}catch(e){}};
+const jwt=t=>{try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))}catch(e){return {}}};
+const AUTHLINK=(()=>{try{const h=new URLSearchParams(location.hash.replace(/^#/,''));if(h.get('access_token')){const o={at:h.get('access_token'),rt:h.get('refresh_token'),type:h.get('type')||''};history.replaceState(null,'',location.pathname+location.search);return o}if(h.get('error_description')){const o={err:h.get('error_description')};history.replaceState(null,'',location.pathname+location.search);return o}}catch(e){}return null})();
+if(AUTHLINK&&AUTHLINK.at){const p=jwt(AUTHLINK.at);SY.at=AUTHLINK.at;SY.rt=AUTHLINK.rt;SY.uid=p.sub;SY.em=p.email||SY.em;sySave()}
+let SYm='',SYtm=0,SYrun=null,SYref=null;
+function syReq(path,o){o=o||{};const h=Object.assign({apikey:SBK,'Content-Type':'application/json'},o.h||{});if(!o.noauth&&SY.at)h.Authorization='Bearer '+SY.at;return fetch(SBU+path,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined})}
+function syTok(j){SY.at=j.access_token;SY.rt=j.refresh_token;if(j.user){SY.uid=j.user.id;SY.em=j.user.email||SY.em}sySave()}
+function syRefresh(){if(SYref)return SYref;SYref=(async()=>{try{const r=await syReq('/auth/v1/token?grant_type=refresh_token',{m:'POST',b:{refresh_token:SY.rt},noauth:1});if(!r.ok){if(r.status==400||r.status==401||r.status==403){SY.rt='';SY.at='';sySave()}return false}syTok(await r.json());return true}catch(e){return false}finally{SYref=null}})();return SYref}
+async function syApi(path,o){let r=await syReq(path,o);if(r.status==401&&SY.rt&&await syRefresh())r=await syReq(path,o);return r}
+/* merge two progress copies: best scores and steps go up, lists join (used only once, when old local progress meets the account) */
+function syMg(a,b){if(a==null)return b;if(b==null)return a;
+  if(Array.isArray(a)&&Array.isArray(b))return a.concat(b).every(x=>x===null||typeof x!='object')?[...new Set([...a,...b])].sort((x,y)=>x>y?1:-1):a;
+  if(typeof a=='number'&&typeof b=='number')return Math.max(a,b);
+  if(typeof a=='object'&&typeof b=='object'){const r={};for(const q of new Set([...Object.keys(a),...Object.keys(b)]))r[q]=syMg(a[q],b[q]);return r}
+  return a}
+function setST(n){ST=n;ST.days=ST.days||[];ST.snd=ST.snd!==false;try{localStorage.setItem('scooterTW',JSON.stringify(ST))}catch(e){}}
+async function syNow(){
+  if(!SY.rt||!SY.uid)return;if(SYrun)return SYrun;
+  SYrun=(async()=>{try{
+    const r=await syApi(`/rest/v1/${SBT}?select=data&user_id=eq.${SY.uid}`);
+    if(!r.ok){SYm=r.status==401?'Signed out. Please log in again.':r.status==404?'Cloud table not set up yet.':'Sync problem ('+r.status+')';return}
+    const rows=await r.json(),rem=rows[0]&&rows[0].data;let changed=false;
+    if(ST.owner&&ST.owner!==SY.uid){setST({owner:SY.uid});changed=true}           /* another person's progress on this phone: start clean */
+    if(rem&&typeof rem=='object'&&Object.keys(rem).length){
+      if(!ST.owner){setST(Object.assign(syMg(ST,rem),{owner:SY.uid,ts:Date.now()}));changed=true}   /* first login on this phone: keep both */
+      else if((rem.ts||0)>(ST.ts||0)){setST(Object.assign(rem,{owner:SY.uid}));changed=true}         /* newer on another device */
+    }else if(!ST.owner){ST.owner=SY.uid;ST.ts=Date.now();setST(ST)}
+    if(changed&&!(X&&$('#ses').innerHTML)&&!(F&&$('#ses').innerHTML))render();
+    if(!rem||(ST.ts||0)>(rem.ts||0)){const w=await syApi(`/rest/v1/${SBT}`,{m:'POST',h:{Prefer:'resolution=merge-duplicates,return=minimal'},b:{user_id:SY.uid,email:SY.em||null,data:ST,updated_at:new Date().toISOString()}});
+      SYm=w.ok?'':w.status==404?'Cloud table not set up yet.':'Sync problem ('+w.status+')'}else SYm='';
+    if(!SYm){SY.last=Date.now();sySave()}
+  }catch(e){SYm='Offline. Will sync later.'}finally{SYrun=null}})();return SYrun}
+function syLater(){if(!SY.rt)return;clearTimeout(SYtm);SYtm=setTimeout(syNow,3000)}
+document.addEventListener('visibilitychange',()=>{if(SY.rt&&document.visibilityState=='visible')syNow();else if(SY.rt&&document.visibilityState=='hidden'){clearTimeout(SYtm);syNow()}});
+const HOME_URL=()=>location.origin+location.pathname;
+const NETMSG='Cannot reach the server. Check your internet and try again.';
+function syErr(m){m=String(m||'');return /invalid login/i.test(m)?'Wrong email or password. New here? Tap Create account.':/rate limit|too many/i.test(m)?'Too many emails were sent. Please wait an hour and try again.':/not confirmed/i.test(m)?'Please open the confirmation link in your email first.':/already registered|already exists/i.test(m)?'This email already has an account. Tap Log in.':m}
+async function syAuth(kind,em,pw){try{const r=await syReq(kind=='up'?'/auth/v1/signup?redirect_to='+encodeURIComponent(HOME_URL()):'/auth/v1/token?grant_type=password',{m:'POST',b:{email:em,password:pw},noauth:1});const j=await r.json();
+  if(!r.ok)return syErr(j.msg||j.error_description||j.message||'Failed');if(!j.access_token)return 'CONFIRM';syTok(j);await syNow();return ''}catch(e){return NETMSG}}
+async function syRecover(em){try{const r=await syReq('/auth/v1/recover?redirect_to='+encodeURIComponent(HOME_URL()),{m:'POST',b:{email:em},noauth:1});if(r.ok)return '';const j=await r.json().catch(()=>({}));return /rate limit|too many/i.test(j.msg||j.error_description||j.message||'')||r.status==429?syErr('rate limit'):'Could not send the email ('+r.status+').'}catch(e){return NETMSG}}
+async function syNewPw(pw){try{const r=await syApi('/auth/v1/user',{m:'PUT',b:{password:pw}});if(!r.ok){const j=await r.json().catch(()=>({}));return j.msg||j.error_description||'Could not change the password ('+r.status+').'}return ''}catch(e){return NETMSG}}
+/* login screen */
+let GT={m:'in',err:'',busy:false,em:'',pw:'',show:false};
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',EYEX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.1A10.6 10.6 0 0 1 12 5c6.5 0 10.5 7 10.5 7a17 17 0 0 1-3.2 4M6.6 6.6C3.4 8.6 1.5 12 1.5 12s4 7 10.5 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+function gkeep(){const e=document.getElementById('gem'),p=document.getElementById('gpw');if(e)GT.em=e.value;if(p)GT.pw=p.value}
+function gateHTML(){const m=GT.m;
+  const pwbox=(ph,ac)=>`<div class="pwrap"><input id="gpw" class="syi" autocapitalize="none" autocorrect="off" spellcheck="false" type="${GT.show?'text':'password'}" autocomplete="${ac}" placeholder="${ph}" value="${esc(GT.pw)}"><button class="eye" data-act="geye" aria-label="${GT.show?'Hide password':'Show password'}">${GT.show?EYEX:EYE}</button></div>`;
+  const msg=GT.err?`<p class="gerr">${esc(GT.err)}</p>`:'';const em=`<input id="gem" class="syi" type="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="email" placeholder="Email" value="${esc(GT.em||SY.draft||'')}">`;
+  let body;
+  if(m=='sent')body=`<h2>Check your email</h2><p class="muted">We sent a link to <b>${esc(GT.em)}</b>. Open it on this phone to ${GT.why=='reset'?'set a new password':'activate your account'}, and the app will open and log you in.</p><button class="go ghost" data-act="gtab" data-v="in">Back to log in</button>`;
+  else if(m=='forgot')body=`<h2>Forgot password</h2><p class="muted">Enter your email and we'll send you a link to set a new password.</p>${em}${msg}<button class="go" data-act="gforgot" ${GT.busy?'disabled':''}>${GT.busy?'Please wait…':'Send reset link'}</button><button class="glink" data-act="gtab" data-v="in">← Back to log in</button>`;
+  else if(m=='newpw')body=`<h2>Set a new password</h2><p class="muted">For ${esc(SY.em||'')}</p>${pwbox('New password (6+ characters)','new-password')}${msg}<button class="go" data-act="gnewpw" ${GT.busy?'disabled':''}>${GT.busy?'Please wait…':'Save password'}</button>`;
+  else body=`<h2>Welcome!</h2><p class="muted">Log in to keep your own progress on every device.</p>
+  <div class="seg" style="margin:12px 0 8px"><button class="${m=='in'?'on':''}" data-act="gtab" data-v="in">Log in</button><button class="${m=='up'?'on':''}" data-act="gtab" data-v="up">Create account</button></div>
+  ${em}${pwbox('Password (6+ characters)',m=='up'?'new-password':'current-password')}${msg}
+  <button class="go" data-act="gsub" ${GT.busy?'disabled':''}>${GT.busy?'Please wait…':m=='up'?'Create account':'Log in'}</button>
+  ${m=='in'?`<button class="glink" data-act="gtab" data-v="forgot">Forgot password?</button>`:''}`;
+  return `<div class="gbox">${bao(m=='sent'?'think':'cheer')}${body}</div>`}
+function gateShow(){let g=document.getElementById('gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}g.innerHTML=gateHTML()}
+function gateHide(){const g=document.getElementById('gate');if(g)g.remove()}
+async function gateSubmit(){gkeep();const em=GT.em.trim(),pw=GT.pw;SY.draft=em;sySave();
+  if(!em||pw.length<6){GT.err='Enter your email and a password of at least 6 characters.';gateShow();return}
+  GT.busy=true;GT.err='';gateShow();const r=await syAuth(GT.m,em,pw);GT.busy=false;
+  if(r=='CONFIRM'){GT.m='sent';GT.why='confirm';GT.pw='';gateShow();return}
+  if(!SY.rt){GT.err=r||'Could not log in.';gateShow();return}
+  GT.pw='';gateHide();render();scrollTo(0,0)}
+async function gateForgot(){gkeep();const em=GT.em.trim();if(!em){GT.err='Enter your email.';gateShow();return}GT.busy=true;GT.err='';gateShow();const r=await syRecover(em);GT.busy=false;if(r){GT.err=r;gateShow();return}GT.m='sent';GT.why='reset';gateShow()}
+async function gateNewPw(){gkeep();if(GT.pw.length<6){GT.err='Use at least 6 characters.';gateShow();return}GT.busy=true;GT.err='';gateShow();const r=await syNewPw(GT.pw);GT.busy=false;if(r){GT.err=r;gateShow();return}GT.pw='';gateHide();render()}
+function syOut(){clearTimeout(SYtm);const d=SY.em||'';SY={draft:d};sySave();setST({});GT={m:'in',err:'',busy:false,em:d,pw:'',show:false};S.tab='learn';S.view='map';render();gateShow()}
+document.addEventListener('click',e=>{const t=e.target.closest('#gate [data-act]');if(!t)return;const a=t.dataset.act;
+  if(a=='gtab'){gkeep();GT.m=t.dataset.v;GT.err='';gateShow()}else if(a=='geye'){gkeep();GT.show=!GT.show;gateShow()}
+  else if(a=='gsub')gateSubmit();else if(a=='gforgot')gateForgot();else if(a=='gnewpw')gateNewPw()},true);
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&document.getElementById('gate')){e.preventDefault();e.stopPropagation();const b=document.querySelector('#gate .go:not(.ghost)');b&&b.click()}},true);
+function gateStart(){if(PREV)return;
+  if(AUTHLINK&&AUTHLINK.type=='recovery'&&SY.rt){GT.m='newpw';gateShow();return}
+  if(AUTHLINK&&AUTHLINK.err&&!SY.rt){GT.err='That email link has expired or was already used. Please log in, or ask for a new link.';gateShow();return}
+  if(!SY.rt){gateShow();return}
+  syNow()}
 const S={bank:BANKS.find(b=>b.id===ST.bank)||BANKS[0],tab:'learn',view:'map',lesson:0,signF:''};
 const B=()=>{const b=ST[S.bank.id]||(ST[S.bank.id]={best:{},seen:{},wrong:[]});b.fix=b.fix||{};b.star=b.star||[];if(!b.srs){b.srs={};for(const k in b.seen)b.srs[k]=[b.seen[k]?1:0,today()]}return b};
 const data={},imgs={};
@@ -457,7 +547,7 @@ function hzFill(){if(!HZON())return;
     const l=document.createElement('label');l.className='hz';l.setAttribute('aria-hidden','true');l.innerHTML='<input type="checkbox" switch tabindex="-1">';el.appendChild(l)})}
 let HZT=0;new MutationObserver(()=>{clearTimeout(HZT);HZT=setTimeout(hzFill,30)}).observe(document.documentElement,{childList:true,subtree:true});
 /* auto update: on the GitHub site, reload to the newest build when the app opens */
-const BUILD='b11';let VCt=0;
+const BUILD='b12';let VCt=0;
 function vcheck(){if(!/github\.io$/.test(location.hostname)||Date.now()-VCt<60000)return;VCt=Date.now();
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.b||j.b==BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('vcb')||''}catch(e){}if(tried==j.b)return;
@@ -557,7 +647,8 @@ function practiceView(){
   const A=[['review','review',`Daily review · ${nd}`,nd?'Old questions due today':'Nothing due today','#ff9600',nd],['wrong','heart',`Mistakes · ${b.wrong.length}`,'Stay until you remove them','#ff5a5a',b.wrong.length],['starred','star',`Starred · ${ns}`,'Quiz your starred ones','#ffc800',ns],['starcards','cards','Starred cards','Flashcards of starred','#ce82ff',ns],['mock','clock','Mock test','50 random, pass 43','#1cb0f6',1],['signs','sign','Signs quiz',`20 of ${pics} pictures`,'#ff4b4b',pics],['rand','dice','Random 20','From the whole bank','#58cc02',1],['unseen','test','New questions',`${q.length-seen} not answered yet`,'#2fbf8a',q.length-seen]];
   return `<h1 class="pg">Practice</h1><div class="acts">${A.map(([v,ic,t,s,c,ok])=>`<button class="act b3" data-act="pr" data-v="${v}" ${ok?'':'disabled'}><span class="dot" style="background:${c}">${IC[ic]}</span>${t}<small>${s}</small></button>`).join('')}</div>
   <p class="gh">${esc(S.bank.name)} progress</p><div class="grp"><div class="recs"><div><b>${pas}/${L.length}</b><small>Lessons</small></div><div><b>${seen}</b><small>Answered</small></div><div><b>${seen?Math.round(right/seen*100):0}%</b><small>Correct</small></div><div><b>${streak()}</b><small>Day streak</small></div></div></div>
-  <div class="next">${bao('think','idle')}<div class="bub"><small>Real test</small><b>50 questions, you need 85% (43 right) to pass.</b></div></div>`;
+  <div class="next">${bao('think','idle')}<div class="bub"><small>Real test</small><b>50 questions, you need 85% (43 right) to pass.</b></div></div>
+  ${PREV?'':SY.rt?`<div class="macct"><small>Logged in as</small><b>${esc(SY.em||'')}</b><small>${SYm?esc(SYm):SY.last?'Progress saved to your account':'Saving…'}</small><button class="go ghost" data-act="syout">Log out</button></div>`:''}`;
 }
 function signsView(){
   const q=Q().filter(x=>x[4]);
@@ -755,6 +846,7 @@ document.addEventListener('click',async e=>{
   else if(a=='cnext'){if(F.i<F.qs.length-1){F.i++;F.flip=false;showCard()}else{if(F.step!=null)stepDone(F.lesson,F.step);F=null;$('#ses').innerHTML='';render()}}
   else if(a=='cprev'&&F.i>0){F.i--;F.flip=false;showCard()}
   else if(a=='cclose'){F=null;$('#ses').innerHTML='';render()}
+  else if(a=='syout')syOut();
   else if(a=='snd'){ST.snd=!ST.snd;save();render()}
 });
 document.addEventListener('keydown',e=>{
@@ -764,6 +856,7 @@ document.addEventListener('keydown',e=>{
 let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(S.tab=='learn'&&S.view=='map'&&!$('#ses').innerHTML)render()},200)});
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 window.__ready=true;
+gateStart();
 load(S.bank).then(()=>{render()}).catch(()=>{$('#app').innerHTML='<p class="loading">Could not load the questions. Please reload.</p>'});
 }
 </script>
