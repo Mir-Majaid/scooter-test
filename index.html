@@ -372,11 +372,12 @@ let ST={};try{ST=JSON.parse(localStorage.getItem('scooterTW')||'{}')}catch(e){}
 ST.days=ST.days||[];ST.snd=true;
 function save(){ST.ts=Date.now();try{localStorage.setItem('scooterTW',JSON.stringify(ST))}catch(e){}try{syLater()}catch(e){}}
 
-/* ---------- accounts and cloud sync (same Supabase accounts as the Chinese app; own table) ---------- */
-const SBU='https://nslbjomuacdllcgoaket.supabase.co',SBK='sb_publishable_LMRsJ8HHhfp5801Nf3ClUQ_dCoC5CGw',SBT='scooter_progress';
+/* ---------- accounts and cloud sync (own Supabase project, separate from the Chinese app) ---------- */
+const SBU='https://cnagbplmwnusgymskhpm.supabase.co',SBK='sb_publishable_0y4RkE_VtcHMxv-PJAHTHA_QFmZHDnC',SBT='scooter_progress';
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude preview: no login */
-let SY={};try{SY=JSON.parse(localStorage.getItem('scsb')||'{}')}catch(e){}
-const sySave=()=>{try{localStorage.setItem('scsb',JSON.stringify(SY))}catch(e){}};
+let SY={};try{SY=JSON.parse(localStorage.getItem('scsb2')||'{}')}catch(e){}
+try{if(localStorage.getItem('scsb')){localStorage.removeItem('scsb');if(ST.owner){delete ST.owner;localStorage.setItem('scooterTW',JSON.stringify(ST))}}}catch(e){}  /* old shared-login session: keep progress, log in again */
+const sySave=()=>{try{localStorage.setItem('scsb2',JSON.stringify(SY))}catch(e){}};
 const jwt=t=>{try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))}catch(e){return {}}};
 const AUTHLINK=(()=>{try{const h=new URLSearchParams(location.hash.replace(/^#/,''));if(h.get('access_token')){const o={at:h.get('access_token'),rt:h.get('refresh_token'),type:h.get('type')||''};history.replaceState(null,'',location.pathname+location.search);return o}if(h.get('error_description')){const o={err:h.get('error_description')};history.replaceState(null,'',location.pathname+location.search);return o}}catch(e){}return null})();
 if(AUTHLINK&&AUTHLINK.at){const p=jwt(AUTHLINK.at);SY.at=AUTHLINK.at;SY.rt=AUTHLINK.rt;SY.uid=p.sub;SY.em=p.email||SY.em;sySave()}
@@ -414,7 +415,7 @@ const HOME_URL=()=>location.origin+location.pathname;
 const NETMSG='Cannot reach the server. Check your internet and try again.';
 function syErr(m){m=String(m||'');return /invalid login/i.test(m)?'Wrong email or password. New here? Tap Create account.':/rate limit|too many/i.test(m)?'Too many emails were sent. Please wait an hour and try again.':/not confirmed/i.test(m)?'Please open the confirmation link in your email first.':/already registered|already exists/i.test(m)?'This email already has an account. Tap Log in.':m}
 async function syAuth(kind,em,pw){try{const r=await syReq(kind=='up'?'/auth/v1/signup?redirect_to='+encodeURIComponent(HOME_URL()):'/auth/v1/token?grant_type=password',{m:'POST',b:{email:em,password:pw},noauth:1});const j=await r.json();
-  if(!r.ok)return syErr(j.msg||j.error_description||j.message||'Failed');if(!j.access_token)return 'CONFIRM';syTok(j);await syNow();return ''}catch(e){return NETMSG}}
+  if(!r.ok)return syErr(j.msg||j.error_description||j.message||'Failed');const ids=(j.user||j).identities;if(kind=='up'&&!j.access_token&&Array.isArray(ids)&&!ids.length)return 'This email already has an account. Tap Log in and use your password.';if(!j.access_token)return 'CONFIRM';syTok(j);await syNow();return ''}catch(e){return NETMSG}}
 async function syRecover(em){try{const r=await syReq('/auth/v1/recover?redirect_to='+encodeURIComponent(HOME_URL()),{m:'POST',b:{email:em},noauth:1});if(r.ok)return '';const j=await r.json().catch(()=>({}));return /rate limit|too many/i.test(j.msg||j.error_description||j.message||'')||r.status==429?syErr('rate limit'):'Could not send the email ('+r.status+').'}catch(e){return NETMSG}}
 async function syNewPw(pw){try{const r=await syApi('/auth/v1/user',{m:'PUT',b:{password:pw}});if(!r.ok){const j=await r.json().catch(()=>({}));return j.msg||j.error_description||'Could not change the password ('+r.status+').'}return ''}catch(e){return NETMSG}}
 /* login screen */
@@ -547,7 +548,7 @@ function hzFill(){if(!HZON())return;
     const l=document.createElement('label');l.className='hz';l.setAttribute('aria-hidden','true');l.innerHTML='<input type="checkbox" switch tabindex="-1">';el.appendChild(l)})}
 let HZT=0;new MutationObserver(()=>{clearTimeout(HZT);HZT=setTimeout(hzFill,30)}).observe(document.documentElement,{childList:true,subtree:true});
 /* auto update: on the GitHub site, reload to the newest build when the app opens */
-const BUILD='b12';let VCt=0;
+const BUILD='b14';let VCt=0;
 function vcheck(){if(!/github\.io$/.test(location.hostname)||Date.now()-VCt<60000)return;VCt=Date.now();
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.b||j.b==BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('vcb')||''}catch(e){}if(tried==j.b)return;
