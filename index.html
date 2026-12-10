@@ -109,7 +109,7 @@ svg.pr{position:absolute;inset:-7px;width:106px;height:106px;transform:rotate(-9
 .deco{position:absolute;width:54px;height:58px;margin:-29px 0 0 -27px;z-index:0;pointer-events:none}
 .deco svg{width:100%;height:100%;display:block}
 .deco.sm{width:40px;height:43px;margin:-21px 0 0 -20px}
-.scoot{position:absolute;left:0;top:0;z-index:1;width:30px;height:48px;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.scoot{position:absolute;left:0;top:0;z-index:1;width:42px;height:67px;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
 .scoot svg{width:100%;height:100%;display:block}
 .mhead{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:5;display:flex;gap:10px;align-items:center;margin:-16px -16px 0;padding:12px 16px 10px;background:light-dark(rgba(255,255,255,.92),rgba(22,48,42,.92));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .mhead .secs{flex:1 1 auto;width:100%;margin:0}
@@ -582,7 +582,7 @@ function hzFill(){if(!HZON())return;
     const l=document.createElement('label');l.className='hz';l.setAttribute('aria-hidden','true');l.innerHTML='<input type="checkbox" switch tabindex="-1">';el.appendChild(l)})}
 let HZT=0;new MutationObserver(()=>{clearTimeout(HZT);HZT=setTimeout(hzFill,30)}).observe(document.documentElement,{childList:true,subtree:true});
 /* auto update: on the GitHub site, reload to the newest build when the app opens */
-const BUILD='b23';let VCt=0;
+const BUILD='b24';let VCt=0;
 function vcheck(){if(!/github\.io$/.test(location.hostname)||Date.now()-VCt<60000)return;VCt=Date.now();
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.b||j.b==BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('vcb')||''}catch(e){}if(tried==j.b)return;
