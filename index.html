@@ -630,7 +630,7 @@ function hzFill(){if(!HZON())return;
     const l=document.createElement('label');l.className='hz';l.setAttribute('aria-hidden','true');l.innerHTML='<input type="checkbox" switch tabindex="-1">';el.appendChild(l)})}
 let HZT=0;new MutationObserver(()=>{clearTimeout(HZT);HZT=setTimeout(hzFill,30)}).observe(document.documentElement,{childList:true,subtree:true});
 /* auto update: on the GitHub site, reload to the newest build when the app opens */
-const BUILD='b36';let VCt=0;
+const BUILD='b37';let VCt=0;
 function vcheck(){if(!/github\.io$/.test(location.hostname)||Date.now()-VCt<60000)return;VCt=Date.now();
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.b||j.b==BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('vcb')||''}catch(e){}if(tried==j.b)return;
@@ -751,9 +751,10 @@ function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==S.tab));
   document.body.classList.toggle('home',S.tab=='learn'&&S.view=='map');
   $('#sk').textContent=streak();$('#mk').textContent=B().wrong.length;
+  const fresh=!document.querySelector('.map')||CEN;
   const v=S.tab=='practice'?practiceView():S.tab=='signs'?signsView():S.view=='lesson'?lessonView():mapView();
   $('#app').innerHTML=v;
-  if(S.tab=='learn'&&S.view=='map')requestAnimationFrame(drive);
+  if(S.tab=='learn'&&S.view=='map')requestAnimationFrame(()=>{if(fresh){centerMap();setTimeout(()=>{if(scrollY<5)centerMap()},350)}drive()});
   const sf=$('#sf');if(sf)sf.oninput=()=>{S.signF=sf.value;const p=sf.selectionStart;render();const n=$('#sf');n.focus();n.setSelectionRange(p,p)};
 }
 
@@ -763,6 +764,18 @@ const SCOOT=`<svg viewBox="0 0 40 64" aria-hidden="true"><rect x="16.5" y="1" wi
 <rect x="5" y="15" width="30" height="3.6" rx="1.8" fill="#2f2f2f"/><rect x="3" y="14" width="6" height="5.6" rx="2.6" fill="#555"/><rect x="31" y="14" width="6" height="5.6" rx="2.6" fill="#555"/>
 <ellipse cx="20" cy="34" rx="12" ry="7" fill="#ffe9c2" stroke="#e8c48c" stroke-width="1.5"/><path d="M9 32 6 20M31 32l3-12" stroke="#f2c98a" stroke-width="4.5" stroke-linecap="round"/>
 <circle cx="20" cy="31" r="8.5" fill="#58cc02"/><path d="M14 27a8 8 0 0 1 10-4" stroke="#b6f07a" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="14.5" y="23" width="11" height="3" rx="1.5" fill="#46a302"/></svg>`;
+let CEN=true;try{history.scrollRestoration='manual'}catch(e){}
+// scroll so the previous lesson and the current one sit together in the middle of the visible area
+function centerMap(smooth){
+  const m=document.querySelector('.map');if(!m||!GEO)return;const {cur,r0,r1}=GEO;CEN=false;
+  if(cur<r0||cur>=r1){scrollTo(0,0);return}
+  const L=m.querySelectorAll('.ln'),el=L[cur-r0];if(!el)return;
+  const c=e=>{const r=e.getBoundingClientRect();return r.top+r.height/2};
+  const y=cur>r0?(c(el)+c(L[cur-r0-1]))/2:c(el);
+  const t=document.querySelector('.top'),b=document.querySelector('.tabs');
+  const vt=t?t.getBoundingClientRect().bottom:0,vb=b?b.getBoundingClientRect().top:innerHeight;
+  scrollTo({top:Math.max(0,scrollY+y-(vt+vb)/2),behavior:smooth?'smooth':'auto'})
+}
 function drive(){
   const m=document.querySelector('.map');if(!m||!GEO)return;
   m.querySelectorAll('.scoot').forEach(e=>e.remove());
@@ -775,7 +788,6 @@ function drive(){
   const tan=u=>{const j=at(u);return [PL[j][0]-PL[j-1][0],PL[j][1]-PL[j-1][1]]};
   const sc=document.createElement('div');sc.className='scoot';sc.innerHTML=SCOOT;m.appendChild(sc);
   const el=m.querySelectorAll('.ln')[cur-r0];
-  if(el){const r=el.getBoundingClientRect();if(r.top<170||r.bottom>innerHeight-150)scrollTo({top:scrollY+r.top-innerHeight/2+20})}
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,T=3800;let t0=null;
   const frame=ts=>{if(!sc.isConnected)return;t0=t0??ts;const t=Math.min(1,(ts-t0)/T),u=u0+(1-u0)*ease(t),[x,y]=pt(u),[dx,dy]=tan(Math.min(.999,Math.max(.001,u)));
     sc.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${Math.atan2(dy,dx)*180/Math.PI+90}deg)`;
@@ -919,11 +931,11 @@ document.addEventListener('click',async e=>{
   const a=t.dataset.act,v=t.dataset.v,b=B();
   if(a=='tab'){S.tab=v;if(v=='learn'&&S.view!='map')S.view='map';render();scrollTo(0,0)}
   else if(a=='map'){S.view='map';render()}
-  else if(a=='sec'){S.sec=+v;render();scrollTo(0,0)}
+  else if(a=='sec'){S.sec=+v;CEN=true;render();scrollTo(0,0)}
   else if(a=='lesson'&&!lessonOpen(+v)){let j=0;while(passed(j))j++;toast(`Lesson ${+v+1} is locked. Pass the Lesson ${j+1} test first.`);hap('bad');const el=t.closest('.ln');if(el){el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope')}}
   else if(a=='lesson'){S.tab='learn';S.view='lesson';S.lesson=+v;S.sec=+v>=20?1:0;render();scrollTo(0,0)}
-  else if(a=='go-cur'&&GEO&&(GEO.cur<GEO.r0||GEO.cur>=GEO.r1)){S.sec=GEO.cur>=20?1:0;render()}
-  else if(a=='go-cur'){const el=document.querySelector('.ln.on')||document.querySelector('.ln.later');el&&el.scrollIntoView({behavior:'smooth',block:'center'})}
+  else if(a=='go-cur'&&GEO&&(GEO.cur<GEO.r0||GEO.cur>=GEO.r1)){S.sec=GEO.cur>=20?1:0;CEN=true;render()}
+  else if(a=='go-cur'){centerMap(true)}
   else if(a=='lsn'){const l=lessons()[S.lesson];
     if(v=='quiz')start(l,`Lesson ${S.lesson+1}`,{lesson:S.lesson});
     else if(v=='cards')cards(l,`Lesson ${S.lesson+1}`);
