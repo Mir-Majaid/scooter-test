@@ -1,12 +1,41 @@
-// Works offline: always tries the internet first (so your pushed updates show up),
-// and falls back to the saved copy when there is no connection.
-const CACHE = 'scooter-test-v1';
-const FILES = ['./', 'index.html', 'bank2026.json', 'bank2026-img.json', 'manifest.json',
-  'correct.mp3', 'wrong.mp3', 'finished.mp3', 'completed.mp3', 'click.mp3', 'bao3d.js', 'bao-ride.webp', 'bao-go.webp', 'bao-win.webp', 'icon-192.png', 'icon-180.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+// Makes the app work offline and open fast.
+//  page:      internet first, but after 3 seconds (or offline) the saved copy
+//  questions: saved per build (?b68), so a page always gets the questions that belong to it
+//  pictures, sounds, font: saved copy at once, refreshed quietly in the background
+const V = 'b68', APP = 'scooter-app', MEDIA = 'scooter-media';
+const DATA = ['bank2026.json', 'hazard2026.json', 'signs2026.json'].map(f => f + '?' + V);
+const FILES = ["bao-cup.webp", "bao-fix.webp", "bao-go.webp", "bao-hi.webp", "bao-no.webp", "bao-ok.webp", "bao-ride.webp", "bao-think.webp", "bao-win.webp", "bao-yes.webp", "click.mp3", "completed.mp3", "correct.mp3", "finished.mp3", "guide-airway.webp", "guide-ambulance.webp", "guide-ballroad.webp", "guide-bleeding-leg.webp", "guide-bleeding.webp", "guide-brakes.webp", "guide-cabd.webp", "guide-cargo.webp", "guide-check3.webp", "guide-cpr.webp", "guide-crosswalk.webp", "guide-curve.webp", "guide-flash.webp", "guide-gap.webp", "guide-heimlich.webp", "guide-lanes.webp", "guide-leftright.webp", "guide-lowbeam.webp", "guide-mainroad.webp", "guide-merge.webp", "guide-nopass.webp", "guide-oncoming.webp", "guide-pass.webp", "guide-posture.webp", "guide-rail.webp", "guide-rail36.webp", "guide-recovery2.webp", "guide-redstop.webp", "guide-roundabout.webp", "guide-samelane.webp", "guide-sidegap.webp", "guide-signal30.webp", "guide-slope.webp", "guide-stopdist.webp", "guide-tenm.webp", "guide-truckblind.webp", "guide-turnstraight.webp", "guide-twostage.webp", "nunito.woff2", "wrong.mp3", "bao3d.js", "manifest.json", "icon-192.png", "icon-180.png", "icon-32.png"];
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => {
+  const a = await caches.open(APP), m = await caches.open(MEDIA);
+  const get = async (c, f, o) => { const r = await fetch(f, o); if (!r.ok) throw new Error(f); await c.put(f, r); };
+  await Promise.all([get(a, './', { cache: 'reload' }), ...DATA.map(async f => { if (!await a.match(f)) await get(a, f, { cache: 'reload' }); })]);
+  await Promise.all(FILES.map(async f => { if (!await m.match(f)) await get(m, f).catch(() => {}); }));
+})()); });
+self.addEventListener('activate', e => { e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith('scooter') && k !== APP && k !== MEDIA) await caches.delete(k);
+  const a = await caches.open(APP);
+  for (const r of await a.keys()) { const s = new URL(r.url).search; if (s && s !== '?' + V) await a.delete(r); }
+  await self.clients.claim();
+})()); });
+async function page(q) {
+  const a = await caches.open(APP), old = await a.match('./');
+  const net = fetch(q).then(r => { if (r.ok) a.put('./', r.clone()).catch(() => {}); return r; });
+  if (!old) return net;
+  return Promise.race([net.then(r => r.ok ? r : old, () => old), new Promise(r => setTimeout(() => r(old), 3000))]);
+}
+async function data(q) {
+  const a = await caches.open(APP), hit = await a.match(q); if (hit) return hit;
+  try { const r = await fetch(q); if (r.ok) a.put(q, r.clone()).catch(() => {}); return r; }
+  catch (x) { const o = await a.match(q, { ignoreSearch: true }); if (o) return o; throw x; }
+}
+async function media(e, q) {
+  const m = await caches.open(MEDIA), hit = await m.match(q);
+  const net = fetch(q).then(r => { if (r.status === 200) m.put(q, r.clone()).catch(() => {}); return r; });
+  if (!hit) return net;
+  e.waitUntil(net.catch(() => {})); return hit;
+}
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; })
-    .catch(() => caches.match(e.request).then(r => r || caches.match('index.html'))));
+  const q = e.request, u = new URL(q.url);
+  if (q.method !== 'GET' || u.origin !== location.origin || q.headers.has('range') || u.pathname.endsWith('version.json')) return;
+  e.respondWith(q.mode === 'navigate' ? page(q) : u.search ? data(q) : media(e, q));
 });
