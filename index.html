@@ -505,7 +505,7 @@ function gateHTML(){const m=GT.m;
   const msg=GT.err?`<p class="gerr">${esc(GT.err)}</p>`:'';const em=`<input id="gem" class="syi" type="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="email" placeholder="Email" value="${esc(GT.em||SY.draft||'')}">`;
   let body;
   if(m=='sent')body=`<h2>Check your email</h2><p class="muted">We sent a link to <b>${esc(GT.em)}</b>. Open it on this phone to ${GT.why=='reset'?'set a new password':'activate your account'}, and the app will open and log you in.</p><button class="go ghost" data-act="gtab" data-v="in">Back to log in</button>`;
-  else if(m=='forgot')body=`<h2>Forgot password</h2><p class="muted">Enter your email and we'll send you a link to set a new password.</p>${em}${msg}<button class="go" data-act="gforgot" ${GT.busy?'disabled':''}>${GT.busy?'Please wait…':'Send reset link'}</button><button class="glink" data-act="gtab" data-v="in">← Back to log in</button>`;
+  else if(m=='forgot')body=`<h2>Forgot password</h2><p class="muted">Enter your email and we'll send you a link to set a new password.</p>${em}${msg}${GT.noacc?`<button class="go" data-act="gtab" data-v="up">Create an account</button>`:''}<button class="${GT.noacc?'go ghost':'go'}" data-act="gforgot" ${GT.busy?'disabled':''}>${GT.busy?'Please wait…':'Send reset link'}</button><button class="glink" data-act="gtab" data-v="in">← Back to log in</button>`;
   else if(m=='newpw')body=`<h2>Set a new password</h2><p class="muted">For ${esc(SY.em||'')}</p>${pwbox('New password (6+ characters)','new-password')}${msg}<button class="go" data-act="gnewpw" ${GT.busy?'disabled':''}>${GT.busy?'Please wait…':'Save password'}</button>`;
   else body=`<h2>Welcome!</h2><p class="muted">Log in to keep your own progress on every device.</p>
   <div class="seg" style="margin:12px 0 8px"><button class="${m=='in'?'on':''}" data-act="gtab" data-v="in">Log in</button><button class="${m=='up'?'on':''}" data-act="gtab" data-v="up">Create account</button></div>
@@ -521,11 +521,11 @@ async function gateSubmit(){gkeep();const em=GT.em.trim(),pw=GT.pw;SY.draft=em;s
   if(r=='CONFIRM'){GT.m='sent';GT.why='confirm';GT.pw='';gateShow();return}
   if(!SY.rt){GT.err=r||'Could not log in.';gateShow();return}
   GT.pw='';gateHide();render();scrollTo(0,0)}
-async function gateForgot(){gkeep();const em=GT.em.trim();if(!em){GT.err='Enter your email.';gateShow();return}GT.busy=true;GT.err='';gateShow();const r=await syRecover(em);GT.busy=false;if(r){GT.err=r;gateShow();return}GT.m='sent';GT.why='reset';gateShow()}
+async function gateForgot(){gkeep();const em=GT.em.trim();if(!em){GT.err='Enter your email.';gateShow();return}GT.busy=true;GT.err='';GT.noacc=false;gateShow();let ex=true;try{const q=await syReq('/rest/v1/rpc/email_exists',{m:'POST',b:{check_email:em},noauth:true});if(q.ok)ex=(await q.json())!==false}catch(e){}if(!ex){GT.busy=false;GT.noacc=true;GT.err='There is no account with this email.';gateShow();return}const r=await syRecover(em);GT.busy=false;if(r){GT.err=r;gateShow();return}GT.m='sent';GT.why='reset';gateShow()}
 async function gateNewPw(){gkeep();if(GT.pw.length<6){GT.err='Use at least 6 characters.';gateShow();return}GT.busy=true;GT.err='';gateShow();const r=await syNewPw(GT.pw);GT.busy=false;if(r){GT.err=r;gateShow();return}GT.pw='';gateHide();render()}
 function syOut(){clearTimeout(SYtm);const d=SY.em||'';SY={draft:d};sySave();setST({});GT={m:'in',err:'',busy:false,em:d,pw:'',show:false};S.tab='learn';S.view='map';render();gateShow()}
 document.addEventListener('click',e=>{const t=e.target.closest('#gate [data-act]');if(!t)return;const a=t.dataset.act;
-  if(a=='gtab'){gkeep();GT.m=t.dataset.v;GT.err='';gateShow()}else if(a=='geye'){gkeep();GT.show=!GT.show;gateShow()}
+  if(a=='gtab'){gkeep();GT.m=t.dataset.v;GT.err='';GT.noacc=false;gateShow()}else if(a=='geye'){gkeep();GT.show=!GT.show;gateShow()}
   else if(a=='gsub')gateSubmit();else if(a=='gforgot')gateForgot();else if(a=='gnewpw')gateNewPw()},true);
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&document.getElementById('gate')){e.preventDefault();e.stopPropagation();const b=document.querySelector('#gate .go:not(.ghost)');b&&b.click()}},true);
 /* ---------- menu (like the Chinese app) ---------- */
@@ -638,7 +638,7 @@ function hzFill(){if(!HZON())return;
     const l=document.createElement('label');l.className='hz';l.setAttribute('aria-hidden','true');l.innerHTML='<input type="checkbox" switch tabindex="-1">';el.appendChild(l)})}
 let HZT=0;new MutationObserver(()=>{clearTimeout(HZT);HZT=setTimeout(hzFill,30)}).observe(document.documentElement,{childList:true,subtree:true});
 /* auto update: on the GitHub site, reload to the newest build when the app opens */
-const BUILD='b59';let VCt=0;
+const BUILD='b60';let VCt=0;
 function vcheck(){if(!/github\.io$/.test(location.hostname)||Date.now()-VCt<60000)return;VCt=Date.now();
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.b||j.b==BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('vcb')||''}catch(e){}if(tried==j.b)return;
