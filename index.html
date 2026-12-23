@@ -307,6 +307,7 @@ svg.bao.boing{animation:boing .6s cubic-bezier(.3,1.6,.5,1)!important}
 .heart{position:fixed;z-index:60;pointer-events:none;font-size:22px;animation:heart 1s ease-out forwards}
 @keyframes heart{0%{opacity:0;transform:translateY(0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1.2)}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+.funw.g3{width:min(100vw,460px);margin:-6px 0 0}.bao3d{display:block;width:100%;height:auto}.stk .fixb{animation:bubin .6s cubic-bezier(.2,1.5,.4,1) both;transform-origin:50% 100%}@keyframes bubin{from{opacity:0;transform:translateY(14px) scale(.82)}to{opacity:1;transform:none}}
 .funw{width:min(300px,78vw);margin-top:2px}.funw svg{display:block;width:100%;height:auto;overflow:visible}
 .fun .dancer,.fun .spinner,.fun .shd,.fun .hat,.fun .aL,.fun .aR,.fun .face,.fun .sparks path,.fun .puff circle,.fun .keyring,.fun .baton{transform-box:view-box}
 .fun .dancer{transform-origin:120px 262px;animation:dnc .4s cubic-bezier(.3,0,.4,1) infinite alternate}
@@ -356,7 +357,7 @@ svg.bao.boing{animation:boing .6s cubic-bezier(.3,1.6,.5,1)!important}
 .v-police .bglow{transform-box:fill-box;transform-origin:center;animation:bgl .3s ease-in-out infinite alternate}@keyframes bgl{from{opacity:.5;transform:scale(.85)}to{opacity:1;transform:scale(1.1)}}
 @media(prefers-reduced-motion:reduce){.fun *{animation:none!important}}
 .fixv{display:flex;flex-direction:column;align-items:center;padding-top:9vh;gap:26px}
-.fixb{position:relative;max-width:300px;padding:18px 22px;border:2px solid var(--line);border-radius:20px;font-size:21px;font-weight:800;line-height:1.35;text-align:left;background:#fff;animation:fixin .5s cubic-bezier(.34,1.5,.6,1) both}
+.fixb{position:relative;max-width:300px;padding:18px 22px;border:2px solid var(--line);border-radius:20px;font-size:21px;font-weight:800;line-height:1.35;text-align:left;background:light-dark(#fff,#22313a);animation:fixin .5s cubic-bezier(.34,1.5,.6,1) both}
 .fixb::after{content:"";position:absolute;left:50%;bottom:-11px;width:18px;height:18px;margin-left:-9px;background:inherit;border:2px solid var(--line);border-top:0;border-left:0;transform:rotate(45deg)}
 .fixm{position:relative;animation:fixin .5s .12s cubic-bezier(.34,1.5,.6,1) both}
 .fixm svg.bao{width:130px;height:121px}
@@ -638,7 +639,7 @@ function hzFill(){if(!HZON())return;
     const l=document.createElement('label');l.className='hz';l.setAttribute('aria-hidden','true');l.innerHTML='<input type="checkbox" switch tabindex="-1">';el.appendChild(l)})}
 let HZT=0;new MutationObserver(()=>{clearTimeout(HZT);HZT=setTimeout(hzFill,30)}).observe(document.documentElement,{childList:true,subtree:true});
 /* auto update: on the GitHub site, reload to the newest build when the app opens */
-const BUILD='b60';let VCt=0;
+const BUILD='b62';let VCt=0;
 function vcheck(){if(!/github\.io$/.test(location.hostname)||Date.now()-VCt<60000)return;VCt=Date.now();
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.b||j.b==BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('vcb')||''}catch(e){}if(tried==j.b)return;
@@ -821,7 +822,7 @@ function confetti(){const fx=document.getElementById('fx');if(!fx||matchMedia('(
 
 /* ---------- session ---------- */
 let X=null;
-function start(qs,title,opt={}){
+function start(qs,title,opt={}){load3d();
   if(!qs.length)return;
   X={qs,title,queue:qs.map((_,i)=>i),first:{},ok:new Set(),sel:null,fb:null,combo:0,hist:[],back:null,pw:0,anim:'',repeat:opt.repeat!==false,lesson:opt.lesson,mock:opt.mock,step:opt.step};
   showQ(true);
@@ -880,10 +881,10 @@ const MOTIV=['Don’t worry! Mistakes help you remember.','You’ll get it next 
 let CHT=0;
 function showCheer(c){
   const show=c.m=='cheer'?trafficScene(X.combo):`<div class="fixm">${bao(c.m,'')}</div>`;
-  $('#ses').innerHTML=`<div class="ses" data-act="cheergo"><div class="wrap sh"><button class="x" data-act="quit" aria-label="Close">${IC.cross}</button><span style="flex:1"></span></div><div class="sbody"><div class="fixv"><div class="fixb">${c.t}</div>${show}</div></div></div>`;
-  if(c.m=='cheer'){play('done');const r=document.querySelector('.funw');if(X.combo<5){r&&spin3d(r)}else{r&&spin3d(r,2230,750,1)}}
+  $('#ses').innerHTML=`<div class="ses" data-act="cheergo"><div class="wrap sh"><button class="x" data-act="quit" aria-label="Close">${IC.cross}</button><span style="flex:1"></span></div><div class="sbody"><div class="fixv ${c.m=='cheer'?'stk':''}"><div class="fixb">${c.t}</div>${show}</div></div></div>`;
+  if(c.m=='cheer'){play('done');const r=document.querySelector('.funw');if(r&&!bao3d(r,X.combo)){if(X.combo<5)spin3d(r);else spin3d(r,2230,750,1)}}
   X.cheerLong=c.m=='cheer';
-  clearTimeout(CHT);CHT=setTimeout(()=>{if(X&&document.querySelector('[data-act=cheergo]'))showQ(true)},X&&X.cheerLong?3800:2800);
+  clearTimeout(CHT);CHT=setTimeout(()=>{if(X&&document.querySelector('[data-act=cheergo]'))showQ(true)},X&&X.cheerLong?(B3==2?4300:3800):2800);
 }
 /* streak celebration on a white screen, like Duolingo: Bao dances and shows off a scooter-world trick
    3 in a row: tosses and spins his helmet · 5: twirls his scooter key · 8 and more: traffic police whistle and spinning baton */
@@ -904,6 +905,10 @@ function spin3d(root,A=650,D=1300,TURNS=2){const q=c=>root.querySelector(c);if(!
     if(s<-.02){if(oL.parentNode!==bk)bk.appendChild(oL)}else if(oL.parentNode===bk)dn.insertBefore(oL,lAnchor);
     if(e<A+D+60)requestAnimationFrame(frame);else{[sp,fc,hl,tl,oR,oL,gog].forEach(x=>{x.style.transform='';x.style.opacity=''});if(!held)hatHome.insertBefore(hat,hatNext);if(oR.parentNode===bk)dn.appendChild(oR);if(oL.parentNode===bk)dn.insertBefore(oL,lAnchor)}}
   requestAnimationFrame(frame)}
+/* real 3D Bao on his scooter (bao3d.js, three.js inside): 3 = brake stand, 5 = wheelie, 8+ = big jump. Loaded quietly when a quiz starts; the drawn SVG Bao stays as the backup */
+let B3=0;
+function load3d(){if(B3)return;B3=1;const s=document.createElement('script');s.src='bao3d.js';s.async=true;s.onload=()=>{const go=()=>{try{BAO3D.warm();B3=2}catch(e){B3=3}};window.requestIdleCallback?requestIdleCallback(go,{timeout:2500}):setTimeout(go,600)};s.onerror=()=>{B3=0;s.remove()};document.head.appendChild(s)}
+function bao3d(el,n){if(B3!=2)return false;const old=el.innerHTML;try{el.innerHTML='';el.classList.add('g3');BAO3D.play(el,n>=8?'jump':n>=5?'wheelie':'brake');return true}catch(e){B3=3;el.classList.remove('g3');el.innerHTML=old;return false}}
 function trafficScene(n){const v=n>=8?'police':n>=5?'keys':'helmet';return `<div class="funw v-${v}">${FUN}</div>`}
 function confettiSmall(){try{confetti()}catch(e){}}
 function showFix(){
