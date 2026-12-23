@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid var(--selB);outline-offset:2px}
 .ib.off{color:var(--mute)}
 .stat{flex:none;display:flex;align-items:center;gap:5px;font-weight:900;font-size:17px;border:0;background:none;min-height:44px;cursor:default}
 .stat svg{width:26px;height:26px}
-.stat.f{color:#e5a800}.stat.r{color:var(--noD)}
+.stat.f{color:#e5a800}.stat.r{color:var(--noD);font-family:inherit;cursor:pointer;padding:0 10px;margin-left:-6px;border-radius:14px;transition:transform .12s,background .12s}.stat.r:active{transform:scale(.93);background:var(--soft)}.stat.r:focus-visible{outline:3px solid var(--no);outline-offset:1px}
 .grow{flex:1}
 .bchip{border:2px solid var(--line);border-bottom-width:3px;background:var(--card);border-radius:12px;padding:5px 10px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
 main.wrap{padding-top:16px;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
@@ -53,7 +53,7 @@ main.wrap{padding-top:16px;padding-bottom:calc(110px + env(safe-area-inset-botto
 <div class="top"><div class="wrap">
   <button class="ib hb" data-act="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <span class="stat f" title="Day streak"><svg viewBox="0 0 24 24"><path d="M12 1.5c1.2 4.2 6.5 6.4 6.5 12.6a6.5 6.5 0 0 1-13 0c0-3.3 2-5.4 3.2-6.4.1 2.2 1 3.3 2.1 3.4-.2-3.3-.8-6.6 1.2-9.6z" fill="#ffc800"/><path d="M12 11c.6 2 3 3 3 5.6a3 3 0 0 1-6 0c0-1.6 1-2.6 1.6-3 .1 1 .6 1.5 1 1.5-.1-1.5-.3-2.8.4-4.1z" fill="#ffe08a"/></svg><span id="sk">0</span></span>
-  <span class="stat r" title="Mistakes to review"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" fill="#ff5a5a"/></svg><span id="mk">0</span></span>
+  <button class="stat r" data-act="pr" data-v="wrong" aria-label="Practise your mistakes"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" fill="#ff5a5a"/></svg><span id="mk">0</span></button>
   <span class="grow"></span>
 </div></div>
 
@@ -170,6 +170,14 @@ h1.pg{font-size:34px;margin:6px 0 14px;font-weight:800}
 .tl b{font-size:21px;font-weight:900;line-height:1.1}.tl small{font-size:14px;font-weight:700;color:var(--mute)}
 .lt3.n3 .tl{grid-template-columns:1fr;justify-items:start;row-gap:2px}.lt3.n3 .tl .ic{grid-row:auto;margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){.lh img{animation:none}}
+.mkc{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,22,18,.45);animation:mkf .22s both}
+.mkc-b{position:relative;width:min(480px,calc(100% - 24px));margin-bottom:calc(12px + env(safe-area-inset-bottom));padding:92px 20px 12px;border-radius:30px;background:light-dark(#fff,#1a352e);text-align:center;animation:mku .42s cubic-bezier(.2,1.15,.35,1) both}
+.mkc-b img{position:absolute;left:50%;top:-74px;height:158px;width:auto;transform:translateX(-50%);user-select:none;-webkit-user-drag:none}
+.mkc-b h2{margin:0;font-size:25px;font-weight:900;line-height:1.15}.mkc-b p{margin:8px auto 18px;max-width:30ch;font-size:16px;font-weight:600;line-height:1.4;color:var(--mute);text-wrap:balance}
+.mkc-b .go1{display:block;width:100%;min-height:54px;border:0;border-radius:17px;background:#d93a3a;color:#fff;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #a82828}.mkc-b .go1:active{transform:translateY(4px);box-shadow:none}
+.mkc-b .no1{display:block;width:100%;min-height:48px;margin-top:8px;border:0;background:none;color:var(--mute);font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.mkc-b button:focus-visible{outline:3px solid light-dark(#14241f,#fff);outline-offset:2px}
+@keyframes mkf{from{opacity:0}}@keyframes mku{from{transform:translateY(60%)}}
 .part{border-radius:18px;margin-top:14px;overflow:hidden;background:var(--card);border:2px solid var(--line);border-bottom-width:4px}
 .art{position:relative;height:112px}
 .art>svg.scene{position:absolute;inset:0;width:100%;height:100%}
@@ -556,7 +564,7 @@ async function gateSubmit(){gkeep();const em=GT.em.trim(),pw=GT.pw;SY.draft=em;s
   GT.busy=true;GT.err='';gateShow();const r=await syAuth(GT.m,em,pw);GT.busy=false;
   if(r=='CONFIRM'){GT.m='sent';GT.why='confirm';GT.pw='';gateShow();return}
   if(!SY.rt){GT.err=r||'Could not log in.';gateShow();return}
-  GT.pw='';gateHide();render();scrollTo(0,0)}
+  GT.pw='';gateHide();render();scrollTo(0,0);mkCard()}
 async function gateForgot(){gkeep();const em=GT.em.trim();if(!em){GT.err='Enter your email.';gateShow();return}GT.busy=true;GT.err='';GT.noacc=false;gateShow();let ex=true;try{const q=await syReq('/rest/v1/rpc/email_exists',{m:'POST',b:{check_email:em},noauth:true});if(q.ok)ex=(await q.json())!==false}catch(e){}if(!ex){GT.busy=false;GT.noacc=true;GT.err='There is no account with this email.';gateShow();return}const r=await syRecover(em);GT.busy=false;if(r){GT.err=r;gateShow();return}GT.m='sent';GT.why='reset';gateShow()}
 async function gateNewPw(){gkeep();if(GT.pw.length<6){GT.err='Use at least 6 characters.';gateShow();return}GT.busy=true;GT.err='';gateShow();const r=await syNewPw(GT.pw);GT.busy=false;if(r){GT.err=r;gateShow();return}GT.pw='';gateHide();render()}
 function syOut(){clearTimeout(SYtm);const d=SY.em||'';SY={draft:d};sySave();setST({});GT={m:'in',err:'',busy:false,em:d,pw:'',show:false};S.tab='learn';S.view='map';render();gateShow()}
@@ -674,7 +682,7 @@ function hzFill(){if(!HZON())return;
     const l=document.createElement('label');l.className='hz';l.setAttribute('aria-hidden','true');l.innerHTML='<input type="checkbox" switch tabindex="-1">';el.appendChild(l)})}
 let HZT=0;new MutationObserver(()=>{clearTimeout(HZT);HZT=setTimeout(hzFill,30)}).observe(document.documentElement,{childList:true,subtree:true});
 /* auto update: on the GitHub site, reload to the newest build when the app opens */
-const BUILD='b64';let VCt=0;
+const BUILD='b65';let VCt=0;
 function vcheck(){if(!/github\.io$/.test(location.hostname)||Date.now()-VCt<60000)return;VCt=Date.now();
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.b||j.b==BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('vcb')||''}catch(e){}if(tried==j.b)return;
@@ -874,7 +882,7 @@ function showQ(enter){
   const fb=X.fb,anim=X.anim;X.anim='';
   const pct=done/n*100,cls=(X.combo>=3?'hot ':'')+(pct>=100?'done ':'')+anim;
   $('#ses').innerHTML=`<div class="ses ${enter?'enter':''}"><div class="wrap sh"><button class="x" data-act="quit" aria-label="Close">${IC.cross}</button><button class="x" data-act="qback" ${X.hist.length?'':'disabled'} aria-label="Previous question">${BACK}</button>${pbarHTML(pct,cls)}${X.combo>=3?`<span class="combo">${X.combo} in a row</span>`:`<span class="cnt">${Math.min(done+1,n)}/${n}</span>`}</div>
-  <div class="sbody"><div class="wrap"><div class="qtop">${again?'<span class="tag" style="color:var(--noD)">Previous mistake</span>':`<span class="tag">Question ${q[0]}</span>`}${mkBtn(q[0])}${aidBtn(q[0])}${starBtn(q[0])}</div>
+  <div class="sbody"><div class="wrap"><div class="qtop">${again?'<span class="tag" style="color:var(--noD)">Previous mistake</span>':`<span class="tag" style="white-space:nowrap">${X.title=='Mistakes'?'Q':'Question '}${q[0]}</span>`}${mkBtn(q[0])}${aidBtn(q[0])}${starBtn(q[0])}</div>
   <p class="qh">${esc(stem(q))}</p>${img(q[4],'qimg')}
   <div class="opts">${q[3].map((o,k)=>{let c='';if(fb){if(k+1===q[1])c='ok';else if(k+1===X.sel)c='bad'}else if(X.sel===k+1)c='sel';if(c&&!anim&&fb)c+=' still';return `<button class="opt b3 ${c}" data-act="pick" data-v="${k+1}" ${fb?'disabled':''}><span class="k">${k+1}</span><span>${esc(tidy(o))}</span></button>`}).join('')}</div>${aid(q[0])}</div></div>
   ${fb?`<div class="foot fb ${fb}"><div class="fbao ${fb=='ok'?'up':'sad'}">${bao(fb=='ok'?'cheer':'sad')}${fb=='ok'?'<i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i>':''}</div><div class="wrap"><div class="fh"><span class="ico">${fb=='ok'?IC.check:IC.cross}</span><div><b>${fb=='ok'?(X.praise||'Nice!'):'Correct answer:'}</b>${fb=='ok'?(X.note?`<span>${X.note}</span>`:''):`<span>(${q[1]}) ${esc(tidy(q[3][q[1]-1]))}</span>`}</div></div><button class="go" data-act="cont">Continue</button></div></div>`:
@@ -980,6 +988,24 @@ function showCard(enter){
   <div class="dnav"><button class="rb" data-act="cprev" ${F.i?'':'disabled'} aria-label="Previous">${BACK}</button><button class="flipb" data-act="flip">${F.flip?'Hide answer':'Show answer'}</button><button class="rb" data-act="cnext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div></div>`;
 }
 
+/* once a day, when the app opens: a card that offers the saved mistakes not practised yet today (oldest first, 10 at most) */
+let MKQ=null;
+const mkPick=()=>{const b=B(),t=today(),w=new Set(b.wrong),d=no=>b.srs[no]?dayN(b.srs[no][1]):0;
+  return Q().filter(q=>w.has(q[0])&&(PREV||!b.srs[q[0]]||b.srs[q[0]][1]!==t)).sort((x,y)=>d(x[0])-d(y[0])).slice(0,10)};
+const mkSeen=()=>{if(PREV)return false;try{return localStorage.getItem('scMk')===today()}catch(e){return false}};
+function mkClose(){const c=document.querySelector('.mkc');if(c)c.remove();try{localStorage.setItem('scMk',today())}catch(e){}}
+async function mkCard(){
+  if(MKQ)return;MKQ=1;
+  try{await Promise.race([SYrun||0,new Promise(r=>setTimeout(r,4000))]);await new Promise(r=>setTimeout(r,900));
+    if(mkSeen()||document.querySelector('.mkc,#gate')||MN.open||S.tab!='learn'||S.view!='map'||$('#ses').innerHTML||document.visibilityState!='visible')return;
+    const p=mkPick(),n=B().wrong.length,k=p.length;if(!k)return;
+    const d=document.createElement('div');d.className='mkc';d.dataset.act='mkno';
+    d.innerHTML=`<div class="mkc-b" role="dialog" aria-modal="true" aria-labelledby="mkh" data-act="mkbox"><img src="bao-ride.webp" alt="" draggable="false"><h2 id="mkh">Review your mistakes</h2><p>${n==1?'You have 1 saved mistake. Try it again now.':k<n?`You have ${n} saved. Let’s do ${k} now.`:`You have ${n} saved. Let’s go through them now.`}</p><button class="go1" data-act="mkgo">${k==1?'Start 1 question':`Start ${k} questions`}</button><button class="no1" data-act="mkno">Not now</button></div>`;
+    document.body.appendChild(d);d.querySelector('.go1').focus({preventScroll:true,focusVisible:false});
+  }catch(e){}finally{MKQ=null}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')mkCard()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&document.querySelector('.mkc'))mkClose()});
+
 /* events */
 document.addEventListener('click',async e=>{
   if(e.target.matches&&e.target.matches('label.hz'))return;
@@ -1001,7 +1027,7 @@ document.addEventListener('click',async e=>{
   else if(a=='review'){const L=lessons(),qs=L.slice(+v,+v+5).flat(),w=qs.filter(q=>b.wrong.includes(q[0]));start(w.length>=5?w:shuf(qs).slice(0,20),`Review ${+v+1}–${+v+5}`)}
   else if(a=='pr'){const q=Q();
     if(v=='mock')start(shuf(q).slice(0,50),'Mock test',{repeat:false,mock:true});
-    else if(v=='wrong'){const s=new Set(b.wrong);start(q.filter(x=>s.has(x[0])),'Mistakes')}
+    else if(v=='wrong'){if(!b.wrong.length)toast('No mistakes saved yet');const s=new Set(b.wrong);start(q.filter(x=>s.has(x[0])),'Mistakes')}
     else if(v=='signs')start(shuf(q.filter(x=>x[4])).slice(0,20),'Signs quiz');
     else if(v=='rand')start(shuf(q).slice(0,20),'Random 20');
     else if(v=='cards')cards(shuf(q).slice(0,20),'Flashcards');
@@ -1030,6 +1056,8 @@ document.addEventListener('click',async e=>{
   else if(a=='cnext'){if(F.i<F.qs.length-1){F.i++;F.flip=false;showCard()}else{if(F.step!=null)stepDone(F.lesson,F.step);F=null;$('#ses').innerHTML='';render()}}
   else if(a=='cprev'&&F.i>0){F.i--;F.flip=false;showCard()}
   else if(a=='cclose'){F=null;$('#ses').innerHTML='';render()}
+  else if(a=='mkno')mkClose();
+  else if(a=='mkgo'){const p=mkPick();mkClose();start(p,'Mistakes')}
   else if(a=='menu')menuToggle();
   else if(a=='syout'){MN.open=false;menuShow();syOut()}
   else if(a=='revlock'){toast(`Pass Lessons ${+v+1}–${+v+5} to open this review`);hap('bad');t.classList.remove('nope');void t.offsetWidth;t.classList.add('nope')}
@@ -1045,7 +1073,7 @@ let rzT;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 window.__ready=true;
 gateStart();
-load(S.bank).then(()=>{render()}).catch(()=>{$('#app').innerHTML='<p class="loading">Could not load the questions. Please reload.</p>'});
+load(S.bank).then(()=>{render();mkCard()}).catch(()=>{$('#app').innerHTML='<p class="loading">Could not load the questions. Please reload.</p>'});
 }
 </script>
 </body>
