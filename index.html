@@ -729,6 +729,28 @@ a.vid{-webkit-touch-callout:default}
 .face.l2::after{bottom:-21px}
 .face.more::after{opacity:1}
 @media(max-height:620px){.face.front{padding:18px 18px 16px}.face.front::after{margin:-46px -18px 0;bottom:-17px}.face .hint{display:none}.face .qh.fq{font-size:20px;margin:4px 0 6px}.face.l1 .qh.fq{font-size:18px}.face.l2 .qh.fq{font-size:16.5px}.fopts{gap:4px}.face.front .qimg{max-height:104px}}
+/* the official video above the question; it stays in view while the answers scroll */
+.vw{position:sticky;top:-6px;z-index:3;margin:0 0 12px;padding:4px 0 6px;background:var(--bg)}
+.vb{position:relative;overflow:hidden;border-radius:16px;background:#0b0f12;aspect-ratio:16/9;max-height:min(38vh,300px);margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vb video{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.vbig{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.28);transition:opacity .15s}
+.vbig svg{width:58px;height:58px;padding:14px;border-radius:50%;background:rgba(0,0,0,.6);box-sizing:border-box}
+.vb.on .vbig{opacity:0}
+.vbig b{font-size:15px;line-height:1.4;text-align:center;padding:12px;font-weight:800}
+.vb.err .vbig{background:rgba(0,0,0,.72)}
+.vp{position:absolute;left:0;bottom:0;height:4px;width:0;background:#ff8a00;transition:width .25s linear}
+.vf{position:absolute;right:8px;bottom:16px;width:40px;height:40px;border:0;border-radius:12px;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;padding:0}
+.vf svg{width:22px;height:22px}
+.vb:fullscreen{max-height:none;border-radius:0;width:100vw;height:100vh;aspect-ratio:auto}
+.vsrc{margin:14px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.vsrc a{color:inherit;text-decoration:underline;padding:8px 2px}
+.face .vw{position:relative;margin:0 0 8px;background:none;flex:none}
+.face .vb{max-height:none}
+@media(max-height:620px){.vb{max-height:27vh}.qw .vw{margin-bottom:8px}}
+.vf.vs{right:54px}
+.vs .a{display:none}
+.vs.on .a{display:inline}
+.vs.on .m{display:none}
 </style>
 </head>
 <body>
@@ -768,7 +790,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b68';
+const BUILD='b70';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1211,12 +1233,32 @@ function dropQ(no,from){const b=B(),k=from=='unstar'?'star':'wrong',i=b[k].index
 /* ---------- quiz ----------
    X = the running quiz: qs questions, queue what is still to ask, first = right at the first try?, hist = what was chosen */
 let X=null,CHT=0;
-const paint=h=>{$('#ses').innerHTML=h;guard()};
+const paint=h=>{vstop();$('#ses').innerHTML=h;guard();vinit()};
 const starBtn=no=>{const on=B().star.includes(no);return `<button class="star ${on?'on':''}" data-act="star" data-v="${no}" aria-pressed="${on}" aria-label="${on?'Remove star':'Star this question'}">${IC.star}</button>`};
 const mkBtn=no=>{if(!X||X.kind!='wrong')return '';if(B().wrong.includes(no))return `<button class="mkx" data-act="unmk" data-v="${no}">✕ Remove from mistakes</button>`;return X.removed&&X.removed.has(no)?`<button class="mkx off" data-act="remk" data-v="${no}">Removed · Undo</button>`:''};
-const vid=q=>q[6]?`<a class="vid" href="https://space2.thb.gov.tw/d/s/${q[6]}" target="_blank" rel="noopener"><i>${IC.play}</i><span>Watch the official video<small>It opens on the Highway Bureau page. Then come back and answer.</small></span></a>`:'';
+/* official hazard videos: small copies in hv/, 109 for the 126 questions (some share one). HVA = the ones with sound; it is off until the speaker is tapped */
+const HVF={4148:4147,4151:4150,4159:4158,4161:4160,4171:4170,4174:4173,4175:4173,4178:4177,4180:4179,4182:4181,4189:4188,4191:4190,4197:4196,4240:4239,4246:4245,4253:4252,4255:4254};
+const HVA=n=>n==4163||n==4173||n==4201||n==4203||n==4205||n==4208||n==4211||n>4212&&n!=4246;let VSND=LS.get('scVid')==='1';
+const VSI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="a" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="m" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>';
+const vfile=q=>{const n=HVF[q[5]]||q[5];return q[6]&&n>=4142&&n<=4267?n:0},vurl=q=>`https://space2.thb.gov.tw/d/s/${q[6]}`;
+const vid=q=>{if(!q[6]||vfile(q))return '';return `<a class="vid" href="${vurl(q)}" target="_blank" rel="noopener"><i>${IC.play}</i><span>Watch the official video<small>It opens on the Highway Bureau page. Then come back and answer.</small></span></a>`};
+const vbox=q=>{const n=vfile(q);return n?`<div class="vw"><div class="vb" data-act="vtap"><video src="hv/${n}.mp4" poster="hv/${n}.webp" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="Official video for this question"></video><span class="vbig">${IC.play}</span><i class="vp"></i></div>${HVA(n)?`<button class="vf vs ${VSND?'on':''}" data-act="vsnd" aria-pressed="${VSND}" aria-label="Video sound">${VSI}</button>`:''}<button class="vf" data-act="vfull" aria-label="Full screen">${sf('<path d="M4 9V5.5A1.5 1.5 0 0 1 5.500 4H9v2.400H6.400V9zM15 4h3.500A1.500 1.500 0 0 1 20 5.500V9h-2.400V6.400H15zM4 15h2.400v2.600H9V20H5.500A1.500 1.500 0 0 1 4 18.500zM17.600 15H20v3.500a1.500 1.500 0 0 1-1.500 1.500H15v-2.400h2.600z"/>')}</button></div>`:''};
+const vsrc=q=>vfile(q)?`<p class="vsrc">Video: Highway Bureau, Taiwan. <a href="${vurl(q)}" target="_blank" rel="noopener">Official page</a></p>`:'';
+/* browsers may refuse to start with sound by itself: then without */
+const vplay=v=>{v.muted=!VSND;const p=v.play();p&&p.catch(()=>{if(!v.muted&&!v.error&&v.isConnected){v.muted=true;const r=v.play();r&&r.catch(()=>vst(v))}else vst(v)})};
+const vsnd=()=>{const v=$('#ses .vw video'),b=$('#ses .vs');if(!v||!b)return;VSND=v.muted||v.paused&&!VSND;LS.set('scVid',VSND?'1':'0');v.muted=!VSND;b.classList.toggle('on',VSND);b.setAttribute('aria-pressed',VSND);if(VSND&&(v.paused||v.ended))vplay(v)};
+function vst(v){const b=v.closest('.vb');if(!b)return;b.classList.toggle('on',!v.paused&&!v.ended);b.classList.toggle('end',v.ended);b.classList.toggle('err',!!v.error);const g=b.querySelector('.vbig'),k=v.error?'err':v.ended?'end':'play';if(g.dataset.k!==k){g.dataset.k=k;g.innerHTML=k=='err'?'<b>The video needs internet.<br>Tap to try again.</b>':k=='end'?IC.review:IC.play}}
+function vinit(){const v=$('#ses .vw video');if(!v)return;const bar=v.parentNode.querySelector('.vp');
+  ['play','playing','pause','ended','error'].forEach(n=>v.addEventListener(n,()=>vst(v)));v.addEventListener('timeupdate',()=>{bar.style.width=(v.duration?v.currentTime/v.duration*100:0)+'%'});
+  vst(v);if(!calm()&&!(X&&(X.back!=null||X.fb)))vplay(v)}
+/* a video that is no longer on the screen must not go on loading */
+function vstop(){$$('#ses video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()})}
+const vtap=()=>{const v=$('#ses .vw video');if(!v)return;if(v.error){const s=v.src;v.src=s;vplay(v)}else if(v.ended){v.currentTime=0;vplay(v)}else v.paused?vplay(v):v.pause()};
+function vfull(){const v=$('#ses .vw video');if(!v)return;const b=v.closest('.vb');if(document.fullscreenElement)return document.exitFullscreen();if(v.ended)v.currentTime=0;
+  if(b.requestFullscreen)b.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)try{v.webkitEnterFullscreen()}catch(e){}
+  vplay(v)}
 const opts=(q,st,off)=>`<div class="opts">${q[3].map((o,k)=>`<button class="opt b3 ${st(k+1)}" data-act="pick" data-v="${k+1}" ${off?'disabled':''}><span class="k">${k+1}</span><span>${esc(tidy(o))}</span></button>`).join('')}</div>`;
-const qBody=(q,tag,st,off,dir,noaid)=>`<div class="sbody"><div class="wrap ${dir==null?'':'qw'} ${dir||''}"><div class="qtop">${tag}${mkBtn(q[0])}${noaid?'':aidBtn(q[0])}${starBtn(q[0])}</div><p class="qh">${esc(stem(q))}</p>${vid(q)}${img(q[4],'qimg','zoom')}${opts(q,st,off)}${noaid?'':aid(q[0])}</div></div>`;
+const qBody=(q,tag,st,off,dir,noaid)=>`<div class="sbody"><div class="wrap ${dir==null?'':'qw'} ${dir||''}"><div class="qtop">${tag}${mkBtn(q[0])}${noaid?'':aidBtn(q[0])}${starBtn(q[0])}</div>${vbox(q)}<p class="qh">${esc(stem(q))}</p>${vid(q)}${img(q[4],'qimg','zoom')}${opts(q,st,off)}${vsrc(q)}${noaid?'':aid(q[0])}</div></div>`;
 const qtag=q=>`<span class="tag">${X.kind=='wrong'?(hzq(q)?'Hazard ':'Q')+qnum(q):qname(q)}</span>`;
 const barHTML=(pct,cls)=>`<div class="pbar ${cls||''}" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%;--gs:${pct?1e4/pct:100}%"><span class="ph"></span></i></div>`;
 function setBar(pct,cls){const p=$('#ses .pbar'),i=p&&p.querySelector('i');if(!i)return;p.className='pbar '+cls;p.setAttribute('aria-valuenow',Math.round(pct));i.style.width=pct+'%';i.style.setProperty('--gs',(pct?1e4/pct:100)+'%')}
@@ -1259,7 +1301,7 @@ function check(){
   const f=$('#ses .foot');f?f.outerHTML=fbHTML(q):$('#ses .ses').insertAdjacentHTML('beforeend',fbHTML(q));
   setBar(sbar(),barCls()+(ok?'up':'bad'));const bk=$('#ses .x[data-act=qback]');if(bk)bk.disabled=false;const bl=$('.bulb');if(!ok&&bl&&AIDOPEN==null)bl.classList.add('hint');seeAnswer()}
 /* scroll so that the right answer (and the wrong one that was chosen, if there is room) can be read */
-function seeAnswer(){const s=$('#ses .sbody'),o=$('#ses .opt.ok');if(!s||!o)return;const r=s.getBoundingClientRect(),a=o.getBoundingClientRect(),w=$('#ses .opt.bad'),b=w&&w.getBoundingClientRect(),room=r.height-56;
+function seeAnswer(){const s=$('#ses .sbody'),o=$('#ses .opt.ok');if(!s||!o)return;const r0=s.getBoundingClientRect(),vw=$('#ses .sbody .vw'),r={top:r0.top+(vw?vw.offsetHeight+4:0),bottom:r0.bottom},a=o.getBoundingClientRect(),w=$('#ses .opt.bad'),b=w&&w.getBoundingClientRect(),room=r.bottom-r.top-56;
   let t=a.top,e=a.bottom;if(b&&Math.max(e,b.bottom)-Math.min(t,b.top)<=room){t=Math.min(t,b.top);e=Math.max(e,b.bottom)}
   let d=0;if(e>r.bottom-46)d=e-r.bottom+46;if(t-d<r.top+6)d=t-r.top-6;if(Math.abs(d)>1)s.scrollBy({top:d,behavior:calm()?'auto':'smooth'})}
 function cont(){
@@ -1315,7 +1357,7 @@ function endSet(sc,n){const b=B(),k=X.kind,all=sc==n;if(k=='review')b.dr=today()
   else if(!all)p+=` The ${n-sc==1?'one':'ones'} you missed ${n-sc==1?'is':'are'} saved in Mistakes.`;
   endScreen({pose:all?'yes':sc/n>=PASS?'ok':'think',h:all?'Perfect!':sc/n>=PASS?'Well done!':sc/n>=.5?'Good practice!':'Keep practising!',p,ring:ringHTML(sc,n,sc/n>=PASS?'#58cc02':'#ff9600','first try'),rows,
     btn:`<button class="go" data-act="close">Done</button>${X.more?`<button class="go ghost" data-act="pr" data-v="${k}">Do ${X.more} more</button>`:''}`})}
-function closeSes(){clearTimeout(CHT);clearInterval(MT);closeSheet();X=null;F=null;$('#ses').innerHTML='';render()}
+function closeSes(){clearTimeout(CHT);clearInterval(MT);closeSheet();X=null;F=null;vstop();$('#ses').innerHTML='';render()}
 /* ✕ or the phone's back button */
 function leave(){
   if(X&&X.mock&&!X.end){mockSave();closeSes();toast('Test stopped. Continue it in Practice.');return}
@@ -1413,15 +1455,15 @@ function aidToggle(no){AIDOPEN=AIDOPEN===no?null:no;const w=$('.aidw');if(!w)ret
 let F=null;
 function cards(qs,title){if(!qs.length)return;F={qs,i:0,flip:false,title};showCard(true)}
 function showCard(enter,dir){
-  const q=F.qs[F.i],n=F.qs.length,tl=(stem(q)+q[3].join('')).length+(q[4]?90:0);F.flip=false;
+  const q=F.qs[F.i],n=F.qs.length,tl=(stem(q)+q[3].join('')).length+(q[4]?90:0)+(vfile(q)?200:0);F.flip=false;
   paint(`<div class="ses ${enter?'enter':''}"><div class="wrap sh"><button class="x" data-act="quit" aria-label="Close">${IC.x}</button>${barHTML((F.i+1)/n*100,'plain')}<span class="cnt">${F.i+1}/${n}</span></div><div class="sbody"><div class="wrap fcw">
-  <div class="fc3 ${enter?'':'sl '+(dir||'')}" data-act="flip"><div class="fin"><div class="face front ${tl>400?'l2':tl>240?'l1':''}">${starBtn(q[0])}<span class="tag">${qname(q)}</span>${img(q[4],'qimg')}<p class="qh fq">${esc(stem(q))}</p>${vid(q)}<div class="fopts">${q[3].map((o,k)=>`<div class="fo"><span class="k">${k+1}</span><span>${esc(tidy(o))}</span></div>`).join('')}</div><div class="hint">Tap to see the answer</div></div>
+  <div class="fc3 ${enter?'':'sl '+(dir||'')}" data-act="flip"><div class="fin"><div class="face front ${tl>400?'l2':tl>240?'l1':''}">${starBtn(q[0])}<span class="tag">${qname(q)}</span>${img(q[4],'qimg')}${vbox(q)}<p class="qh fq">${esc(stem(q))}</p>${vid(q)}<div class="fopts">${q[3].map((o,k)=>`<div class="fo"><span class="k">${k+1}</span><span>${esc(tidy(o))}</span></div>`).join('')}</div><div class="hint">Tap to see the answer</div></div>
   <div class="face backf">${img(q[4],'qimg')}<span class="tag ansr">Answer ${q[1]}</span><div class="big">${esc(cap(ans(q)))}</div></div></div></div>
   </div></div><div class="foot"><div class="wrap dnav"><button class="rb" data-act="cprev" ${F.i?'':'disabled'} aria-label="Previous card">${IC.back}</button><button class="go flipb" data-act="flip">Show answer</button><button class="rb" data-act="cnext" aria-label="Next card">${IC.next}</button></div></div></div>`);faceMore($('.face.front'))}
 /* a soft edge at the bottom of a card that can still be scrolled */
 const faceMore=f=>f&&f.classList.toggle('more',f.scrollHeight-f.clientHeight-f.scrollTop>14);
 document.addEventListener('scroll',e=>{const f=e.target;f.classList&&f.classList.contains('front')&&faceMore(f)},{capture:true,passive:true});
-function flip(){F.flip=!F.flip;$('.fin').classList.toggle('flipped',F.flip);$('.flipb').textContent=F.flip?'Show question':'Show answer'}
+function flip(){F.flip=!F.flip;const v=$('#ses video');v&&F.flip&&v.pause();$('.fin').classList.toggle('flipped',F.flip);$('.flipb').textContent=F.flip?'Show question':'Show answer'}
 function cardGo(d){if(!F||F.end)return;const i=F.i+d;if(i<0)return;if(i<F.qs.length){F.i=i;return showCard(false,d<0?'bk':'')}
   F.end=1;play('done');paint(`<div class="ses"><div class="sbody"><div class="wrap endw">${b3('ok')}<h1>All ${F.qs.length} cards done!</h1><p>Do you want to see how many you remember?</p></div></div><div class="foot"><div class="wrap btns"><button class="go" data-act="cquiz">Quiz me on these</button><button class="go ghost" data-act="close">Done</button></div></div></div>`)}
 let TX=null;
@@ -1475,7 +1517,7 @@ const ACT={
   nextstep:()=>{const {i,k}=X.step;runStep(i,k+1)},redo:()=>{const {i,k}=X.step;runStep(i,k,true)},
   golesson:v=>{const i=+v;S.tab='learn';S.view='lesson';S.lesson=i;S.sec=secOf(i);if(isH(i))LS.set('scHz','1');closeSes();scrollTo(0,0)},
   road:v=>{S.tab='learn';S.view='map';S.sec=secOf(+v);S.mapY=null;CEN=true;closeSes()},
-  aidtog:v=>aidToggle(+v),zoom:(v,t)=>t.currentSrc&&zoom(t.currentSrc||t.src),unzoom:()=>{const z=$('.zoom');z&&z.remove()},
+  aidtog:v=>aidToggle(+v),vtap,vfull,vsnd,zoom:(v,t)=>t.currentSrc&&zoom(t.currentSrc||t.src),unzoom:()=>{const z=$('.zoom');z&&z.remove()},
   mgo:v=>mockGo(+v),mover:mockMap,mfin:mockAsk,mend:()=>mockEnd(),mprac:()=>start(X.bad,'Mistakes',{kind:'wrong'}),
   /* flashcards */
   flip,cnext:()=>cardGo(1),cprev:()=>cardGo(-1),cquiz:()=>{const {qs,title}=F;F=null;start(shuf(qs),title,{kind:'set'})},
