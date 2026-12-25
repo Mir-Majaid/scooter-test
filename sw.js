@@ -2,9 +2,9 @@
 //  page:      internet first, but after 3 seconds (or offline) the saved copy
 //  questions: saved per build (?b68), so a page always gets the questions that belong to it
 //  pictures, sounds, font: saved copy at once, refreshed quietly in the background
-const V = 'b72', APP = 'scooter-app', MEDIA = 'scooter-media';
+const V = 'b73', APP = 'scooter-app', MEDIA = 'scooter-media';
 const DATA = ['bank2026.json', 'hazard2026.json', 'signs2026.json'].map(f => f + '?' + V);
-const FILES = ["bao-cup.webp", "bao-fix.webp", "bao-go.webp", "bao-hi.webp", "bao-no2.webp", "bao-ok.webp", "bao-ride.webp", "bao-think.webp", "bao-win.webp", "bao-yes.webp", "click.mp3", "completed.mp3", "correct.mp3", "finished.mp3", "guide-airway.webp", "guide-ambulance.webp", "guide-ballroad.webp", "guide-bleeding-leg.webp", "guide-bleeding.webp", "guide-brakes.webp", "guide-cabd.webp", "guide-cargo.webp", "guide-check3.webp", "guide-cpr.webp", "guide-crosswalk.webp", "guide-curve.webp", "guide-flash.webp", "guide-gap.webp", "guide-heimlich.webp", "guide-lanes.webp", "guide-leftright.webp", "guide-lowbeam.webp", "guide-mainroad.webp", "guide-merge.webp", "guide-nopass.webp", "guide-oncoming.webp", "guide-pass.webp", "guide-posture.webp", "guide-rail.webp", "guide-rail36.webp", "guide-recovery2.webp", "guide-redstop.webp", "guide-roundabout.webp", "guide-samelane.webp", "guide-sidegap.webp", "guide-signal30.webp", "guide-slope.webp", "guide-stopdist.webp", "guide-tenm.webp", "guide-truckblind.webp", "guide-turnstraight.webp", "guide-twostage.webp", "nunito.woff2", "wrong.mp3", "bao3d-2.js", "manifest.json", "icon-192.png", "icon-180.png", "icon-32.png"];
+const FILES = ["bao-cup.webp", "bao-fix.webp", "bao-go.webp", "bao-hi.webp", "bao-no2.webp", "bao-ok.webp", "bao-ride.webp", "bao-think.webp", "bao-win.webp", "bao-yes.webp", "click.mp3", "completed.mp3", "correct.mp3", "finished.mp3", "guide-airway.webp", "guide-ambulance.webp", "guide-ballroad.webp", "guide-bleeding-leg.webp", "guide-bleeding.webp", "guide-brakes.webp", "guide-cabd.webp", "guide-cargo.webp", "guide-check3.webp", "guide-cpr.webp", "guide-crosswalk.webp", "guide-curve.webp", "guide-flash.webp", "guide-gap.webp", "guide-heimlich.webp", "guide-lanes.webp", "guide-leftright.webp", "guide-lowbeam.webp", "guide-mainroad.webp", "guide-merge.webp", "guide-nopass.webp", "guide-oncoming.webp", "guide-pass.webp", "guide-posture.webp", "guide-rail.webp", "guide-rail36.webp", "guide-recovery2.webp", "guide-redstop.webp", "guide-roundabout.webp", "guide-samelane.webp", "guide-sidegap.webp", "guide-signal30.webp", "guide-slope.webp", "guide-stopdist.webp", "guide-tenm.webp", "guide-truckblind.webp", "guide-turnstraight.webp", "guide-twostage.webp", "nunito.woff2", "wrong.mp3", "bao3d-3.js", "manifest.json", "icon-192.png", "icon-180.png", "icon-32.png"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => {
   const a = await caches.open(APP), m = await caches.open(MEDIA);
   const get = async (c, f, o) => { const r = await fetch(f, o); if (!r.ok) throw new Error(f); await c.put(f, r); };
@@ -15,7 +15,7 @@ self.addEventListener('activate', e => { e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('scooter') && k !== APP && k !== MEDIA) await caches.delete(k);
   const a = await caches.open(APP);
   for (const r of await a.keys()) { const s = new URL(r.url).search; if (s && s !== '?' + V) await a.delete(r); }
-  const m = await caches.open(MEDIA); for (const f of ['bao3d.js', 'bao-no.webp']) await m.delete(f);
+  const m = await caches.open(MEDIA); for (const f of ['bao3d.js', 'bao3d-2.js', 'bao-no.webp']) await m.delete(f);
   await self.clients.claim();
 })()); });
 async function page(q) {

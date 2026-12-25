@@ -790,7 +790,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b72';
+const BUILD='b73';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -993,15 +993,29 @@ const IC={
 };
 /* ---------- sound and touch ---------- */
 const FILES={ok:'correct.mp3',bad:'wrong.mp3',done:'finished.mp3',pass:'completed.mp3',pop:'click.mp3'},AUD={},BUF={};
-try{for(const k in FILES){AUD[k]=new Audio(FILES[k]);AUD[k].preload='auto'}}catch(e){}
-/* clips are decoded once with Web Audio (no delay) and woken on the first touch; plain audio is the backup */
-let TC=null;
-try{TC=new(window.AudioContext||window.webkitAudioContext)();for(const k in FILES)fetch(FILES[k]).then(r=>r.arrayBuffer()).then(ab=>{const r=TC.decodeAudioData(ab,b=>{BUF[k]=b},()=>{});if(r&&r.catch)r.catch(()=>{})}).catch(()=>{})}catch(e){TC=null}
-function wake(){try{if(TC&&TC.state!='running')TC.resume()}catch(e){}}
-['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,wake,{passive:true,capture:true}));
-function play(k){if(!SNDON)return;
-  try{if(TC&&BUF[k]&&TC.state=='running'){const s=TC.createBufferSource();s.buffer=BUF[k];s.connect(TC.destination);s.start(0);return}}catch(e){}
-  wake();try{const a=AUD[k];if(a){a.pause();a.currentTime=0;a.play().catch(()=>{})}}catch(e){}}
+if(!(window.AudioContext||window.webkitAudioContext))try{for(const k in FILES){AUD[k]=new Audio(FILES[k]);AUD[k].preload='auto'}}catch(e){}
+/* Clips are decoded once and played with Web Audio (no delay); plain audio is only the backup for old browsers.
+   iPhones put the sound to sleep when you switch to another app, and it can wake up broken: silent, with every sound waiting and then all playing at once.
+   So after every switch the next touch makes a fresh sound system, and a sound that cannot start right away is dropped, never kept for later. */
+const ACX=window.AudioContext||window.webkitAudioContext;let TC=null,STALE=false,SRC=null,PLN=0;
+const newTC=()=>{const o=TC;TC=null;SRC=null;STALE=false;try{o&&o.close&&Promise.resolve(o.close()).catch(()=>{})}catch(e){}try{TC=ACX?new ACX():null}catch(e){TC=null}};
+newTC();
+if(TC)for(const k in FILES)fetch(FILES[k]).then(r=>r.arrayBuffer()).then(ab=>{const c=TC;if(!c)return;const r=c.decodeAudioData(ab,b=>{BUF[k]=b},()=>{});if(r&&r.catch)r.catch(()=>{})}).catch(()=>{});
+function wake(){try{if(!ACX||document.visibilityState=='hidden')return;if(STALE||!TC)newTC();if(TC&&TC.state!='running'){const r=TC.resume();r&&r.catch&&r.catch(()=>{})}}catch(e){}}
+['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,wake,{passive:true,capture:true}));
+const hush=()=>{PLN++;try{SRC&&SRC.stop()}catch(e){}SRC=null;for(const k in AUD)try{AUD[k].pause()}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'){hush();STALE=true;try{const r=TC&&TC.suspend();r&&r.catch&&r.catch(()=>{})}catch(e){}}});
+addEventListener('pagehide',()=>{hush();STALE=true});
+function play(k){if(!SNDON||document.visibilityState=='hidden')return;const me=++PLN,t0=Date.now(),c=TC;
+  if(c&&BUF[k]){const go=()=>{if(me!==PLN||c!==TC||Date.now()-t0>300)return;
+      try{SRC&&SRC.stop()}catch(e){}
+      try{const s=SRC=c.createBufferSource(),at=c.currentTime;s.buffer=BUF[k];s.connect(c.destination);s.start(0);
+        /* the clock stands still: this sound system is broken. Take the sound back and make a new one at the next touch */
+        setTimeout(()=>{if(c===TC&&c.currentTime<=at){try{s.stop();s.disconnect()}catch(e){}STALE=true}},260)}catch(e){STALE=true}};
+    if(c.state=='running')go();else try{const r=c.resume();r&&r.then&&r.then(()=>{if(c.state=='running')go()},()=>{})}catch(e){STALE=true}
+    return}
+  if(ACX&&c)return;   /* the clips are still loading */
+  try{const a=AUD[k];if(a){a.pause();a.currentTime=0;const r=a.play();r&&r.then&&r.then(()=>{if(me!==PLN||Date.now()-t0>400)a.pause()},()=>{})}}catch(e){}}
 /* haptics: Android vibrate; iPhone (iOS 18+) hidden switch trick */
 function hapOnce(){try{if(typeof navigator.vibrate=='function'){navigator.vibrate(15);return}}catch(e){}
   try{const l=document.createElement('label');l.ariaHidden='true';l.style.display='none';const n=document.createElement('input');n.type='checkbox';n.setAttribute('switch','');l.appendChild(n);document.head.appendChild(l);l.click();document.head.removeChild(l)}catch(e){}}
@@ -1251,8 +1265,12 @@ const vplay=v=>{v.muted=!VSND;const p=v.play();p&&p.catch(()=>{if(!v.muted&&!v.e
 const vsnd=()=>{const v=$('#ses .vw video'),b=$('#ses .vs');if(!v||!b)return;VSND=v.muted||v.paused&&!VSND;LS.set('scVid',VSND?'1':'0');v.muted=!VSND;b.classList.toggle('on',VSND);b.setAttribute('aria-pressed',VSND);if(VSND&&(v.paused||v.ended))vplay(v)};
 function vst(v){const b=v.closest('.vb');if(!b)return;b.classList.toggle('on',!v.paused&&!v.ended);b.classList.toggle('end',v.ended);b.classList.toggle('err',!!v.error);const g=b.querySelector('.vbig'),k=v.error?'err':v.ended?'end':'play';if(g.dataset.k!==k){g.dataset.k=k;g.innerHTML=k=='err'?'<b>The video needs internet.<br>Tap to try again.</b>':k=='end'?IC.review:IC.play}}
 function vinit(){const v=$('#ses .vw video');if(!v)return;const bar=v.parentNode.querySelector('.vp');
-  ['play','playing','pause','ended','error'].forEach(n=>v.addEventListener(n,()=>vst(v)));v.addEventListener('timeupdate',()=>{bar.style.width=(v.duration?v.currentTime/v.duration*100:0)+'%'});
+  v.addEventListener('webkitendfullscreen',unshift);['play','playing','pause','ended','error'].forEach(n=>v.addEventListener(n,()=>vst(v)));v.addEventListener('timeupdate',()=>{bar.style.width=(v.duration?v.currentTime/v.duration*100:0)+'%'});
   vst(v);if(!calm()&&!(X&&(X.back!=null||X.fb)))vplay(v)}
+/* after full screen an iPhone can leave the page a little shifted, so that taps land beside the buttons */
+function unshift(){[60,400].forEach(t=>setTimeout(()=>{scrollTo(scrollX,scrollY);const s=$('#ses .ses');if(s){s.style.display='none';void s.offsetHeight;s.style.display=''}},t))}
+/* another app in front: pause the video, and go on when you come back */
+let VWAS=null;document.addEventListener('visibilitychange',()=>{const v=$('#ses .vw video');if(document.visibilityState=='hidden'){VWAS=v&&!v.paused?v:null;v&&v.pause()}else{if(v&&v===VWAS)vplay(v);VWAS=null}});
 /* a video that is no longer on the screen must not go on loading */
 function vstop(){$$('#ses video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()})}
 const vtap=()=>{const v=$('#ses .vw video');if(!v)return;if(v.error){const s=v.src;v.src=s;vplay(v)}else if(v.ended){v.currentTime=0;vplay(v)}else v.paused?vplay(v):v.pause()};
@@ -1290,18 +1308,20 @@ const PRAISE=['Nice!','Correct!','Great job!','Well done!','Exactly!'],MISS=['No
 function fbHTML(q){const ok=X.fb=='ok',c=X.combo;
   return `<div class="foot fb ${X.fb}"><div class="wrap">${b3(ok?(X.fixed?'fix':c>=3?'yes':'ok'):'no','fbi')}<div class="fh" role="status"><span class="ico">${ok?IC.check:IC.cross}</span><div><b>${X.say}</b>${ok?(c>=2?`<span class="fire">${IC.fire}${c} in a row</span>`:''):`<span>${ans(q).length<=48?`Answer ${q[1]}: ${esc(ans(q))}`:`The right answer is ${q[1]}, marked in green.`}</span>`}</div></div><button class="go" data-act="cont">Continue</button></div></div>`}
 function check(){
+  if(X&&X.fb&&X.back==null&&!X.end&&!X.mock&&$('#ses [data-act=check]'))return showQ(false);   /* answered, but the page still shows Check: draw it again */
   if(!X||X.mock||!X.sel||X.fb||X.back!=null||X.end)return;
   const qi=X.queue[0],q=X.qs[qi],ok=X.sel===q[1],was=X.first[qi];X.fixed=ok&&was===false;
-  if(was==null){X.first[qi]=ok;record(q[0],ok)}
-  if(ok){X.ok.add(qi);X.combo++;play('ok');hap();
+  if(was==null)X.first[qi]=ok;
+  if(ok){X.ok.add(qi);X.combo++;
     if(X.combo===3&&!X.cheered||X.combo%10===0){X.cheered=1;X.cheer={k:'cheer',t:X.combo===3?'3 in a row! You’re on a roll!':X.combo===10?'10 in a row! Amazing!':X.combo+' in a row! You really know this!'}}}
-  else{const brk=X.combo>=5;X.combo=0;play('bad');hap('bad');if(brk||!X.motd){X.motd=1;X.cheer={k:'motiv',t:brk?'That streak was great. Start a new one!':MOTIV[Math.random()*MOTIV.length|0]}}}
+  else{const brk=X.combo>=5;X.combo=0;if(brk||!X.motd){X.motd=1;X.cheer={k:'motiv',t:brk?'That streak was great. Start a new one!':MOTIV[Math.random()*MOTIV.length|0]}}}
   X.fb=ok?'ok':'bad';X.say=ok?(X.fixed?'Fixed!':PRAISE[Math.random()*PRAISE.length|0]):MISS[Math.random()*MISS.length|0];X.hist.push({qi,sel:X.sel});X.hold=Date.now()+350;
-  keepPlace();save();
   /* paint the result into the page as it is, so nothing jumps */
   $$('#ses .opt').forEach(o=>{const n=+o.dataset.v;o.disabled=true;o.classList.remove('sel');if(n===q[1])o.classList.add('ok');else if(n===X.sel)o.classList.add('bad')});
   const f=$('#ses .foot');f?f.outerHTML=fbHTML(q):$('#ses .ses').insertAdjacentHTML('beforeend',fbHTML(q));
-  setBar(sbar(),barCls()+(ok?'up':'bad'));const bk=$('#ses .x[data-act=qback]');if(bk)bk.disabled=false;const bl=$('.bulb');if(!ok&&bl&&AIDOPEN==null)bl.classList.add('hint');seeAnswer()}
+  setBar(sbar(),barCls()+(ok?'up':'bad'));const bk=$('#ses .x[data-act=qback]');if(bk)bk.disabled=false;const bl=$('.bulb');if(!ok&&bl&&AIDOPEN==null)bl.classList.add('hint');
+  /* saving, sound and vibration come after the picture and can never stop it */
+  [()=>was==null&&record(q[0],ok),()=>{keepPlace();save()},()=>play(ok?'ok':'bad'),()=>hap(ok?'':'bad'),seeAnswer,()=>setTimeout(prep3d,500)].forEach(f=>{try{f()}catch(e){}})}
 /* scroll so that the right answer (and the wrong one that was chosen, if there is room) can be read */
 function seeAnswer(){const s=$('#ses .sbody'),o=$('#ses .opt.ok');if(!s||!o)return;const r0=s.getBoundingClientRect(),vw=$('#ses .sbody .vw'),r={top:r0.top+(vw?vw.offsetHeight+4:0),bottom:r0.bottom},a=o.getBoundingClientRect(),w=$('#ses .opt.bad'),b=w&&w.getBoundingClientRect(),room=r.bottom-r.top-56;
   let t=a.top,e=a.bottom;if(b&&Math.max(e,b.bottom)-Math.min(t,b.top)<=room){t=Math.min(t,b.top);e=Math.max(e,b.bottom)}
@@ -1328,9 +1348,13 @@ function showCheer(c){
   between(`<div class="fixv stk"><div class="fixb">${c.t}</div><div class="funw"></div><p class="skip">Tap to go on</p></div>`);play('done');
   const el=$('.funw'),three=bao3d(el);if(!three)el.outerHTML=`<div class="fixm hopb">${b3('yes')}</div>`;goOn(three?4300:2600)}
 function showFix(){const n=X.queue.length;between(`<div class="fixv"><div class="fixb">Let’s fix the ${n==1?'one you':n+' you'} missed!</div><div class="fixm">${b3('fix')}</div><p class="skip">Tap to go on</p></div>`);goOn(2400)}
-/* real 3D Bao on his scooter (bao3d.js, three.js inside): brake stand, wheelie, big jump, one after the other. Loaded quietly when a quiz starts */
-let B3=0;const STUNTS=['brake','wheelie','jump'];
-function load3d(){if(B3)return;B3=1;const s=document.createElement('script');s.src='bao3d-2.js';s.async=true;s.onload=()=>{const go=()=>{try{BAO3D.warm();B3=2}catch(e){B3=3}};window.requestIdleCallback?requestIdleCallback(go,{timeout:2500}):setTimeout(go,600)};s.onerror=()=>{B3=0;s.remove()};document.head.appendChild(s)}
+/* real 3D Bao on his scooter (bao3d.js, three.js inside): brake stand, wheelie, big jump, one after the other. The file loads quietly when a quiz
+   starts. Getting him ready is a lot of work for a phone, so it waits for the first answer and then goes in small pieces, never right after a touch */
+let B3=0,TOUCHT=0;const STUNTS=['brake','wheelie','jump'];
+['pointerdown','pointerup'].forEach(e=>document.addEventListener(e,()=>{TOUCHT=Date.now()},{passive:true,capture:true}));
+const calmNow=()=>document.visibilityState=='visible'&&Date.now()-TOUCHT>350&&!(X&&X.sel&&!X.fb);
+function load3d(){if(B3||calm())return;B3=1;const s=document.createElement('script');s.src='bao3d-3.js';s.async=true;s.onload=()=>{B3=1.5};s.onerror=()=>{B3=0;s.remove()};document.head.appendChild(s)}
+function prep3d(){if(B3!=1.5)return;B3=1.7;BAO3D.prep(calmNow).then(()=>{B3=2},()=>{B3=3})}
 function bao3d(el){if(B3!=2||calm())return false;const n=(+LS.get('scStunt')||0)%3;try{el.classList.add('g3');BAO3D.play(el,STUNTS[n]);LS.set('scStunt',n+1);return true}catch(e){B3=3;el.innerHTML='';return false}}
 let WRM=0;function warm(){if(WRM)return;WRM=1;setTimeout(()=>['ok','no','yes','fix','cup'].forEach(p=>{new Image().src=bfile(p)}),400)}   /* have the pictures ready before they are needed */
 
@@ -1532,6 +1556,13 @@ const ACT={
   theme:v=>{THEME=v;LS.set('scTheme',v);applyTheme();menuShow()},
   outask:()=>{MN.open=false;menuShow();sheet(`${b3('no')}<h2>Log out?</h2><p>Your progress stays in your account. Log in again to see it.</p><button class="go1" data-act="outyes">Log out</button><button class="no1" data-act="shx">Stay logged in</button>`,'red')},
   outyes:()=>logOut(),outask2:()=>logOut(),outnow:()=>logOut(true)};
+/* backup for the big buttons and the answers: when a finger tapped one but the phone sends no click (it can happen while the page still scrolls), do it anyway */
+let TP=null,TPD=0;
+document.addEventListener('touchstart',e=>{const t=e.touches.length==1&&e.target.closest&&e.target.closest('#ses .foot .go,#ses .opt');TP=t?{t,x:e.touches[0].clientX,y:e.touches[0].clientY,at:Date.now(),x0:X,s:X&&X.fb,q:X&&X.queue&&X.queue[0],m:X&&X.at}:null},{passive:true});
+document.addEventListener('touchmove',e=>{if(TP&&Math.hypot(e.touches[0].clientX-TP.x,e.touches[0].clientY-TP.y)>10)TP=null},{passive:true});
+document.addEventListener('touchcancel',()=>{TP=null},{passive:true});
+document.addEventListener('touchend',()=>{const p=TP;TP=null;if(!p||Date.now()-p.at>700)return;clearTimeout(TPD);TPD=setTimeout(()=>{TPD=0;if(!p.t.isConnected||p.t.disabled||p.x0!==X||X&&(X.fb!==p.s||X.queue&&X.queue[0]!==p.q||X.at!==p.m)||$('.mkc,.zoom'))return;const f=ACT[p.t.dataset.act];if(f){f(p.t.dataset.v,p.t);guard()}},350)},{passive:true});
+document.addEventListener('click',e=>{if(TPD&&e.target.closest&&e.target.closest('[data-act]')&&!(e.target.matches&&e.target.matches('label.hz'))){clearTimeout(TPD);TPD=0}},true);
 document.addEventListener('click',e=>{
   if(e.target.matches&&e.target.matches('label.hz'))return;   /* the hidden iPhone switch fires a second click that counts */
   if(e.target.closest('a[href]'))return;const t=e.target.closest('[data-act]');if(!t||t.closest('#gate')||t.disabled)return;const f=ACT[t.dataset.act];if(f){f(t.dataset.v,t);guard()}});
