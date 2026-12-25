@@ -790,7 +790,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b70';
+const BUILD='b72';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -930,7 +930,9 @@ const img=(k,cls,act)=>{if(!k)return '';const s=data.pics&&data.pics[k];return `
 const tidy=o=>String(o).replace(/[\s,.;]+$/,''),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const stem=q=>q[2]||'What does this sign, marking or signal mean?';
 const ans=q=>tidy(q[3][q[1]-1]);
-const b3=(p,c)=>`<img class="b3i ${c||''}" src="bao-${p}.webp" alt="" draggable="false">`;
+/* a changed picture gets a new name, otherwise phones go on showing their saved copy */
+const bfile=p=>`bao-${p=='no'?'no2':p}.webp`;
+const b3=(p,c)=>`<img class="b3i ${c||''}" src="${bfile(p)}" alt="" draggable="false">`;
 
 /* ---------- what is passed, open, due ---------- */
 const passed=i=>{const l=lessons()[i];if(!l)return false;if(PREV&&i<=1)return true;return (B().best[key(i)]||0)>=need(l.length)};
@@ -1328,9 +1330,9 @@ function showCheer(c){
 function showFix(){const n=X.queue.length;between(`<div class="fixv"><div class="fixb">Let’s fix the ${n==1?'one you':n+' you'} missed!</div><div class="fixm">${b3('fix')}</div><p class="skip">Tap to go on</p></div>`);goOn(2400)}
 /* real 3D Bao on his scooter (bao3d.js, three.js inside): brake stand, wheelie, big jump, one after the other. Loaded quietly when a quiz starts */
 let B3=0;const STUNTS=['brake','wheelie','jump'];
-function load3d(){if(B3)return;B3=1;const s=document.createElement('script');s.src='bao3d.js';s.async=true;s.onload=()=>{const go=()=>{try{BAO3D.warm();B3=2}catch(e){B3=3}};window.requestIdleCallback?requestIdleCallback(go,{timeout:2500}):setTimeout(go,600)};s.onerror=()=>{B3=0;s.remove()};document.head.appendChild(s)}
+function load3d(){if(B3)return;B3=1;const s=document.createElement('script');s.src='bao3d-2.js';s.async=true;s.onload=()=>{const go=()=>{try{BAO3D.warm();B3=2}catch(e){B3=3}};window.requestIdleCallback?requestIdleCallback(go,{timeout:2500}):setTimeout(go,600)};s.onerror=()=>{B3=0;s.remove()};document.head.appendChild(s)}
 function bao3d(el){if(B3!=2||calm())return false;const n=(+LS.get('scStunt')||0)%3;try{el.classList.add('g3');BAO3D.play(el,STUNTS[n]);LS.set('scStunt',n+1);return true}catch(e){B3=3;el.innerHTML='';return false}}
-let WRM=0;function warm(){if(WRM)return;WRM=1;setTimeout(()=>['ok','no','yes','fix','cup'].forEach(p=>{new Image().src=`bao-${p}.webp`}),400)}   /* have the pictures ready before they are needed */
+let WRM=0;function warm(){if(WRM)return;WRM=1;setTimeout(()=>['ok','no','yes','fix','cup'].forEach(p=>{new Image().src=bfile(p)}),400)}   /* have the pictures ready before they are needed */
 
 /* ---------- end of a quiz ---------- */
 const ringHTML=(sc,n,c,lab)=>{const r=60,C=2*Math.PI*r;return `<div class="sring"><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="${r}" style="stroke:var(--line)"/>${sc?`<circle class="v" cx="66" cy="66" r="${r}" style="stroke:${c}" stroke-dasharray="${C*sc/n} ${C}"/>`:''}</svg><b>${sc}/${n}<small>${lab}</small></b></div>`};
