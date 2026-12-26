@@ -751,12 +751,83 @@ a.vid{-webkit-touch-callout:default}
 .vs .a{display:none}
 .vs.on .a{display:inline}
 .vs.on .m{display:none}
+/* daily goal */
+.stat.f.off svg{filter:grayscale(1);opacity:.5}
+#gd{display:flex;gap:3px;margin-left:1px}
+#gd i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+#gd i.y{background:#ff9600}
+#gd:empty{display:none}
+.swl .swr>svg{width:20px;height:20px;flex:none;color:var(--mute)}
+.gls{display:grid;gap:8px;margin:14px 0 10px}
+.gl{display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:9px 12px 9px 14px;border:2px solid var(--line);border-radius:16px;background:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+.gl>span{flex:1;min-width:0}
+.gl b{display:block;font-size:17px;font-weight:900;line-height:1.2}
+.gl small{display:block;font-size:13px;font-weight:700;color:var(--mute);line-height:1.25}
+.gl em{font-style:normal;font-weight:900;font-size:15px;text-align:right;white-space:nowrap}
+.gl>i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.gl>i svg{width:14px;height:14px}
+.gl.on{border-color:#58cc02;background:light-dark(#effbe2,#1c3a22)}
+.gl.on>i{background:#58cc02;border-color:#58cc02;color:#fff}
+.gn{margin:0;padding:0 4px;list-style:none;display:grid;gap:4px;font-size:13.5px;font-weight:700;line-height:1.35;color:var(--mute);text-align:left}
+.gn b{color:var(--ink)}
+.mkc-b.gsh{overflow-y:auto}
+.mkc-b.gsh p{margin-bottom:0}
+@media (max-height:600px){.mkc-b.gsh{padding-top:18px}.gls{gap:6px;margin:10px 0 8px}.gl{min-height:54px;padding:6px 10px 6px 12px}.gl em{font-size:14px}}
+.cut{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0}
+.cut b{display:block;font-size:40px;font-weight:900;line-height:1;color:var(--ink)}
+.cut span{text-align:center}
+.cut span:last-child b{color:#e8590c}
+.cut small{font-size:13px;font-weight:800;color:var(--mute)}
+.cut svg{width:26px;height:26px;color:var(--mute)}
+.mkc-b .no1.cy{color:light-dark(#c92a2a,#ff9a9a)}
+.dg{display:flex;align-items:center;gap:12px;width:100%;max-width:340px;margin:14px auto 0;padding:10px 14px;border-radius:16px;background:var(--tile);text-align:left}
+.dg>svg{width:30px;height:30px;flex:none;color:#b9c2c9}
+.dg b{display:block;font-size:16px;font-weight:900;color:var(--ink);line-height:1.2}
+.dg small{font-size:13px;font-weight:700;color:var(--mute)}
+.dg.y{background:light-dark(#fff3dc,#3a2f17)}
+.dg.y>svg{color:#ff9600}
+.dg.nw>svg{animation:dgp .6s cubic-bezier(.3,1.6,.5,1) .35s both}
+@keyframes dgp{from{transform:scale(.2)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.dg.nw>svg{animation:none}}
+.mkc-b .gh2{display:flex;align-items:center;justify-content:center;gap:8px}
+.gh2 svg{width:28px;height:28px;color:#ff9600}
+.gh2.off svg{color:#b9c2c9}
+.rdy{margin:12px 0 0;padding:12px 14px;border-radius:18px;background:light-dark(#effbe2,#1c3a22);text-align:center}
+.rdy small,.rdy span{display:block;font-size:14px;font-weight:800;color:var(--mute)}
+.rdy b{display:block;font-size:27px;font-weight:900;line-height:1.2;color:light-dark(#3d8a00,#8be04a)}
+.gsh .gls{margin-top:8px}
+@media (max-height:600px){.rdy{margin-top:8px;padding:7px 12px}.rdy b{font-size:22px}.gsh .gls{margin-top:5px}.gn{font-size:12.5px;gap:2px}}
+@media (max-width:350px){.gl{gap:8px;padding-left:11px;padding-right:9px}.gl small{font-size:12px;letter-spacing:-.01em}.gl em{font-size:14px}}
+/* the page behind a pop-up is blurred and stands still, so only the pop-up is read */
+.mkc{background:light-dark(rgba(20,40,34,.38),rgba(4,14,11,.55));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body:has(>.mkc) #app *{animation-play-state:paused}
+.gsh .gls{margin-top:12px}
+.gsh .rdy+.gn{margin-top:14px}
+/* menu: what happens when an answer is tapped, shown with two small pictures */
+.tm2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tm2 button{display:block;min-width:0;padding:10px 8px 9px;border:2px solid var(--line);border-radius:16px;background:none;color:var(--ink);font-family:inherit;text-align:center;cursor:pointer}
+.tm2 button.on{border-color:#58cc02;background:light-dark(#effbe2,#1c3a22)}
+.thm .tm2 b{font-size:14px;font-weight:900;line-height:1.2;margin:0}
+.tm2 small{display:block;margin-top:2px;font-size:12px;font-weight:700;color:var(--mute);line-height:1.25}
+.mp{display:grid;gap:5px;width:84px;margin:0 auto 8px}
+.mp i{display:grid;place-items:center;height:20px;border-radius:7px;font-style:normal;font-size:11px;font-weight:900;line-height:1}
+.ma{border:2px solid #1cb0f6;background:light-dark(#ddf4ff,#123a4d)}
+.ma.ok{border-color:#58cc02;background:#58cc02;color:#fff}
+.ma svg{width:12px;height:12px}
+.mc{background:#58cc02;color:#fff;box-shadow:0 2px 0 #46a302}
+.mr{color:light-dark(#3d8a00,#8be04a)}
+.ma span{display:flex;align-items:center;gap:4px}
+.drawer{gap:10px}
+.drawer .thm{margin-top:4px}
+.drawer .thm b{margin-bottom:6px}
+.drawer .thm .tm2 b{margin-bottom:0}
+.tm2 button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap">
   <button class="ib hb" data-act="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <button class="stat f" data-act="streak" aria-label="Day streak"><svg viewBox="0 0 24 24"><path d="M12 1.5c1.2 4.2 6.5 6.4 6.5 12.6a6.5 6.5 0 0 1-13 0c0-3.3 2-5.4 3.2-6.4.1 2.2 1 3.3 2.1 3.4-.2-3.3-.8-6.6 1.2-9.6z" fill="#ffc800"/><path d="M12 11c.6 2 3 3 3 5.6a3 3 0 0 1-6 0c0-1.6 1-2.6 1.6-3 .1 1 .6 1.5 1 1.5-.1-1.5-.3-2.8.4-4.1z" fill="#ffe08a"/></svg><span id="sk">0</span></button>
+  <button class="stat f" data-act="streak" aria-label="Day streak"><svg viewBox="0 0 24 24"><path d="M12 1.5c1.2 4.2 6.5 6.4 6.5 12.6a6.5 6.5 0 0 1-13 0c0-3.3 2-5.4 3.2-6.4.1 2.2 1 3.3 2.1 3.4-.2-3.3-.8-6.6 1.2-9.6z" fill="#ffc800"/><path d="M12 11c.6 2 3 3 3 5.6a3 3 0 0 1-6 0c0-1.6 1-2.6 1.6-3 .1 1 .6 1.5 1 1.5-.1-1.5-.3-2.8.4-4.1z" fill="#ffe08a"/></svg><span id="sk">0</span><span id="gd"></span></button>
   <button class="stat r" data-act="hearts" aria-label="Your saved mistakes"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" fill="#ff5a5a"/></svg><span id="mk">0</span></button>
   <span class="grow"></span>
 </div></div>
@@ -790,7 +861,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b73';
+const BUILD='b78';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -803,6 +874,8 @@ function tidyST(){let n0=0;ST.days=ST.days||[];ST.snd=true;const b=ST[BK];
   if(b&&b.srs)for(const k in b.srs){const r=b.srs[k];   /* repair review dates that an older merge mixed up */
     if(!Array.isArray(r)||r.length!==2||typeof r[0]!='number'||typeof r[1]!='string'){n0++;const a=[r].flat(3),n=a.filter(x=>typeof x=='number'),d=a.filter(x=>typeof x=='string').sort();b.srs[k]=[n.length?Math.max(...n):0,d.pop()||today()]}}return n0}
 if(tidyST())LS.set('scooterTW',JSON.stringify(ST));
+/* Claude test version only: starts with a 10 day streak and a goal of 2 parts, to try the daily goal and its warning */
+if(PREV&&!ST.demo){ST.demo=1;const u=new Set(ST.days);u.delete(today());for(let i=1;i<=10;i++){const d=new Date();d.setDate(d.getDate()-i);u.add(ds(d))}const c=new Date();c.setDate(c.getDate()-10);ST.days=[...u].sort();ST.sc=ds(c);ST.goal=2;ST.gt='';ST.gc=1;LS.set('scooterTW',JSON.stringify(ST))}
 function save(){ST.ts=Date.now();LS.set('scooterTW',JSON.stringify(ST));try{syLater()}catch(e){}}
 function setST(n){ST=n;tidyST();LS.set('scooterTW',JSON.stringify(ST))}
 const B=()=>{const b=ST[BK]||(ST[BK]={});for(const k of ['best','last','seen','fix','res','rev'])b[k]=b[k]||{};for(const k of ['wrong','star','mock'])b[k]=b[k]||[];
@@ -816,7 +889,12 @@ function mergeST(a,b){const nw=(a.ts||0)>=(b.ts||0)?a:b,od=nw===a?b:a,r=Object.a
   each('srs',(p,q)=>p[1]===q[1]?(p[0]>=q[0]?p:q):p[1]>q[1]?p:q);
   z.wrong=uni(x.wrong,y.wrong).sort((p,q)=>p-q);z.star=uni(x.star,y.star);z.res=x.res||{};
   const t=new Set();z.mock=[...(x.mock||[]),...(y.mock||[])].filter(m=>!t.has(m.t)&&t.add(m.t)).sort((p,q)=>p.t-q.t).slice(-20);
-  r[BK]=z;r.days=uni(a.days,b.days).sort();return r}
+  r[BK]=z;r.days=uni(a.days,b.days).sort();
+  /* daily goal: the choice made last counts; a streak that was cut stays cut; today's work: every phone has its own number, and they are added */
+  const g=(a.gc||0)>=(b.gc||0)?a:b;for(const k of ['goal','gt','gb','gc'])if(g[k]!=null)r[k]=g[k];else delete r[k];
+  const sc=[a.sc||'',b.sc||''].sort().pop();if(sc)r.sc=sc;
+  const p=a.td,q=b.td;if(p&&q&&p.d===q.d){const m={},P=p.m||{},Q=q.m||{};for(const k of uni(Object.keys(P),Object.keys(Q))){const u=P[k]||[0,0],v=Q[k]||[0,0];m[k]=[top(u[0],v[0]),top(u[1],v[1])]}r.td={d:p.d,m}}else if(p||q)r.td=!q||p&&p.d>q.d?p:q;
+  return r}
 
 /* ---------- accounts and cloud sync (own Supabase project, separate from the Chinese app) ---------- */
 const SBU='https://cnagbplmwnusgymskhpm.supabase.co',SBK='sb_publishable_0y4RkE_VtcHMxv-PJAHTHA_QFmZHDnC',SBT='scooter_progress';
@@ -846,6 +924,7 @@ async function syNow(){
         if(base&&lt>base)setST(Object.assign(mergeST(ST,rem),{owner:SY.uid,ts:Date.now()}));   /* and here too: join them */
         else if(base||rt>lt)setST(Object.assign(rem,{owner:SY.uid}));
         changed=true}}
+    if(changed&&countDay()){NEWDAY='';setST(ST)}   /* the parts done on two phones can finish the day together */
     if(!has||(ST.ts||0)!==(rem.ts||0)){const ts=ST.ts;
       const w=await syApi(`/rest/v1/${SBT}`,{m:'POST',h:{Prefer:'resolution=merge-duplicates,return=minimal'},b:{user_id:SY.uid,email:SY.em||null,data:ST,updated_at:new Date().toISOString()}});
       SYm=w.ok?'':'Sync problem ('+w.status+')';if(w.ok)SY.sts=ts}
@@ -951,12 +1030,44 @@ const isDue=(b,no)=>{const r=b.srs[no];return !!r&&dayN(today())-dayN(r[1])>=INT
 const dueIn=qs=>{const b=B();return qs.filter(q=>isDue(b,q[0])).sort((x,y)=>{const a=b.srs[x[0]],c=b.srs[y[0]];return a[0]-c[0]||dayN(a[1])-dayN(c[1])})};
 const dueToday=()=>B().dr===today()?0:Math.min(20,dueIn(ALL()).length);
 const bySaved=ids=>{const s=new Set(ids),b=B(),d=q=>b.srs[q[0]]?dayN(b.srs[q[0]][1]):0;return ALL().filter(q=>s.has(q[0])).sort((x,y)=>d(x)-d(y))};   /* the ones not practised for the longest time first */
-function streak(){const s=new Set(ST.days);let n=0;const d=new Date();if(!s.has(ds(d)))d.setDate(d.getDate()-1);while(s.has(ds(d))){n++;d.setDate(d.getDate()-1)}return n}
+/* ---------- daily goal and streak ----------
+   A day counts when the goal is finished: 1, 2 or 3 steps (3 = one full lesson: both parts and the test), right or wrong.
+   Any finished step counts, also a repeated one. 10 answers in practice or in a mock test count as one part.
+   ST.goal the goal · ST.td today's work {d day, m {phone: [steps, practice answers]}} · ST.sc days before this date are cut from the streak
+   ST.gt day of the last change to a harder goal, ST.gb the goal before it (going back is free for 3 days) · ST.gc time of the last change */
+const GOALS={1:['1 part','About 10 questions'],2:['2 parts','About 20 questions'],3:['1 full lesson','2 parts + the test']},PQ=10;
+const goalN=()=>GOALS[ST.goal]?ST.goal:1;
+const DEV=(()=>{let d=LS.get('scDev');if(!d){d='d'+Math.random().toString(36).slice(2,8);LS.set('scDev',d)}return d})();   /* every phone keeps its own count, so work done on two phones without internet adds up */
+const tSum=(t,i)=>Object.values(t.m||{}).reduce((n,x)=>n+(x[i]||0),0),tUnits=t=>tSum(t,0)+Math.floor(tSum(t,1)/PQ);
+const tday=d=>ST.td&&ST.td.d===(d||today())?ST.td:null,units=()=>tday()?tUnits(tday()):0,qRest=()=>tday()?tSum(tday(),1)%PQ:0;
+const dayDone=()=>ST.days.includes(today());
+let NEWDAY='';   /* the day that was finished by the work just done */
+function countDay(){const t=ST.td;if(!t||ST.days.includes(t.d)||tUnits(t)<goalN())return false;ST.days.push(t.d);ST.days.sort();NEWDAY=t.d;return true}
+/* started before midnight and finished before 3 in the morning: it counts for the day before, if that finishes its goal */
+function workDay(p){const d=today(),y=X&&X.d0;if(!y||y>=d||dayN(d)-dayN(y)!=1||new Date().getHours()>=3||ST.days.includes(y)||tday(d))return d;
+  const t=tday(y),h=t?tSum(t,0)*PQ+tSum(t,1):0,more=p?PQ:X.qs.length-Object.keys(X.mock?{}:X.first).length+1;return h+more>=goalN()*PQ?y:d}
+function work(p,q){const d=workDay(p);if(!tday(d))ST.td={d,m:{}};const m=ST.td.m||(ST.td.m={}),x=m[DEV]||(m[DEV]=[0,0]);x[0]+=p;x[1]+=q;countDay()}
+/* a lesson part or test is finished: called at the last right answer, so closing the app right after it loses nothing.
+   Repeating a very short part (the last lesson has only 3 questions in a part) counts by its questions */
+function stepWork(){if(!X||!X.step||X.wk)return;X.wk=1;const {i,k}=X.step,n=X.qs.length;stepN(i)>k&&n<HPER/2?work(0,n):work(1,0)}
+function run(){const s=new Set(ST.days),c=ST.sc||'',o=[],d=new Date();if(!s.has(ds(d)))d.setDate(d.getDate()-1);for(let k=ds(d);s.has(k)&&k>=c;k=ds(d)){o.push(k);d.setDate(d.getDate()-1)}return o}   /* the days of the streak, newest first */
+const streak=()=>run().length,half=n=>Math.ceil(n/2),nd=(n,w)=>`${n} ${w||'day'}${n==1?'':'s'}`;
+const goalFree=g=>g>=goalN()||!!ST.gt&&g>=(ST.gb||1)&&dayN(today())-dayN(ST.gt)<3;
+function setGoal(g){const o=goalN(),n=streak(),free=goalFree(g);if(g===o)return;
+  if(g>o){ST.gb=ST.gt&&dayN(today())-dayN(ST.gt)<3?Math.min(ST.gb||o,o):o;ST.gt=today()}
+  ST.goal=g;ST.gc=Date.now();if(tday())countDay();NEWDAY='';
+  if(!free){ST.gt='';const r=run(),k=half(n);if(k&&r.length>k)ST.sc=r[k-1]}save()}
+const stepsLeft=()=>lessons().reduce((n,_,i)=>n+NST-stepN(i),0);
+/* the day all lessons are finished with g parts a day: n study days left (today too, if its goal is still open), on date d */
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function readyOn(g){const left=stepsLeft(),rest=Math.max(0,g-units()),off=left<=rest?0:Math.ceil((left-rest)/g),d=new Date();d.setDate(d.getDate()+off);
+  return {left,n:left?off+(rest>0?1:0):0,d:`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`,s:`${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`}}
+const goalGrace=()=>!!ST.gt&&dayN(today())-dayN(ST.gt)<3&&(ST.gb||1)<goalN();
 /* write down one answer */
 function record(no,ok){const b=B(),r=b.srs[no];b.seen[no]=ok?1:0;
   b.srs[no]=[ok?(r?(r[1]===today()&&r[0]>0?r[0]:Math.min(r[0]+1,5)):1):0,today()];
   if(!ok){if(!b.wrong.includes(no)){b.wrong.push(no);b.wrong.sort((a,c)=>a-c)}b.fix[no]=0}
-  if(!ST.days.includes(today()))ST.days.push(today())}
+  if(!(X&&X.step))work(0,1)}   /* lesson parts count when they are finished */
 
 /* ---------- signs, in groups ---------- */
 const GR=[
@@ -1070,13 +1181,40 @@ addEventListener('popstate',()=>{const l=layer();if(!l)return;
 let MN={open:false};
 const ago=t=>{if(!t)return 'never';const m=Math.round((Date.now()-new Date(t))/60000);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
 const swRow=(k,on,t,s)=>`<button class="swr" role="switch" aria-checked="${on}" data-act="set" data-v="${k}"><span><b>${t}</b><small>${s}</small></span><i class="sw ${on?'on':''}"></i></button>`;
+const goalNow=()=>dayDone()?'done today':goalN()==1?'not done today':`${Math.min(units(),goalN())} of ${goalN()} parts today`;
+const readyCard=()=>{const R=readyOn(goalN());return `<div class="rdy">${R.left?`<small>Ready for the test</small><b>${R.d}</b><span>${nd(R.n,'study day')} left</span>`:`<small>All lessons done</small><b>You are ready!</b><span>Now take mock tests until you pass them easily.</span>`}</div>`};
+/* tap on the flame: only to look at, nothing to change here */
+function streakSheet(){const n=streak(),g=goalN(),left=stepsLeft();
+  sheet(`<h2 class="gh2 ${dayDone()?'':'off'}">${IC.fire}${n?`${n} day streak`:'No streak yet'}</h2><p>${dayDone()?'Today is done. Come back tomorrow!':g==1?'Finish 1 part today, right or wrong.':`${units()} of ${g} parts done today`}</p>
+  ${readyCard()}<ul class="gn">${left?`<li><b>${nd(left,'part')} left.</b> Do extra parts and the date comes closer.</li>`:'<li>10 practice questions count as 1 part.</li>'}<li>Your goal: <b>${GOALS[g][0]} a day</b>. You can change it in the menu.</li></ul><button class="no1" data-act="shx">Close</button>`,'flat grn gsh')}
+/* menu > Daily goal: choose the goal; an easier one cuts the streak in half, after a warning */
+function goalSheet(still){const g0=goalN(),left=stepsLeft();
+  const d=sheet(`<h2>Daily goal</h2><p>Finish it and the day counts for your streak, right or wrong.</p>
+  ${readyCard()}<div class="gls" role="radiogroup" aria-label="Daily goal">${[1,2,3].map(g=>{const r=readyOn(g);return `<button class="gl ${g0==g?'on':''}" role="radio" aria-checked="${g0==g}" data-act="goalset" data-v="${g}"><span><b>${GOALS[g][0]}</b><small>${GOALS[g][1]}</small></span>${left?`<em>${nd(r.n)}<small>${r.s}</small></em>`:''}<i>${IC.check}</i></button>`}).join('')}</div>
+  <ul class="gn">${left?`<li><b>${nd(left,'part')} left.</b> The lesson test is a part too.</li>`:''}<li>10 practice questions count as 1 part.</li><li>${goalGrace()?'You can go back to your old goal for free for 3 days.':'Harder goal: free. Easier goal: streak cut in half.'}</li></ul><button class="no1" data-act="shx">Close</button>`,'flat grn gsh');
+  if(still)d.classList.add('still')}
+function goalPick(g){const o=goalN(),n=streak(),k=half(n),a=readyOn(o),b=readyOn(g);if(g===o)return;
+  if(!goalFree(g)&&k<n)return sheet(`${b3('think')}<h2>Change to ${GOALS[g][0]} a day?</h2><p>This goal is easier, so your streak will be cut in half. Are you sure?</p><div class="cut"><span><b>${n}</b><small>now</small></span>${IC.right}<span><b>${k}</b><small>after</small></span></div>${a.left?`<p>Ready for the test on <b>${b.d}</b>, not ${a.d}.</p>`:''}<button class="go1" data-act="shx">Keep my goal</button><button class="no1 cy" data-act="goalyes" data-v="${g}">Yes, change my goal</button>`,'grn');
+  goalDo(g)}
+function goalDo(g){setGoal(g);goalTop();if(!$('#ses').innerHTML)render();goalSheet(true)}
+/* top bar: the flame is grey until today counts; small dots show the parts done today */
+function goalTop(){const g=goalN(),u=units(),d=dayDone(),f=$('.stat.f');if(!f)return;$('#sk').textContent=streak();f.classList.toggle('off',!d);
+  $('#gd').innerHTML=g>1&&!d?Array.from({length:g},(_,i)=>`<i class="${i<u?'y':''}"></i>`).join(''):'';f.setAttribute('aria-label',`Day streak ${streak()}, daily goal ${goalNow()}`)}
+/* the line on every result page */
+function goalLine(){const g=goalN(),u=units(),n=streak(),d=dayDone(),nw=NEWDAY,y=nw&&nw<today();NEWDAY='';
+  return `<div class="dg ${d||nw?'y':''} ${nw?'nw':''}">${IC.fire}<span><b>${y?`Yesterday is saved! ${nd(n)} in a row`:nw?`Day counted! ${nd(n)} in a row`:d?`${nd(n)} in a row`:g==1?'Today is not done yet':`${u} of ${g} parts done today`}</b><small>${y?'You started before midnight. Today is still open.':d?(stepsLeft()?`Ready for the test on ${readyOn(g).d}`:'Your goal for today is done'):X&&!X.step&&qRest()?`${nd(PQ-qRest(),'more question')} for 1 part`:`${nd(g-u,'more part')} for your streak`}</small></span></div>`}
+/* a new day while the app is open: the flame and the date are drawn again */
+let DAYK=today();
+function newDay(){if(today()===DAYK||!ready())return;DAYK=today();if(!X&&!F&&!$('.mkc')&&!MN.open)render();else goalTop()}
+setInterval(newDay,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay()});
 function menuHTML(){
   const L=lessons(),np=L.filter((_,i)=>passed(i)).length,pc=L.length?Math.round(100*np/L.length):0;
   const me=SY.rt?`<div class="who"><span class="av">${esc((SY.em||'?')[0])}</span><div><small>Logged in as</small><b>${esc(SY.em||'')}</b><small>${SYm?esc(SYm):SY.last?'Progress saved '+ago(SY.last):'Saving…'}</small></div></div><button class="go ghost" data-act="outask">Log out</button>`
     :PREV?`<div class="who"><span class="av">C</span><div><small>Test version</small><b>No login here</b><small>Log in on the website</small></div></div>`:'';
   return `<div class="dim" data-act="menu"></div><aside class="drawer" role="dialog" aria-label="Menu"><div class="dh"><b>Scooter Test</b><button class="x" data-act="menu" aria-label="Close menu">${IC.cross}</button></div>
   <div class="bk3"><span class="bi">🛵</span><span class="bt"><b>2026 question bank</b><small>${ALL().length} questions · ${np}/${L.length} passed</small><span class="bb"><span class="bar"><i style="width:${pc}%"></i></span><em>${pc}%</em></span></span></div>
-  <div class="swl">${swRow('snd',SNDON,'Sound','Correct, wrong and finished')}${swRow('tap',TAP1,'One-tap answers','Tap an answer and it is checked at once')}</div>
+  <div class="swl"><button class="swr" data-act="goal"><span><b>Daily goal</b><small>${GOALS[goalN()][0]} a day · ${goalNow()}</small></span>${IC.next}</button>${swRow('snd',SNDON,'Sound','Correct, wrong and finished')}</div>
+  <div class="thm"><b>When I tap an answer</b><div class="tm2" role="radiogroup" aria-label="When I tap an answer">${[[0,'Show “Check”','I can still change it',`<i class="ma">Answer</i><i class="mc">Check</i>`],[1,'Show the result','Faster, one tap less',`<i class="ma ok"><span>Answer ${IC.check}</span></i><i class="mr">Correct!</i>`]].map(([v,t,d,m])=>`<button class="${+TAP1==v?'on':''}" role="radio" aria-checked="${+TAP1==v}" data-act="tapm" data-v="${v}"><span class="mp" aria-hidden="true">${m}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>
   <div class="thm"><b>Appearance</b><div class="seg3">${[['auto','Auto'],['light','☀️ Light'],['dark','🌙 Dark']].map(([k,l])=>`<button class="${THEME==k?'on':''}" data-act="theme" data-v="${k}" aria-pressed="${THEME==k}">${l}</button>`).join('')}</div></div>
   <button class="go ghost shr" data-act="share">${IC.share}Share the app</button>
   <div style="flex:1"></div>${me}</aside>`}
@@ -1226,7 +1364,7 @@ function signSheet(no){const A=signHit(),i=A.findIndex(q=>q[0]==no);if(i<0)retur
 function render(){if(!ready())return;
   const home=S.tab=='learn'&&S.view=='map',old=$('.map'),fresh=home&&(!old||CEN);
   $$('#tabs button').forEach(t=>{const on=t.dataset.v==S.tab;t.classList.toggle('on',on);on?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
-  document.body.classList.toggle('home',home);$('#sk').textContent=streak();$('#mk').textContent=B().wrong.length;
+  document.body.classList.toggle('home',home);goalTop();$('#mk').textContent=B().wrong.length;
   const just=home&&S.just!=null;
   $('#app').innerHTML=S.view=='list'&&S.tab=='practice'?listView():S.tab=='practice'?practiceView():S.tab=='signs'?signsView():S.view=='lesson'?lessonView():mapView();
   if(home){if(CIO){CIO.disconnect();CIO=null}
@@ -1287,14 +1425,14 @@ const barCls=()=>(X.combo>=3?'hot ':'')+(X.ok.size>=X.qs.length?'done ':'');
 const counter=()=>{const n=X.qs.length,a=Object.keys(X.first).length;return X.first[X.queue[0]]==null?`${Math.min(a+1,n)}/${n}`:`${X.queue.length} left`};
 
 function start(qs,title,o){o=o||{};if(!qs.length){toast('No questions here yet');return}load3d();warm();noToast();
-  X={qs,title,kind:o.kind||'',queue:qs.map((_,i)=>i),first:{},ok:new Set(),sel:null,fb:null,combo:0,hist:[],back:null,step:o.step,rk:o.rk,rev:o.rev,more:o.more};
-  const r=o.res;if(r){Object.assign(X,{queue:r.q.slice(),first:Object.assign({},r.f),ok:new Set(r.k),combo:r.c||0,hist:r.h.map(h=>({qi:h[0],sel:h[1]})),cheered:1,motd:1});if(!X.queue.length)return finish()}
+  X={qs,title,kind:o.kind||'',queue:qs.map((_,i)=>i),first:{},ok:new Set(),sel:null,fb:null,combo:0,hist:[],back:null,step:o.step,rk:o.rk,d0:today(),rev:o.rev,more:o.more};
+  const r=o.res;if(r){Object.assign(X,{queue:r.q.slice(),first:Object.assign({},r.f),ok:new Set(r.k),combo:r.c||0,wk:r.w||0,hist:r.h.map(h=>({qi:h[0],sel:h[1]})),cheered:1,motd:1});if(!X.queue.length)return finish()}
   showQ(true)}
 function runStep(i,k,again){const st=lsteps(i)[k],rk=key(i)+'-'+k,b=B();if(again&&b.res[rk]){delete b.res[rk];save()}
   start(st.qs,`${lname(i)} · ${st.t}`,{kind:'step',step:{i,k},rk,res:again?null:resOf(i,k)})}
 /* remember where a part was stopped (the question just answered counts as done) */
 function keepPlace(){if(!X.rk)return;const q=X.queue.slice();if(X.fb){const d=q.shift();if(X.fb=='bad')q.push(d)}
-  B().res[X.rk]={n:X.qs.length,f:X.first,q,k:[...X.ok],h:X.hist.map(h=>[h.qi,h.sel]),c:X.combo,t:Date.now()}}
+  B().res[X.rk]={n:X.qs.length,f:X.first,q,k:[...X.ok],h:X.hist.map(h=>[h.qi,h.sel]),c:X.combo,t:Date.now(),w:X.wk?1:0}}
 
 function showQ(enter,dir){
   if(X.mock)return showM(enter,dir);if(X.back!=null)return showPast(dir);
@@ -1321,7 +1459,7 @@ function check(){
   const f=$('#ses .foot');f?f.outerHTML=fbHTML(q):$('#ses .ses').insertAdjacentHTML('beforeend',fbHTML(q));
   setBar(sbar(),barCls()+(ok?'up':'bad'));const bk=$('#ses .x[data-act=qback]');if(bk)bk.disabled=false;const bl=$('.bulb');if(!ok&&bl&&AIDOPEN==null)bl.classList.add('hint');
   /* saving, sound and vibration come after the picture and can never stop it */
-  [()=>was==null&&record(q[0],ok),()=>{keepPlace();save()},()=>play(ok?'ok':'bad'),()=>hap(ok?'':'bad'),seeAnswer,()=>setTimeout(prep3d,500)].forEach(f=>{try{f()}catch(e){}})}
+  [()=>was==null&&record(q[0],ok),()=>{if(ok&&X.queue.length==1)stepWork();keepPlace();save()},()=>play(ok?'ok':'bad'),()=>hap(ok?'':'bad'),seeAnswer,()=>setTimeout(prep3d,500)].forEach(f=>{try{f()}catch(e){}})}
 /* scroll so that the right answer (and the wrong one that was chosen, if there is room) can be read */
 function seeAnswer(){const s=$('#ses .sbody'),o=$('#ses .opt.ok');if(!s||!o)return;const r0=s.getBoundingClientRect(),vw=$('#ses .sbody .vw'),r={top:r0.top+(vw?vw.offsetHeight+4:0),bottom:r0.bottom},a=o.getBoundingClientRect(),w=$('#ses .opt.bad'),b=w&&w.getBoundingClientRect(),room=r.bottom-r.top-56;
   let t=a.top,e=a.bottom;if(b&&Math.max(e,b.bottom)-Math.min(t,b.top)<=room){t=Math.min(t,b.top);e=Math.max(e,b.bottom)}
@@ -1361,18 +1499,18 @@ let WRM=0;function warm(){if(WRM)return;WRM=1;setTimeout(()=>['ok','no','yes','f
 /* ---------- end of a quiz ---------- */
 const ringHTML=(sc,n,c,lab)=>{const r=60,C=2*Math.PI*r;return `<div class="sring"><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="${r}" style="stroke:var(--line)"/>${sc?`<circle class="v" cx="66" cy="66" r="${r}" style="stroke:${c}" stroke-dasharray="${C*sc/n} ${C}"/>`:''}</svg><b>${sc}/${n}<small>${lab}</small></b></div>`};
 function endScreen(o){X.end=1;clearTimeout(CHT);
-  paint(`<div class="ses"><div class="sbody"><div class="wrap endw">${b3(o.pose)}<h1>${o.h}</h1><p>${o.p}</p>${o.ring||''}${o.rows||''}</div></div><div class="foot"><div class="wrap btns">${o.btn}</div></div></div>`)}
+  paint(`<div class="ses"><div class="sbody"><div class="wrap endw">${b3(o.pose)}<h1>${o.h}</h1><p>${o.p}</p>${o.ring||''}${goalLine()}${o.rows||''}</div></div><div class="foot"><div class="wrap btns">${o.btn}</div></div></div>`)}
 const missRows=()=>{const A=X.qs.map((q,i)=>[q,i]).filter(([,i])=>X.first[i]===false);return A.length?`<section class="wrl"><h3>Look at ${A.length==1?'this one':'these'} again</h3>${A.map(([q,i])=>qrow(q,{you:(X.hist.find(h=>h.qi===i)||{}).sel})).join('')}</section>`:''};
 function finish(){const n=X.qs.length,sc=Object.values(X.first).filter(Boolean).length,b=B();if(X.rk)delete b.res[X.rk];
   if(!X.step)return endSet(sc,n);X.step.k<NST-1?endPart(sc,n):endTest(sc,n)}
-function endPart(sc,n){const {i,k}=X.step,nx=lsteps(i)[k+1];stepDone(i,k);save();play('pass');if(sc==n)setTimeout(confetti,250);
+function endPart(sc,n){const {i,k}=X.step,nx=lsteps(i)[k+1];stepWork();stepDone(i,k);save();play('pass');if(sc==n)setTimeout(confetti,250);
   endScreen({pose:sc==n?'yes':'ok',h:`Part ${k+1} done!`,p:sc==n?'Perfect. Every answer right the first time.':`You fixed ${n-sc==1?'the one':`all ${n-sc}`} you missed. ${n-sc==1?'It is':'They are'} saved in Mistakes.`,ring:ringHTML(sc,n,sc==n?'#58cc02':'#ffb020','first try'),rows:missRows(),
     btn:`<button class="go" data-act="nextstep">${k+1<NST-1?`Next: ${nx.t}`:'Take the lesson test'}</button><button class="go ghost" data-act="close">Back to the lesson</button>`})}
-function endTest(sc,n){const {i}=X.step,b=B(),K=key(i),nd=need(n),ok=sc>=nd,was=passed(i);b.best[K]=Math.max(b.best[K]||0,sc);b.last[K]=sc;save();
+function endTest(sc,n){const {i}=X.step,b=B(),K=key(i),nd=need(n),ok=sc>=nd,was=passed(i);stepWork();b.best[K]=Math.max(b.best[K]||0,sc);b.last[K]=sc;save();
   if(!ok){play('done');return endScreen({pose:'think',h:'Almost there!',p:`You need ${nd} of ${n} to pass. Look at the ones you missed, then try again.`,ring:ringHTML(sc,n,'#ff9600',`pass ${nd}`),rows:missRows(),btn:`<button class="go" data-act="redo">Try the test again</button><button class="go ghost" data-act="close">Back to the lesson</button>`})}
   play('pass');setTimeout(confetti,250);CEN=true;S.mapY=null;if(!was)S.just=i;
   const L=lessons(),nx=L[i+1]&&isH(i+1)==isH(i)?i+1:-1,g=curOf(false)<0,h=curOf(true)<0,fin=!was&&(isH(i)?h:g),road=`<button class="go ghost" data-act="road" data-v="${nx>=0?nx:i}">Back to the road</button>`,ring=ringHTML(sc,n,'#58cc02','passed');
-  if(fin){S.just=i;const all=g&&h;return endScreen({pose:'cup',h:all?'You passed every lesson!':isH(i)?'Hazard lessons done!':`All ${NG()} lessons passed!`,p:all?'You know the whole question bank. Now take mock tests until you pass them easily.':isH(i)?'Finish the other lessons too, then take a mock test.':`Next come ${L.length-NG()} hazard lessons. They are ${MOCK.haz} of the 50 questions in the real test.`,ring,
+  if(fin){S.just=i;const all=g&&h;return endScreen({pose:'cup',h:all?'You passed every lesson!':isH(i)?'Hazard lessons done!':`All ${NG()} lessons passed!`,p:all?'You know the whole question bank. Now take mock tests until you pass them easily. Practice keeps your streak going.':isH(i)?'Finish the other lessons too, then take a mock test.':`Next come ${L.length-NG()} hazard lessons. They are ${MOCK.haz} of the 50 questions in the real test.`,ring,
     btn:(all?`<button class="go" data-act="pr" data-v="mock">Take a mock test</button>`:`<button class="go" data-act="golesson" data-v="${isH(i)?curOf(false):NG()}">${isH(i)?`Go to Lesson ${curOf(false)+1}`:'Go to Hazard 1'}</button>`)+road})}
   endScreen({pose:sc==n?'cup':'yes',h:`${lname(i)} passed!`,p:sc==n?'Perfect score. That would be a pass in the real test too.':'That would be a pass in the real test too.',ring,rows:missRows(),
     btn:(nx>=0&&lessonOpen(nx)?`<button class="go" data-act="golesson" data-v="${nx}">Go to ${lname(nx)}</button>`:'')+road})}
@@ -1394,7 +1532,7 @@ let MT=0;
 function mockSave(){LS.set(MRUN,JSON.stringify({q:X.qs.map(q=>q[0]),a:X.ans,at:X.at,el:Math.round(X.el)}))}
 function mockStart(fresh){let m=!fresh&&mockSaved();
   if(!m){const h=shuf(HZ()).slice(0,MOCK.haz);m={q:shuf(shuf(Q()).slice(0,MOCK.n-h.length).concat(h)).map(q=>q[0]),a:{},at:0,el:0}}
-  warm();noToast();X={mock:true,kind:'mock',qs:m.q.map(n=>data.by.get(n)),ans:m.a,at:m.at,el:m.el,hist:[],back:null,tk:performance.now()};
+  warm();noToast();X={mock:true,kind:'mock',d0:today(),qs:m.q.map(n=>data.by.get(n)),ans:m.a,at:m.at,el:m.el,hist:[],back:null,tk:performance.now()};
   clearInterval(MT);MT=setInterval(mockTick,500);mockSave();showQ(true)}
 const mockLeft=()=>Math.max(0,MOCK.min*60000-X.el);
 function mockTick(){if(!X||!X.mock||X.end){clearInterval(MT);return}const n=performance.now(),d=n-X.tk;X.tk=n;if(document.visibilityState=='visible')X.el+=Math.min(d,1500);   /* the clock stops while the app is in the background */
@@ -1531,7 +1669,8 @@ const ACT={
   more:()=>{const y=scrollY;S.listN+=40;render();scrollTo(0,y)},
   rm:v=>dropQ(+v,'rm'),unstar:v=>dropQ(+v,'unstar'),undo:()=>{const f=TFN;const d=$('.toast');d&&d.remove();TFN=null;f&&f()},
   star:v=>{const b=B(),no=+v,i=b.star.indexOf(no),on=i<0;on?b.star.push(no):b.star.splice(i,1);save();$$(`.star[data-v="${no}"]`).forEach(e=>{e.classList.toggle('on',on);e.setAttribute('aria-pressed',on);e.setAttribute('aria-label',on?'Remove star':'Star this question')})},
-  streak:()=>{const n=streak(),d=ST.days.includes(today());toast(!n?'Answer one question a day to build a streak.':d?`${n} day${n==1?'':'s'} in a row. Come back tomorrow!`:`${n} day${n==1?'':'s'} in a row. Answer a question today to keep it.`)},
+  streak:()=>streakSheet(),
+  goal:()=>{MN.open=false;menuShow();goalSheet()},goalset:v=>goalPick(+v),goalyes:v=>goalDo(+v),
   /* quiz */
   pick:v=>pick(+v),check,cont,quit:leave,close:closeSes,
   qback:()=>{if(!X)return;AIDOPEN=null;if(X.back==null){if(!X.hist.length)return;X.back=X.hist.length-1-(X.fb?1:0);if(X.back<0){X.back=null;return}}else if(X.back>0)X.back--;else return;showQ(false,'bk')},
@@ -1552,7 +1691,7 @@ const ACT={
   sv:v=>{S.sv=v;S.signF='';render()},rule:v=>ruleSheet(v),rulego:v=>{const n=RULL.find(r=>r[0]==v)[1];closeSheet();start(shuf(ruleQ(v)),n,{kind:'rule'})},
   sign:v=>signSheet(+v),shx:closeSheet,mkgo:()=>{const p=mkPick();closeSheet();start(p,'Mistakes',{kind:'wrong'})},
   menu:menuToggle,share,retry:boot,
-  set:v=>{if(v=='snd'){SNDON=!SNDON;LS.set('scSnd',SNDON?'1':'0');play('ok')}else{TAP1=!TAP1;LS.set('scTap',TAP1?'1':'0')}menuShow()},
+  set:()=>{SNDON=!SNDON;LS.set('scSnd',SNDON?'1':'0');play('ok');menuShow()},tapm:v=>{TAP1=v==='1';LS.set('scTap',v);menuShow()},
   theme:v=>{THEME=v;LS.set('scTheme',v);applyTheme();menuShow()},
   outask:()=>{MN.open=false;menuShow();sheet(`${b3('no')}<h2>Log out?</h2><p>Your progress stays in your account. Log in again to see it.</p><button class="go1" data-act="outyes">Log out</button><button class="no1" data-act="shx">Stay logged in</button>`,'red')},
   outyes:()=>logOut(),outask2:()=>logOut(),outnow:()=>logOut(true)};
