@@ -822,6 +822,33 @@ body:has(>.mkc) #app *{animation-play-state:paused}
 .drawer .thm b{margin-bottom:6px}
 .drawer .thm .tm2 b{margin-bottom:0}
 .tm2 button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+/* low screens (small phones, phones turned sideways): every button of a pop-up can be reached */
+@media (max-height:600px){.mkc-b .cut{margin:6px 0}.mkc-b .cut b{font-size:32px}.mkc-b h2{margin-bottom:4px}}
+@media (max-height:480px){.mkc-b{overflow-y:auto;max-height:calc(100dvh - 24px);padding-top:18px}.mkc-b.flat{padding-top:18px}.mkc-b>.b3i{display:none}.mkc-b .simg{max-height:32dvh;width:auto;margin:0 auto}}
+.backf.l1 .big{font-size:20px}
+.backf.l2 .big{font-size:17px}
+@media (max-height:480px){.backf .big{font-size:19px}.backf.l1 .big{font-size:16px}.backf.l2 .big{font-size:14.5px}}
+/* admin: who uses the app */
+.adr{margin:12px 0 14px}
+.adc{padding:14px;border-radius:20px;background:var(--tile);margin-bottom:10px}
+.adh{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+.adh>div{min-width:0;flex:1}
+.adh b{display:block;font-size:16px;font-weight:900;overflow-wrap:anywhere;line-height:1.2}
+.adh small{font-size:13px;font-weight:700;color:var(--mute)}
+.adh .av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#58cc02;color:#fff;font-weight:900;font-size:18px;text-transform:uppercase}
+.adg{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin:11px 0 8px}
+.adg span{font-size:12px;font-weight:700;color:var(--mute)}
+.adg b{display:block;font-size:18px;font-weight:900;color:var(--ink)}
+.adc p{margin:0;font-size:13px;font-weight:700;color:var(--mute);line-height:1.45}
+.adc p b.y{color:light-dark(#3d8a00,#8be04a)}
+.recs:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+.adb{height:9px;border-radius:9px;background:var(--line);overflow:hidden}
+.adb i{display:block;height:100%;border-radius:9px;background:#58cc02}
+.adc dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0 0;font-size:13.5px;font-weight:700}
+.adc dt{color:var(--mute)}
+.adc dd{margin:0;text-align:right;color:var(--ink);font-weight:800}
+.adc dd.y{color:light-dark(#3d8a00,#8be04a)}
+.adr{min-height:46px}
 </style>
 </head>
 <body>
@@ -858,10 +885,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today=()=>ds(new Date());
-const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b78';
+const BUILD='b80';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -876,7 +903,8 @@ function tidyST(){let n0=0;ST.days=ST.days||[];ST.snd=true;const b=ST[BK];
 if(tidyST())LS.set('scooterTW',JSON.stringify(ST));
 /* Claude test version only: starts with a 10 day streak and a goal of 2 parts, to try the daily goal and its warning */
 if(PREV&&!ST.demo){ST.demo=1;const u=new Set(ST.days);u.delete(today());for(let i=1;i<=10;i++){const d=new Date();d.setDate(d.getDate()-i);u.add(ds(d))}const c=new Date();c.setDate(c.getDate()-10);ST.days=[...u].sort();ST.sc=ds(c);ST.goal=2;ST.gt='';ST.gc=1;LS.set('scooterTW',JSON.stringify(ST))}
-function save(){ST.ts=Date.now();LS.set('scooterTW',JSON.stringify(ST));try{syLater()}catch(e){}}
+let FULL=0;function save(){ST.ts=Date.now();ST.j=ST.j||ST.days[0]||today();   /* j: the day this person started */
+  if(!LS.set('scooterTW',JSON.stringify(ST))&&!FULL){FULL=1;setTimeout(()=>toast('Your phone storage is full, so progress is not saved on this phone.'),600)}try{syLater()}catch(e){}}
 function setST(n){ST=n;tidyST();LS.set('scooterTW',JSON.stringify(ST))}
 const B=()=>{const b=ST[BK]||(ST[BK]={});for(const k of ['best','last','seen','fix','res','rev'])b[k]=b[k]||{};for(const k of ['wrong','star','mock'])b[k]=b[k]||[];
   if(!b.srs){b.srs={};for(const k in b.seen)b.srs[k]=[b.seen[k]?1:0,today()]}
@@ -921,8 +949,8 @@ async function syNow(){
     else{const rt=rem.ts||0,lt=ST.ts||0,base=SY.sts;
       if(!ST.owner){setST(Object.assign(mergeST(ST,rem),{owner:SY.uid,ts:Date.now()}));changed=true}   /* first login on this phone: keep both */
       else if(rt!==lt&&rt!==base){   /* the cloud copy was changed on another phone */
-        if(base&&lt>base)setST(Object.assign(mergeST(ST,rem),{owner:SY.uid,ts:Date.now()}));   /* and here too: join them */
-        else if(base||rt>lt)setST(Object.assign(rem,{owner:SY.uid}));
+        if(!base||lt>base)setST(Object.assign(mergeST(ST,rem),{owner:SY.uid,ts:Date.now()}));   /* and here too, or it is not known (after logging in again): join them */
+        else setST(Object.assign(rem,{owner:SY.uid}));
         changed=true}}
     if(changed&&countDay()){NEWDAY='';setST(ST)}   /* the parts done on two phones can finish the day together */
     if(!has||(ST.ts||0)!==(rem.ts||0)){const ts=ST.ts;
@@ -931,16 +959,16 @@ async function syNow(){
     else{SYm='';SY.sts=ST.ts}
     if(!SYm)SY.last=Date.now();sySave();
     if(changed&&!X&&!F&&!$('.mkc')&&ready())render();
-  }catch(e){SYm='Offline. Will save when you are back online.'}finally{SYrun=null;if(MN.open)menuShow();if(!SYm&&SY.rt&&unsaved())syNow()}})();return SYrun}   /* answered while it was saving: save again at once */
+  }catch(e){SYm='Offline. Will save when you are back online.'}finally{SYrun=null;if(MN.open)menuShow();expired();if(!SYm&&SY.rt&&unsaved())syNow()}})();return SYrun}   /* answered while it was saving: save again at once */
 let SYtry=0;
 function syLater(){if(!SY.rt)return;clearTimeout(SYtm);if(Date.now()-SYtry>45000){SYtry=Date.now();syNow()}SYtm=setTimeout(()=>{SYtry=Date.now();syNow()},3000)}   /* 3 s after the last answer, and at least every 45 s while answering */
 document.addEventListener('visibilitychange',()=>{if(!SY.rt)return;clearTimeout(SYtm);syNow()});
 addEventListener('online',()=>{if(SY.rt)syNow();if(!ready())boot();else if(!data.pics)loadPics()});
 const HOME_URL=()=>location.origin+location.pathname;
 const NETMSG='Cannot reach the server. Check your internet and try again.';
-function syErr(m){m=String(m||'');return /invalid login/i.test(m)?'Wrong email or password. New here? Tap Create account.':/rate limit|too many/i.test(m)?'Too many emails were sent. Please wait an hour and try again.':/not confirmed/i.test(m)?'Please open the confirmation link in your email first.':/already registered|already exists/i.test(m)?'This email already has an account. Tap Log in.':m}
+function syErr(m){m=String(m||'');return /invalid login/i.test(m)?'Wrong email or password. New here? Tap Create account.':/rate limit|too many/i.test(m)?'Too many emails were sent. Please wait an hour and try again.':/not confirmed/i.test(m)?'Please open the confirmation link in your email first.':/not authorized/i.test(m)?'We cannot send the email to this address yet. Please tell Majid.':/already registered|already exists/i.test(m)?'This email already has an account. Tap Log in.':m}
 async function syAuth(kind,em,pw){try{const r=await syReq(kind=='up'?'/auth/v1/signup?redirect_to='+encodeURIComponent(HOME_URL()):'/auth/v1/token?grant_type=password',{m:'POST',b:{email:em,password:pw},noauth:1});const j=await r.json();
-  if(!r.ok)return syErr(j.msg||j.error_description||j.message||'Failed');const ids=(j.user||j).identities;if(kind=='up'&&!j.access_token&&Array.isArray(ids)&&!ids.length)return 'This email already has an account. Tap Log in and use your password.';if(!j.access_token)return 'CONFIRM';SY.sts=null;syTok(j);await syNow();return ''}catch(e){return NETMSG}}
+  if(!r.ok)return syErr(j.msg||j.error_description||j.message||'Failed');const ids=(j.user||j).identities;if(kind=='up'&&!j.access_token&&Array.isArray(ids)&&!ids.length)return 'This email already has an account. Tap Log in and use your password.';if(!j.access_token)return 'CONFIRM';const u=SY.uid;syTok(j);if(SY.uid!==u)SY.sts=null;await syNow();return ''}catch(e){return NETMSG}}
 async function syRecover(em){try{const r=await syReq('/auth/v1/recover?redirect_to='+encodeURIComponent(HOME_URL()),{m:'POST',b:{email:em},noauth:1});if(r.ok)return '';const j=await r.json().catch(()=>({}));return /rate limit|too many/i.test(j.msg||j.error_description||j.message||'')||r.status==429?syErr('rate limit'):'Could not send the email ('+r.status+').'}catch(e){return NETMSG}}
 async function syNewPw(pw){try{const r=await syApi('/auth/v1/user',{m:'PUT',b:{password:pw}});if(!r.ok){const j=await r.json().catch(()=>({}));return j.msg||j.error_description||'Could not change the password ('+r.status+').'}return ''}catch(e){return NETMSG}}
 
@@ -960,9 +988,11 @@ function gateHTML(){const m=GT.m;
   <div class="seg" style="margin:16px 0 10px"><button class="${m=='in'?'on':''}" data-act="gtab" data-v="in">Log in</button><button class="${m=='up'?'on':''}" data-act="gtab" data-v="up">Create account</button></div>
   ${em}${pwbox('Password (6+ characters)',m=='up'?'new-password':'current-password')}${msg}
   <button class="go" data-act="gsub" ${wait}>${GT.busy?'Please wait…':m=='up'?'Create account':'Log in'}</button>
-  ${m=='in'?`<button class="glink" data-act="gtab" data-v="forgot">Forgot password?</button>`:`<p class="muted" style="margin-top:14px">Free. Your progress is saved in your account.</p>`}`;
+  ${m=='in'?`<button class="glink" data-act="gtab" data-v="forgot">Forgot password?</button>`:`<p class="muted" style="margin-top:14px">Free. Your progress is saved in your account. The maker of this app can see your email and progress.</p>`}`;
   return `<div class="gbox">${b3(m=='sent'?'ok':m=='forgot'||m=='newpw'?'think':'hi')}${body}</div>`}
 function gateShow(){let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.appendChild(g)}g.innerHTML=gateHTML()}
+/* the login has ended (for example after a password change): say so, but never in the middle of a quiz */
+function expired(){if(PREV||SY.rt||!SY.uid||X||F||MN.open||$('.mkc,#gate'))return;GT.m='in';GT.err='Please log in again. Your progress on this phone is safe.';GT.em=SY.em||GT.em;gateShow()}
 function gateHide(){const g=$('#gate');if(g)g.remove()}
 async function gateSubmit(){gkeep();const em=GT.em.trim(),pw=GT.pw;SY.draft=em;sySave();
   if(!em||pw.length<6){GT.err='Enter your email and a password of at least 6 characters.';gateShow();return}
@@ -984,7 +1014,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Enter'&&$('#gate')){e.prevent
 function gateStart(){if(PREV)return;
   if(AUTHLINK&&AUTHLINK.type=='recovery'&&SY.rt){GT.m='newpw';gateShow();return}
   if(AUTHLINK&&AUTHLINK.err&&!SY.rt){GT.err='That email link has expired or was already used. Please log in, or ask for a new link.';gateShow();return}
-  if(!SY.rt){gateShow();return}
+  if(!SY.rt){expired();if(!$('#gate'))gateShow();return}
   syNow()}
 /* ---------- questions, lessons, pictures ---------- */
 const data={q:[],hz:[],all:[],by:new Map(),L:[],pics:null};
@@ -1169,7 +1199,7 @@ function vcheck(){if(PREV||Date.now()-VCt<60000)return;VCt=Date.now();
 setTimeout(vcheck,2500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')vcheck()});
 
 /* ---------- phone back button and back swipe: close the top screen, do not leave the app ---------- */
-const layer=()=>$('.zoom')?'zoom':$('.mkc')?'sheet':MN.open?'menu':X||F?'ses':$('#gate')?'':S.view=='lesson'?'lesson':S.view=='list'?'list':S.tab!='learn'?'tab':'';
+const layer=()=>$('.zoom')?'zoom':$('.mkc')?'sheet':MN.open?'menu':X||F?'ses':$('#gate')?'':S.view=='lesson'?'lesson':S.view=='list'||S.view=='admin'?'list':S.tab!='learn'?'tab':'';
 function guard(){document.documentElement.classList.toggle('lock',!!(X||F||$('#gate')));if(layer()&&!(history.state&&history.state.g))try{history.pushState({g:1},'')}catch(e){}}
 addEventListener('popstate',()=>{const l=layer();if(!l)return;
   if(l=='zoom')$('.zoom').remove();else if(l=='sheet')closeSheet();else if(l=='menu')menuToggle();
@@ -1191,7 +1221,7 @@ function streakSheet(){const n=streak(),g=goalN(),left=stepsLeft();
 function goalSheet(still){const g0=goalN(),left=stepsLeft();
   const d=sheet(`<h2>Daily goal</h2><p>Finish it and the day counts for your streak, right or wrong.</p>
   ${readyCard()}<div class="gls" role="radiogroup" aria-label="Daily goal">${[1,2,3].map(g=>{const r=readyOn(g);return `<button class="gl ${g0==g?'on':''}" role="radio" aria-checked="${g0==g}" data-act="goalset" data-v="${g}"><span><b>${GOALS[g][0]}</b><small>${GOALS[g][1]}</small></span>${left?`<em>${nd(r.n)}<small>${r.s}</small></em>`:''}<i>${IC.check}</i></button>`}).join('')}</div>
-  <ul class="gn">${left?`<li><b>${nd(left,'part')} left.</b> The lesson test is a part too.</li>`:''}<li>10 practice questions count as 1 part.</li><li>${goalGrace()?'You can go back to your old goal for free for 3 days.':'Harder goal: free. Easier goal: streak cut in half.'}</li></ul><button class="no1" data-act="shx">Close</button>`,'flat grn gsh');
+  <ul class="gn">${left?`<li><b>${nd(left,'part')} left.</b> The lesson test is a part too.</li>`:''}<li>10 practice questions count as 1 part.</li><li>${goalGrace()?`You can go back to your old goal for free ${3-(dayN(today())-dayN(ST.gt))==1?'today':`for ${3-(dayN(today())-dayN(ST.gt))} days`}.`:'Harder goal: free. Easier goal: streak cut in half.'}</li></ul><button class="no1" data-act="shx">Close</button>`,'flat grn gsh');
   if(still)d.classList.add('still')}
 function goalPick(g){const o=goalN(),n=streak(),k=half(n),a=readyOn(o),b=readyOn(g);if(g===o)return;
   if(!goalFree(g)&&k<n)return sheet(`${b3('think')}<h2>Change to ${GOALS[g][0]} a day?</h2><p>This goal is easier, so your streak will be cut in half. Are you sure?</p><div class="cut"><span><b>${n}</b><small>now</small></span>${IC.right}<span><b>${k}</b><small>after</small></span></div>${a.left?`<p>Ready for the test on <b>${b.d}</b>, not ${a.d}.</p>`:''}<button class="go1" data-act="shx">Keep my goal</button><button class="no1 cy" data-act="goalyes" data-v="${g}">Yes, change my goal</button>`,'grn');
@@ -1210,10 +1240,10 @@ setInterval(newDay,30000);document.addEventListener('visibilitychange',()=>{if(!
 function menuHTML(){
   const L=lessons(),np=L.filter((_,i)=>passed(i)).length,pc=L.length?Math.round(100*np/L.length):0;
   const me=SY.rt?`<div class="who"><span class="av">${esc((SY.em||'?')[0])}</span><div><small>Logged in as</small><b>${esc(SY.em||'')}</b><small>${SYm?esc(SYm):SY.last?'Progress saved '+ago(SY.last):'Saving…'}</small></div></div><button class="go ghost" data-act="outask">Log out</button>`
-    :PREV?`<div class="who"><span class="av">C</span><div><small>Test version</small><b>No login here</b><small>Log in on the website</small></div></div>`:'';
+    :!PREV&&SY.uid?`<button class="go" data-act="relog">Log in again to save</button>`:PREV?`<div class="who"><span class="av">C</span><div><small>Test version</small><b>No login here</b><small>Log in on the website</small></div></div>`:'';
   return `<div class="dim" data-act="menu"></div><aside class="drawer" role="dialog" aria-label="Menu"><div class="dh"><b>Scooter Test</b><button class="x" data-act="menu" aria-label="Close menu">${IC.cross}</button></div>
   <div class="bk3"><span class="bi">🛵</span><span class="bt"><b>2026 question bank</b><small>${ALL().length} questions · ${np}/${L.length} passed</small><span class="bb"><span class="bar"><i style="width:${pc}%"></i></span><em>${pc}%</em></span></span></div>
-  <div class="swl"><button class="swr" data-act="goal"><span><b>Daily goal</b><small>${GOALS[goalN()][0]} a day · ${goalNow()}</small></span>${IC.next}</button>${swRow('snd',SNDON,'Sound','Correct, wrong and finished')}</div>
+  <div class="swl"><button class="swr" data-act="goal"><span><b>Daily goal</b><small>${GOALS[goalN()][0]} a day · ${goalNow()}</small></span>${IC.next}</button>${swRow('snd',SNDON,'Sound','Correct, wrong and finished')}${isAdmin()?`<button class="swr" data-act="admin"><span><b>Who uses the app</b><small>Only you can see this</small></span>${IC.next}</button>`:''}</div>
   <div class="thm"><b>When I tap an answer</b><div class="tm2" role="radiogroup" aria-label="When I tap an answer">${[[0,'Show “Check”','I can still change it',`<i class="ma">Answer</i><i class="mc">Check</i>`],[1,'Show the result','Faster, one tap less',`<i class="ma ok"><span>Answer ${IC.check}</span></i><i class="mr">Correct!</i>`]].map(([v,t,d,m])=>`<button class="${+TAP1==v?'on':''}" role="radio" aria-checked="${+TAP1==v}" data-act="tapm" data-v="${v}"><span class="mp" aria-hidden="true">${m}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div></div>
   <div class="thm"><b>Appearance</b><div class="seg3">${[['auto','Auto'],['light','☀️ Light'],['dark','🌙 Dark']].map(([k,l])=>`<button class="${THEME==k?'on':''}" data-act="theme" data-v="${k}" aria-pressed="${THEME==k}">${l}</button>`).join('')}</div></div>
   <button class="go ghost shr" data-act="share">${IC.share}Share the app</button>
@@ -1349,6 +1379,28 @@ function listView(){
   return head+`<p class="sub">${w?`${n} saved. They stay here until you remove them.`:`${n} question${n==1?'':'s'} you starred.`}</p><div class="stk2"><button class="go" data-act="pr" data-v="${S.list}10">Practise ${n>10?10:n==1?'this question':`all ${n}`}</button>${n>10?`<button class="go ghost" data-act="pr" data-v="${S.list}">Practise all ${n}</button>`:''}</div><div class="wrl">${shown.map(q=>qrow(q,{rm:w?'rm':'unstar'})).join('')}</div>${n>S.listN?`<button class="go ghost" data-act="more">Show more</button>`:''}`;
 }
 
+/* ---------- admin: who uses the app. Only the owner gets rows from the server, whatever this page shows ---------- */
+const OWNER='f81e8e27-697b-4603-a494-d091df1fca71',isAdmin=()=>PREV||!!SY.rt&&SY.uid===OWNER,ADM={rows:null,busy:false,err:'',q:''};
+async function admLoad(){if(ADM.busy)return;ADM.busy=true;ADM.err='';admDraw();
+  try{if(PREV)ADM.rows=admSample();else{const r=await syApi('/rest/v1/scooter_progress?select=user_id,email,updated_at,data&order=updated_at.desc&limit=1000');if(!r.ok)throw 0;ADM.rows=await r.json()}}
+  catch(e){ADM.err='The list could not be loaded. Check your internet and try again.'}ADM.busy=false;admDraw()}
+function admDraw(){if(S.view!='admin'||$('#ses').innerHTML)return;const y=scrollY;render();scrollTo(0,y)}
+/* the numbers of one person, counted with the same functions as in their own app */
+function admInfo(r){const mine=ST;try{ST=JSON.parse(JSON.stringify(r.data||{}));ST.days=Array.isArray(ST.days)?ST.days:[];const b=B(),L=lessons(),sn=Object.values(b.seen),m=b.mock[b.mock.length-1],R=readyOn(goalN());
+    return {pas:L.filter((_,i)=>passed(i)).length,n:L.length,st:streak(),sn:sn.length,ok:sn.length?Math.round(100*sn.filter(x=>x===1).length/sn.length):0,m:m&&m.n?`${m.s}/${m.n}`:'–',mp:m&&m.s>=need(m.n),g:GOALS[goalN()][0],u:units(),from:[ST.j,ST.days[0]].filter(Boolean).sort()[0],rd:R.left?R.d:''}}
+  catch(e){return null}finally{ST=mine}}
+const dLong=k=>{const [y,m,d]=String(k).split('-');return `${+d} ${MON[m-1]} ${y}`};
+function adminView(){
+  if(!isAdmin())return `<button class="lback" data-act="listback">${IC.back}Lessons</button>`;
+  if(!ADM.rows&&!ADM.busy&&!ADM.err)setTimeout(admLoad,0);
+  const A=ADM.rows||[],day=t=>dayN(today())-dayN(ds(new Date(t))),tod=A.filter(r=>day(r.updated_at)<=0).length,wk=A.filter(r=>day(r.updated_at)<7).length;
+  return `<button class="lback" data-act="listback">${IC.back}Lessons</button><h1 class="pg">Who uses the app</h1><p class="sub">${PREV?'Example people. The real list is on the website, only for you.':'Only you can see this page.'}</p>
+  ${ADM.rows?`<div class="recs"><div><b>${A.length}</b><small>People</small></div><div><b>${tod}</b><small>Active today</small></div><div><b>${wk}</b><small>Last 7 days</small></div></div>`:''}
+  <button class="go ghost adr" data-act="admload" ${ADM.busy?'disabled':''}>${ADM.busy?'Loading…':'Refresh'}</button>${ADM.err?`<p class="gerr">${ADM.err}</p>`:''}
+  ${A.map(r=>{const o=admInfo(r),me=r.user_id===SY.uid;return `<section class="adc"><div class="adh"><span class="av">${esc((r.email||'?')[0])}</span><div><b>${esc(r.email||'No email')}</b><small>${me?'You · ':''}Active ${ago(r.updated_at)}</small></div></div>${o?`<div class="adb"><i style="width:${o.n?Math.round(100*o.pas/o.n):0}%"></i></div><div class="adg"><span><b>${o.pas}/${o.n}</b>Lessons</span><span><b>${o.st}</b>Day streak</span><span><b>${o.sn}</b>Answered</span><span><b>${o.sn?o.ok+'%':'–'}</b>Correct</span></div><dl><dt>Last mock test</dt><dd class="${o.mp?'y':''}">${o.m}</dd><dt>Daily goal</dt><dd>${o.g} (${o.u} done today)</dd><dt>Started</dt><dd>${o.from?dLong(o.from):'–'}</dd><dt>Ready for the test</dt><dd>${o.rd||'All lessons done'}</dd></dl>`:'<p>This person’s progress could not be read.</p>'}</section>`}).join('')}`}
+function admSample(){const D=k=>{const d=new Date();d.setDate(d.getDate()-k);return ds(d)},T=h=>new Date(Date.now()-h*36e5).toISOString(),run=(a,n)=>Array.from({length:n},(_,i)=>D(a+i)).reverse(),be=n=>Object.fromEntries(Array.from({length:n},(_,i)=>[i,19])),se=(n,w)=>Object.fromEntries(Array.from({length:n},(_,i)=>[i+1,i%w?1:0]));
+  return [['example-one@mail.com',.4,{days:run(0,14),goal:2,td:{d:today(),m:{a:[2,0]}},[BK]:{best:be(9),seen:se(190,11),mock:[{s:44,n:50}]}}],['example-two@mail.com',20,{days:run(1,3),[BK]:{best:be(2),stp:{2:1},seen:se(51,5)}}],['example-three@mail.com',300,{days:run(12,1),[BK]:{stp:{0:1},seen:se(10,3)}}]].map(([email,h,data],i)=>({user_id:'x'+i,email,updated_at:T(h),data}))}
+
 /* ---------- signs page ---------- */
 const signHit=()=>{const f=S.signF.trim().toLowerCase();return f?signQ().filter(q=>(ans(q)+' '+q[2]+' '+(GOF[q[0]]||[])[1]).toLowerCase().includes(f)):signQ(S.signG)};
 function signGrid(){const g=GR.find(x=>x[0]==S.signG),f=S.signF.trim(),A=signHit();
@@ -1362,11 +1414,11 @@ function signSheet(no){const A=signHit(),i=A.findIndex(q=>q[0]==no);if(i<0)retur
 
 /* ---------- draw the page ---------- */
 function render(){if(!ready())return;
-  const home=S.tab=='learn'&&S.view=='map',old=$('.map'),fresh=home&&(!old||CEN);
+  expired();const home=S.tab=='learn'&&S.view=='map',old=$('.map'),fresh=home&&(!old||CEN);
   $$('#tabs button').forEach(t=>{const on=t.dataset.v==S.tab;t.classList.toggle('on',on);on?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
   document.body.classList.toggle('home',home);goalTop();$('#mk').textContent=B().wrong.length;
   const just=home&&S.just!=null;
-  $('#app').innerHTML=S.view=='list'&&S.tab=='practice'?listView():S.tab=='practice'?practiceView():S.tab=='signs'?signsView():S.view=='lesson'?lessonView():mapView();
+  $('#app').innerHTML=S.view=='admin'?adminView():S.view=='list'&&S.tab=='practice'?listView():S.tab=='practice'?practiceView():S.tab=='signs'?signsView():S.view=='lesson'?lessonView():mapView();
   if(home){if(CIO){CIO.disconnect();CIO=null}
     requestAnimationFrame(()=>{if(!$('.map'))return;
       if(CEN||S.mapY==null){if(fresh){centerMap();setTimeout(()=>{if(scrollY<5&&S.view=='map'&&S.tab=='learn')centerMap()},350)}}else scrollTo(0,S.mapY);
@@ -1379,6 +1431,7 @@ function setTab(v){leaveMap();noToast();if(v=='learn'&&S.tab=='learn'&&S.view=='
 function goMap(){S.tab='learn';S.view='map';render()}
 function openLesson(i){leaveMap();S.tab='learn';S.view='lesson';S.lesson=i;S.sec=secOf(i);render();scrollTo(0,0)}
 function openList(v,from){leaveMap();S.from=from;S.tab='practice';S.view='list';S.list=v;S.listN=40;render();scrollTo(0,0)}
+function openAdmin(){leaveMap();MN.open=false;menuShow();S.from='learn';S.tab='learn';S.view='admin';ADM.rows=null;ADM.err='';render();scrollTo(0,0)}
 function listBack(){S.view='map';if(S.from=='learn'){S.tab='learn';render()}else{render();scrollTo(0,0)}}
 /* take a question out of the saved ones, with a way back */
 function dropQ(no,from){const b=B(),k=from=='unstar'?'star':'wrong',i=b[k].indexOf(no);if(i<0)return;b[k].splice(i,1);save();$('#mk').textContent=b.wrong.length;
@@ -1622,11 +1675,11 @@ function showCard(enter,dir){
   const q=F.qs[F.i],n=F.qs.length,tl=(stem(q)+q[3].join('')).length+(q[4]?90:0)+(vfile(q)?200:0);F.flip=false;
   paint(`<div class="ses ${enter?'enter':''}"><div class="wrap sh"><button class="x" data-act="quit" aria-label="Close">${IC.x}</button>${barHTML((F.i+1)/n*100,'plain')}<span class="cnt">${F.i+1}/${n}</span></div><div class="sbody"><div class="wrap fcw">
   <div class="fc3 ${enter?'':'sl '+(dir||'')}" data-act="flip"><div class="fin"><div class="face front ${tl>400?'l2':tl>240?'l1':''}">${starBtn(q[0])}<span class="tag">${qname(q)}</span>${img(q[4],'qimg')}${vbox(q)}<p class="qh fq">${esc(stem(q))}</p>${vid(q)}<div class="fopts">${q[3].map((o,k)=>`<div class="fo"><span class="k">${k+1}</span><span>${esc(tidy(o))}</span></div>`).join('')}</div><div class="hint">Tap to see the answer</div></div>
-  <div class="face backf">${img(q[4],'qimg')}<span class="tag ansr">Answer ${q[1]}</span><div class="big">${esc(cap(ans(q)))}</div></div></div></div>
-  </div></div><div class="foot"><div class="wrap dnav"><button class="rb" data-act="cprev" ${F.i?'':'disabled'} aria-label="Previous card">${IC.back}</button><button class="go flipb" data-act="flip">Show answer</button><button class="rb" data-act="cnext" aria-label="Next card">${IC.next}</button></div></div></div>`);faceMore($('.face.front'))}
+  <div class="face backf ${ans(q).length>150?'l2':ans(q).length>80?'l1':''}">${img(q[4],'qimg')}<span class="tag ansr">Answer ${q[1]}</span><div class="big">${esc(cap(ans(q)))}</div></div></div></div>
+  </div></div><div class="foot"><div class="wrap dnav"><button class="rb" data-act="cprev" ${F.i?'':'disabled'} aria-label="Previous card">${IC.back}</button><button class="go flipb" data-act="flip">Show answer</button><button class="rb" data-act="cnext" aria-label="Next card">${IC.next}</button></div></div></div>`);faceMore($('.face.front'));faceMore($('.face.backf'))}
 /* a soft edge at the bottom of a card that can still be scrolled */
 const faceMore=f=>f&&f.classList.toggle('more',f.scrollHeight-f.clientHeight-f.scrollTop>14);
-document.addEventListener('scroll',e=>{const f=e.target;f.classList&&f.classList.contains('front')&&faceMore(f)},{capture:true,passive:true});
+document.addEventListener('scroll',e=>{const f=e.target;f.classList&&f.classList.contains('face')&&faceMore(f)},{capture:true,passive:true});
 function flip(){F.flip=!F.flip;const v=$('#ses video');v&&F.flip&&v.pause();$('.fin').classList.toggle('flipped',F.flip);$('.flipb').textContent=F.flip?'Show question':'Show answer'}
 function cardGo(d){if(!F||F.end)return;const i=F.i+d;if(i<0)return;if(i<F.qs.length){F.i=i;return showCard(false,d<0?'bk':'')}
   F.end=1;play('done');paint(`<div class="ses"><div class="sbody"><div class="wrap endw">${b3('ok')}<h1>All ${F.qs.length} cards done!</h1><p>Do you want to see how many you remember?</p></div></div><div class="foot"><div class="wrap btns"><button class="go" data-act="cquiz">Quiz me on these</button><button class="go ghost" data-act="close">Done</button></div></div></div>`)}
@@ -1694,7 +1747,7 @@ const ACT={
   set:()=>{SNDON=!SNDON;LS.set('scSnd',SNDON?'1':'0');play('ok');menuShow()},tapm:v=>{TAP1=v==='1';LS.set('scTap',v);menuShow()},
   theme:v=>{THEME=v;LS.set('scTheme',v);applyTheme();menuShow()},
   outask:()=>{MN.open=false;menuShow();sheet(`${b3('no')}<h2>Log out?</h2><p>Your progress stays in your account. Log in again to see it.</p><button class="go1" data-act="outyes">Log out</button><button class="no1" data-act="shx">Stay logged in</button>`,'red')},
-  outyes:()=>logOut(),outask2:()=>logOut(),outnow:()=>logOut(true)};
+  admin:()=>openAdmin(),admload:()=>admLoad(),relog:()=>{MN.open=false;menuShow();expired()},outyes:()=>logOut(),outask2:()=>logOut(),outnow:()=>logOut(true)};
 /* backup for the big buttons and the answers: when a finger tapped one but the phone sends no click (it can happen while the page still scrolls), do it anyway */
 let TP=null,TPD=0;
 document.addEventListener('touchstart',e=>{const t=e.touches.length==1&&e.target.closest&&e.target.closest('#ses .foot .go,#ses .opt');TP=t?{t,x:e.touches[0].clientX,y:e.touches[0].clientY,at:Date.now(),x0:X,s:X&&X.fb,q:X&&X.queue&&X.queue[0],m:X&&X.at}:null},{passive:true});
