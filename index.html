@@ -849,6 +849,7 @@ body:has(>.mkc) #app *{animation-play-state:paused}
 .adc dd{margin:0;text-align:right;color:var(--ink);font-weight:800}
 .adc dd.y{color:light-dark(#3d8a00,#8be04a)}
 .adr{min-height:46px}
+.dg small{display:block;line-height:1.3;margin-top:2px}
 </style>
 </head>
 <body>
@@ -888,7 +889,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b80';
+const BUILD='b81';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1076,7 +1077,12 @@ function countDay(){const t=ST.td;if(!t||ST.days.includes(t.d)||tUnits(t)<goalN(
 /* started before midnight and finished before 3 in the morning: it counts for the day before, if that finishes its goal */
 function workDay(p){const d=today(),y=X&&X.d0;if(!y||y>=d||dayN(d)-dayN(y)!=1||new Date().getHours()>=3||ST.days.includes(y)||tday(d))return d;
   const t=tday(y),h=t?tSum(t,0)*PQ+tSum(t,1):0,more=p?PQ:X.qs.length-Object.keys(X.mock?{}:X.first).length+1;return h+more>=goalN()*PQ?y:d}
-function work(p,q){const d=workDay(p);if(!tday(d))ST.td={d,m:{}};const m=ST.td.m||(ST.td.m={}),x=m[DEV]||(m[DEV]=[0,0]);x[0]+=p;x[1]+=q;countDay()}
+/* X.wd the day this practice counts for, X.wq its answers so far, X.wf that day was finished before.
+   When practice runs over midnight and the old day did not need these answers, they all move to the new day */
+function work(p,q){const d=workDay(p);
+  if(X&&q&&X.wd!==d){const mv=X.wd&&X.wd<d&&(X.wf||!ST.days.includes(X.wd))?X.wq:0;X.wd=d;X.wq=0;X.wf=ST.days.includes(d);q+=mv}
+  if(X&&q)X.wq=(X.wq||0)+q;
+  if(!tday(d))ST.td={d,m:{}};const m=ST.td.m||(ST.td.m={}),x=m[DEV]||(m[DEV]=[0,0]);x[0]+=p;x[1]+=q;countDay()}
 /* a lesson part or test is finished: called at the last right answer, so closing the app right after it loses nothing.
    Repeating a very short part (the last lesson has only 3 questions in a part) counts by its questions */
 function stepWork(){if(!X||!X.step||X.wk)return;X.wk=1;const {i,k}=X.step,n=X.qs.length;stepN(i)>k&&n<HPER/2?work(0,n):work(1,0)}
@@ -1232,7 +1238,7 @@ function goalTop(){const g=goalN(),u=units(),d=dayDone(),f=$('.stat.f');if(!f)re
   $('#gd').innerHTML=g>1&&!d?Array.from({length:g},(_,i)=>`<i class="${i<u?'y':''}"></i>`).join(''):'';f.setAttribute('aria-label',`Day streak ${streak()}, daily goal ${goalNow()}`)}
 /* the line on every result page */
 function goalLine(){const g=goalN(),u=units(),n=streak(),d=dayDone(),nw=NEWDAY,y=nw&&nw<today();NEWDAY='';
-  return `<div class="dg ${d||nw?'y':''} ${nw?'nw':''}">${IC.fire}<span><b>${y?`Yesterday is saved! ${nd(n)} in a row`:nw?`Day counted! ${nd(n)} in a row`:d?`${nd(n)} in a row`:g==1?'Today is not done yet':`${u} of ${g} parts done today`}</b><small>${y?'You started before midnight. Today is still open.':d?(stepsLeft()?`Ready for the test on ${readyOn(g).d}`:'Your goal for today is done'):X&&!X.step&&qRest()?`${nd(PQ-qRest(),'more question')} for 1 part`:`${nd(g-u,'more part')} for your streak`}</small></span></div>`}
+  return `<div class="dg ${d||nw?'y':''} ${nw?'nw':''}">${IC.fire}<span><b>${y?`Yesterday is saved! ${nd(n)} in a row`:nw?`Day counted! ${nd(n)} in a row`:d?`${nd(n)} in a row`:g==1?'Daily goal: not done yet':`Daily goal: ${u} of ${g} done`}</b><small>${y?'You started before midnight. Today is still open.':d?(stepsLeft()?`Ready for the test on ${readyOn(g).d}`:'Your goal for today is done'):X&&!X.step&&qRest()?`Every 10 questions count as 1. Answer ${PQ-qRest()} more for the next one.`:`${X&&!X.step&&X.wq&&X.wq%PQ==0?`This ${X.kind=='check'||X.kind=='review'?'review':X.mock?'test':'practice'} counted as ${X.wq/PQ}. `:''}${g-u} more for your streak.`}</small></span></div>`}
 /* a new day while the app is open: the flame and the date are drawn again */
 let DAYK=today();
 function newDay(){if(today()===DAYK||!ready())return;DAYK=today();if(!X&&!F&&!$('.mkc')&&!MN.open)render();else goalTop()}
@@ -1572,7 +1578,7 @@ function endSet(sc,n){const b=B(),k=X.kind,all=sc==n;if(k=='review')b.dr=today()
   if(k=='review')p+=' That was your review for today.';
   if(k=='wrong'){const G=X.qs.filter((q,i)=>X.first[i]&&b.wrong.includes(q[0]));if(G.length)rows=`<section class="wrl"><h3>Right this time. Do you know ${G.length==1?'it':'them'} now?</h3>${G.map(q=>qrow(q,{rm:'rm'})).join('')}</section>`+rows;p+=' They stay in Mistakes until you remove them.'}
   else if(!all)p+=` The ${n-sc==1?'one':'ones'} you missed ${n-sc==1?'is':'are'} saved in Mistakes.`;
-  endScreen({pose:all?'yes':sc/n>=PASS?'ok':'think',h:all?'Perfect!':sc/n>=PASS?'Well done!':sc/n>=.5?'Good practice!':'Keep practising!',p,ring:ringHTML(sc,n,sc/n>=PASS?'#58cc02':'#ff9600','first try'),rows,
+  endScreen({pose:all?'yes':sc/n>=PASS?'ok':'think',h:k=='check'?`${esc(X.title)} done!`:all?'Perfect!':sc/n>=PASS?'Well done!':sc/n>=.5?'Good practice!':'Keep practising!',p,ring:ringHTML(sc,n,sc/n>=PASS?'#58cc02':'#ff9600','first try'),rows,
     btn:`<button class="go" data-act="close">Done</button>${X.more?`<button class="go ghost" data-act="pr" data-v="${k}">Do ${X.more} more</button>`:''}`})}
 function closeSes(){clearTimeout(CHT);clearInterval(MT);closeSheet();X=null;F=null;vstop();$('#ses').innerHTML='';render()}
 /* ✕ or the phone's back button */
