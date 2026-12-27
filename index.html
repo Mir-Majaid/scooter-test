@@ -850,6 +850,17 @@ body:has(>.mkc) #app *{animation-play-state:paused}
 .adc dd.y{color:light-dark(#3d8a00,#8be04a)}
 .adr{min-height:46px}
 .dg small{display:block;line-height:1.3;margin-top:2px}
+/* finished review: small white tick in the top corner, away from the text below */
+.ex2.dn .dnb{top:-5px;bottom:auto}
+.ex2.dn span .dnb svg{width:10px;height:10px;color:#fff}
+/* finished lessons: very pale, so the lesson to do now is the only strong colour on the road */
+.ln.done .in{filter:none;background:light-dark(color-mix(in srgb,var(--c) 17%,#fff),color-mix(in srgb,var(--c) 20%,#17302a))!important;box-shadow:none}
+.ln.done .in .num{color:light-dark(color-mix(in srgb,var(--c) 62%,#6d7a76),color-mix(in srgb,var(--c) 55%,#9db5ad));text-shadow:none}
+.ln.done .lb{box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.ln.done .nl{opacity:.65}
+.ln.done .dnb{background:light-dark(#8edb52,#4f9a2a)}
+.ln.done .lb{background:light-dark(#fff,#48625a)}
+.ln.done .in .num{color:light-dark(color-mix(in srgb,var(--c) 55%,#84918d),color-mix(in srgb,var(--c) 45%,#8fa79f))}
 </style>
 </head>
 <body>
@@ -889,7 +900,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b81';
+const BUILD='b83';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
