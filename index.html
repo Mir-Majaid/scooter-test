@@ -869,11 +869,10 @@ body:has(>.mkc) #app *{animation-play-state:paused}
 .ex2.dn{color:light-dark(#7f8987,#8ba098)}
 .ex2.dn span svg{color:light-dark(#b9c0be,#6d847c)}
 .ex2.dn .dnb{background:light-dark(#8edb52,#4f9a2a)}
-/* best streak: in the streak pop-up and under the progress on the practice page */
-.bst{display:flex;align-items:center;justify-content:center;gap:7px;width:fit-content;margin:8px auto 0!important;padding:5px 14px 5px 10px;border-radius:99px;background:light-dark(#fff3cf,#3d3210);color:light-dark(#7a5200,#ffd766)!important;font-size:14px;font-weight:800;line-height:1.3}
-.bst svg{width:18px;height:18px;flex:none;color:light-dark(#d99400,#ffc62e)}
-.bst+p{margin-top:8px}
-.recs+.bst{margin-top:12px!important}
+/* best streak: small line below the current streak, in the pop-up and on the practice page */
+p.bst{max-width:none!important;margin:0 auto!important;font-size:13px!important;font-weight:700;line-height:1.3;text-align:center;color:var(--mute)}
+p.bst+p{margin-top:10px}
+.recs+p.bst{margin-top:8px!important}
 </style>
 </head>
 <body>
@@ -913,7 +912,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b85';
+const BUILD='b86';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1246,9 +1245,9 @@ const swRow=(k,on,t,s)=>`<button class="swr" role="switch" aria-checked="${on}" 
 const goalNow=()=>dayDone()?'done today':goalN()==1?'not done today':`${Math.min(units(),goalN())} of ${goalN()} parts today`;
 const readyCard=()=>{const R=readyOn(goalN());return `<div class="rdy">${R.left?`<small>Ready for the test</small><b>${R.d}</b><span>${nd(R.n,'study day')} left</span>`:`<small>All lessons done</small><b>You are ready!</b><span>Now take mock tests until you pass them easily.</span>`}</div>`};
 /* tap on the flame: only to look at, nothing to change here */
-const bestLine=(n,m)=>m<2?'':`<p class="bst">${IC.trophy}${n>=m?'This is your best streak!':`Best streak: <b>${nd(m)}</b>`}</p>`;
+const bestLine=(m,w)=>m?`<p class="bst">${w||'Best'}: ${nd(m)}</p>`:'';
 function streakSheet(){const n=streak(),m=best(),g=goalN(),left=stepsLeft();
-  sheet(`<h2 class="gh2 ${dayDone()?'':'off'}">${IC.fire}${n?`${n} day streak`:m?'Start again':'No streak yet'}</h2>${bestLine(n,m)}<p>${dayDone()?'Today is done. Come back tomorrow!':g==1?'Finish 1 part today, right or wrong.':`${units()} of ${g} parts done today`}</p>
+  sheet(`<h2 class="gh2 ${dayDone()?'':'off'}">${IC.fire}${m?`${n} day streak`:'No streak yet'}</h2>${bestLine(m)}<p>${dayDone()?'Today is done. Come back tomorrow!':g==1?'Finish 1 part today, right or wrong.':`${units()} of ${g} parts done today`}</p>
   ${readyCard()}<ul class="gn">${left?`<li><b>${nd(left,'part')} left.</b> Do extra parts and the date comes closer.</li>`:'<li>10 practice questions count as 1 part.</li>'}<li>Your goal: <b>${GOALS[g][0]} a day</b>. You can change it in the menu.</li></ul><button class="no1" data-act="shx">Close</button>`,'flat grn gsh')}
 /* menu > Daily goal: choose the goal; an easier one cuts the streak in half, after a warning */
 function goalSheet(still){const g0=goalN(),left=stepsLeft();
@@ -1400,7 +1399,7 @@ function practiceView(){
     ['pr-rand','dice','Random 20','Any topic','#58a700',1],['pr-cards','cards','Flashcards','20 cards','#a560f0',1]].filter(Boolean);
   return `<h1 class="pg">Practice</h1><section class="mock">${b3('think')}<h2>Mock test</h2><p>${ms?`You stopped at question ${ms.at+1}. ${mmss(MOCK.min*60000-ms.el)} minutes left.`:`${MOCK.n} questions in ${MOCK.min} minutes, like the real test. ${need(MOCK.n)} right is a pass.`}</p>${last.length&&!ms?`<div class="mres" aria-label="Last mock tests">${last.map(m=>`<span class="${m.s>=need(m.n)?'y':'n'}">${m.s}/${m.n}</span>`).join('')}</div>`:''}<button class="go" data-act="pr" data-v="mock">${ms?'Continue the test':'Start the test'}</button>${ms?`<button class="lre" data-act="pr" data-v="mocknew">Start a new test</button>`:''}</section>
   <h2 class="gt">Quick practice</h2><div class="lt3">${T.map(([v,ic,t,s,c,ok])=>`<button class="tl" style="--t:${c}" data-act="${v.split('-')[0]}" data-v="${v.split('-')[1]}" ${ok?'':'disabled'}><span class="ic">${IC[ic]}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>
-  <h2 class="gt">Your progress</h2><div class="recs"><div><b>${pas}/${L.length}</b><small>Lessons</small></div><div><b>${seen.length}</b><small>Answered</small></div><div><b>${seen.length?Math.round(right/seen.length*100):0}%</b><small>Correct</small></div><div><b>${streak()}</b><small>Day streak</small></div></div>${bestLine(streak(),best())}`;
+  <h2 class="gt">Your progress</h2><div class="recs"><div><b>${pas}/${L.length}</b><small>Lessons</small></div><div><b>${seen.length}</b><small>Answered</small></div><div><b>${seen.length?Math.round(right/seen.length*100):0}%</b><small>Correct</small></div><div><b>${streak()}</b><small>Day streak</small></div></div>${bestLine(best(),'Best streak')}`;
 }
 
 /* ---------- the saved mistakes and the starred questions, as a list ---------- */
