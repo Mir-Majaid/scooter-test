@@ -2,9 +2,17 @@
 //  page:      internet first, but after 3 seconds (or offline) the saved copy
 //  questions: saved per build (?b68), so a page always gets the questions that belong to it
 //  pictures, sounds, font: saved copy at once, refreshed quietly in the background
-const V = 'b86', APP = 'scooter-app', MEDIA = 'scooter-media';
-const DATA = ['bank2026.json', 'hazard2026.json', 'signs2026.json'].map(f => f + '?' + V);
+const V = 'b88', APP = 'scooter-app', MEDIA = 'scooter-media';
+const DATA = ['bank2026.json', 'hazard2026.json', 'situ2026.json', 'signs2026.json'].map(f => f + '?' + V);
 const FILES = ["bao-cup.webp", "bao-fix.webp", "bao-go.webp", "bao-hi.webp", "bao-no2.webp", "bao-ok.webp", "bao-ride.webp", "bao-think.webp", "bao-win.webp", "bao-yes.webp", "click.mp3", "completed.mp3", "correct.mp3", "finished.mp3", "guide-airway.webp", "guide-ambulance.webp", "guide-ballroad.webp", "guide-bleeding-leg.webp", "guide-bleeding.webp", "guide-brakes.webp", "guide-cabd.webp", "guide-cargo.webp", "guide-check3.webp", "guide-cpr.webp", "guide-crosswalk.webp", "guide-curve.webp", "guide-flash.webp", "guide-gap.webp", "guide-heimlich.webp", "guide-lanes.webp", "guide-leftright.webp", "guide-lowbeam.webp", "guide-mainroad.webp", "guide-merge.webp", "guide-nopass.webp", "guide-oncoming.webp", "guide-pass.webp", "guide-posture.webp", "guide-rail.webp", "guide-rail36.webp", "guide-recovery2.webp", "guide-redstop.webp", "guide-roundabout.webp", "guide-samelane.webp", "guide-sidegap.webp", "guide-signal30.webp", "guide-slope.webp", "guide-stopdist.webp", "guide-tenm.webp", "guide-truckblind.webp", "guide-turnstraight.webp", "guide-twostage.webp", "nunito.woff2", "wrong.mp3", "bao3d-3.js", "manifest.json", "icon-192.png", "icon-180.png", "icon-32.png"];
+// the 120 situation pictures (3.5 MB) are saved quietly after the page is open
+const PICS = Array.from({ length: 120 }, (_, i) => 'st/' + (2001 + i) + '.webp');
+let picsOn = false;
+async function pics() {
+  if (picsOn) return; picsOn = true;
+  const m = await caches.open(MEDIA);
+  for (const f of PICS) if (!await m.match(f)) try { const r = await fetch(f); if (r.status === 200) await m.put(f, r); } catch (x) { picsOn = false; return; }
+}
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => {
   const a = await caches.open(APP), m = await caches.open(MEDIA);
   const get = async (c, f, o) => { const r = await fetch(f, o); if (!r.ok) throw new Error(f); await c.put(f, r); };
@@ -38,5 +46,6 @@ async function media(e, q) {
 self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url);
   if (q.method !== 'GET' || u.origin !== location.origin || q.headers.has('range') || u.pathname.endsWith('version.json')) return;
+  if (q.mode === 'navigate') e.waitUntil(new Promise(r => setTimeout(r, 6000)).then(pics).catch(() => {}));
   e.respondWith(q.mode === 'navigate' ? page(q) : u.search ? data(q) : media(e, q));
 });
