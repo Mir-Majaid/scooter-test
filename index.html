@@ -913,13 +913,14 @@ html.lock #app,html.lock .tabs,html.lock .top{visibility:hidden;transition:visib
 @media(max-width:374px){.mkx span{display:none}}
 /* the shine on the orange bar runs twice and rests: endless, it would redraw the bar all the time while you read */
 .pbar.hot i::before{animation-iteration-count:2;animation-fill-mode:both}
+.stat.r small{font-size:14px;font-weight:800;margin-left:-1px}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap">
   <button class="ib hb" data-act="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <button class="stat f" data-act="streak" aria-label="Day streak"><svg viewBox="0 0 24 24"><path d="M12 1.5c1.2 4.2 6.5 6.4 6.5 12.6a6.5 6.5 0 0 1-13 0c0-3.3 2-5.4 3.2-6.4.1 2.2 1 3.3 2.1 3.4-.2-3.3-.8-6.6 1.2-9.6z" fill="#ffc800"/><path d="M12 11c.6 2 3 3 3 5.6a3 3 0 0 1-6 0c0-1.6 1-2.6 1.6-3 .1 1 .6 1.5 1 1.5-.1-1.5-.3-2.8.4-4.1z" fill="#ffe08a"/></svg><span id="sk">0</span><span id="gd"></span></button>
-  <button class="stat r" data-act="hearts" aria-label="Your saved mistakes"><svg viewBox="0 0 24 24"><path fill="#ff5a5a" fill-rule="evenodd" d="M6.500 2.500h11A2.500 2.500 0 0 1 20 5v14a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 19V5a2.500 2.500 0 0 1 2.500-2.500zM8.200 9.600 10.600 12l-2.400 2.400 1.400 1.400L12 13.400l2.400 2.400 1.400-1.400L13.400 12l2.400-2.400-1.400-1.400L12 10.600 9.600 8.200z"/></svg><span id="mk">0</span></button>
+  <button class="stat r" data-act="hearts" aria-label="Your saved mistakes"><svg viewBox="0 0 24 24"><path fill="#ff5a5a" fill-rule="evenodd" d="M6.500 2h7.300L20 8.200V19.500A2.500 2.500 0 0 1 17.500 22h-11A2.500 2.500 0 0 1 4 19.500v-15A2.500 2.500 0 0 1 6.500 2zM13 3.800V9h5.200zM7.600 11.700h8.800v1.900H7.600zM7.600 15.700h6v1.900h-6z"/></svg><span id="mk">0</span><small id="mkw">mistakes</small></button>
   <span class="grow"></span>
 </div></div>
 <main class="wrap" id="app"></main>
@@ -952,7 +953,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b92';
+const BUILD='b93';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1200,7 +1201,7 @@ const IC={
  back:sv('<path d="M15 5l-7 7 7 7"/>'),next:sv('<path d="M9 5l7 7-7 7"/>'),right:sv('<path d="M5 12h14M13 6l6 6-6 6"/>',3),down:sv('<path d="M12 5v14M6 13l6 6 6-6"/>',3),
  cards:sf('<path d="M7 3h12a2 2 0 0 1 2 2v12h-2V5H7z" opacity=".6"/><path d="M3 7h13a2 2 0 0 1 2 2v12H5a2 2 0 0 1-2-2z"/>'),
  scene:sf('<path fill-rule="evenodd" d="M5 4h14a2.500 2.500 0 0 1 2.500 2.500v11A2.500 2.500 0 0 1 19 20H5a2.500 2.500 0 0 1-2.500-2.500v-11A2.500 2.500 0 0 1 5 4zm3 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-2.800 10.200h13.600L14.500 11l-3.600 4.300-1.900-2z"/>'),
- miss:sf('<path fill-rule="evenodd" d="M6.500 2.500h11A2.500 2.500 0 0 1 20 5v14a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 19V5a2.500 2.500 0 0 1 2.500-2.500zM8.200 9.600 10.600 12l-2.400 2.400 1.400 1.400L12 13.400l2.400 2.400 1.400-1.400L13.400 12l2.400-2.400-1.400-1.400L12 10.600 9.600 8.200z"/>'),
+ miss:sf('<path fill-rule="evenodd" d="M6.500 2h7.300L20 8.200V19.500A2.500 2.500 0 0 1 17.500 22h-11A2.500 2.500 0 0 1 4 19.500v-15A2.500 2.500 0 0 1 6.500 2zM13 3.800V9h5.200zM7.600 11.700h8.800v1.900H7.600zM7.600 15.700h6v1.900h-6z"/>'),
  sign:sf('<path d="M12 2.6 22.4 21H1.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="10.9" y="9" width="2.2" height="6" rx="1.1" fill="#fff"/><circle cx="12" cy="17.5" r="1.3" fill="#fff"/>'),
  dice:sf('<rect x="3" y="3" width="18" height="18" rx="4.5"/><g fill="#fff"><circle cx="8" cy="8" r="1.7"/><circle cx="16" cy="16" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="16" cy="8" r="1.7"/><circle cx="8" cy="16" r="1.7"/></g>'),
  review:sv('<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',3),
@@ -1505,7 +1506,7 @@ function signSheet(no){const A=signHit(),i=A.findIndex(q=>q[0]==no);if(i<0)retur
 function render(){if(!ready())return;
   expired();const home=S.tab=='learn'&&S.view=='map',old=$('.map'),fresh=home&&(!old||CEN);
   $$('#tabs button').forEach(t=>{const on=t.dataset.v==S.tab;t.classList.toggle('on',on);on?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
-  document.body.classList.toggle('home',home);goalTop();$('#mk').textContent=B().wrong.length;
+  document.body.classList.toggle('home',home);goalTop();mkTop();
   const just=home&&S.just!=null;
   $('#app').innerHTML=S.view=='admin'?adminView():S.view=='list'&&S.tab=='practice'?listView():S.tab=='practice'?practiceView():S.tab=='signs'?signsView():S.view=='lesson'?lessonView():mapView();
   if(home){if(CIO){CIO.disconnect();CIO=null}
@@ -1523,9 +1524,10 @@ function openList(v,from){noToast();leaveMap();S.from=from;S.tab='practice';S.vi
 function openAdmin(){noToast();leaveMap();MN.open=false;menuShow();S.from='learn';S.tab='learn';S.view='admin';ADM.rows=null;ADM.err='';render();scrollTo(0,0)}
 function listBack(){noToast();S.view='map';if(S.from=='learn'){S.tab='learn';render()}else{render();scrollTo(0,0)}}
 /* take a question out of the saved ones, with a way back */
-function dropQ(no,from){const b=B(),k=from=='unstar'?'star':'wrong',i=b[k].indexOf(no);if(i<0)return;b[k].splice(i,1);save();$('#mk').textContent=b.wrong.length;
+const mkTop=()=>{const n=B().wrong.length;$('#mk').textContent=n;$('#mkw').textContent=n==1?'mistake':'mistakes'};
+function dropQ(no,from){const b=B(),k=from=='unstar'?'star':'wrong',i=b[k].indexOf(no);if(i<0)return;b[k].splice(i,1);save();mkTop();
   const r=$(`.qr[data-no="${no}"]`);if(r){r.classList.add('out');setTimeout(()=>{if(S.view=='list'&&!$('#ses').innerHTML&&r.isConnected){const y=scrollY;render();scrollTo(0,y)}else r.remove()},240)}
-  toast(k=='star'?'Star removed':'Removed from your mistakes',()=>{const c=B();if(!c[k].includes(no)){c[k].push(no);if(k=='wrong')c[k].sort((x,y)=>x-y)}save();if(!$('#ses').innerHTML)render();else $('#mk').textContent=c.wrong.length})}
+  toast(k=='star'?'Star removed':'Removed from your mistakes',()=>{const c=B();if(!c[k].includes(no)){c[k].push(no);if(k=='wrong')c[k].sort((x,y)=>x-y)}save();if(!$('#ses').innerHTML)render();else mkTop()})}
 /* ---------- quiz ----------
    X = the running quiz: qs questions, queue what is still to ask, first = right at the first try?, hist = what was chosen */
 let X=null,CHT=0;
