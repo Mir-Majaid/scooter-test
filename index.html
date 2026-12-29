@@ -410,10 +410,6 @@ h1.pg{font-size:34px;margin:6px 0 14px;font-weight:800}
 @keyframes dr{from{transform:translateX(-100%)}}
 .drawer .dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 .drawer .dh b{font-size:24px;font-weight:900}
-.bk{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);border-radius:18px;padding:12px 14px;cursor:pointer;color:var(--ink);position:relative}
-.bk.on{border-color:var(--c)}
-.bk b{display:block;font-size:17px;font-weight:900}
-.bk small{display:block;color:var(--mute);font-weight:700;font-size:13px;margin-top:2px}
 /* ===== b68: one consistent look ===== */
 @font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url(nunito.woff2) format('woff2')}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -909,6 +905,14 @@ p.bst+p{margin-top:10px}
 html.lock #app,html.lock .tabs,html.lock .top{visibility:hidden;transition:visibility 0s .5s}
 /* signs far below the screen are not laid out or drawn before you scroll to them */
 .sgrid .sg{content-visibility:auto;contain-intrinsic-size:auto 170px}
+/* above a question: the lesson and part (or the name of the quiz), below it the number of the question */
+.qwh{display:grid;gap:1px;min-width:0}
+.qwh b{font-size:15px;font-weight:900;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qwh .tag,.qwh .rvtag{font-size:13px;line-height:1.3;white-space:nowrap}
+.qwh .rvtag{padding:0;background:none}
+@media(max-width:374px){.mkx span{display:none}}
+/* the shine on the orange bar runs twice and rests: endless, it would redraw the bar all the time while you read */
+.pbar.hot i::before{animation-iteration-count:2;animation-fill-mode:both}
 </style>
 </head>
 <body>
@@ -948,7 +952,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b90';
+const BUILD='b92';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1527,7 +1531,7 @@ function dropQ(no,from){const b=B(),k=from=='unstar'?'star':'wrong',i=b[k].index
 let X=null,CHT=0;
 const paint=h=>{vstop();stop3d();$('#ses').innerHTML=h;guard();vinit()};
 const starBtn=no=>{const on=B().star.includes(no);return `<button class="star ${on?'on':''}" data-act="star" data-v="${no}" aria-pressed="${on}" aria-label="${on?'Remove star':'Star this question'}">${IC.star}</button>`};
-const mkBtn=no=>{if(!X||X.kind!='wrong')return '';if(B().wrong.includes(no))return `<button class="mkx" data-act="unmk" data-v="${no}">✕ Remove from mistakes</button>`;return X.removed&&X.removed.has(no)?`<button class="mkx off" data-act="remk" data-v="${no}">Removed · Undo</button>`:''};
+const mkBtn=no=>{if(!X||X.kind!='wrong')return '';if(B().wrong.includes(no))return `<button class="mkx" data-act="unmk" data-v="${no}">✕ Remove<span> from mistakes</span></button>`;return X.removed&&X.removed.has(no)?`<button class="mkx off" data-act="remk" data-v="${no}">Removed · Undo</button>`:''};
 /* official hazard videos: small copies in hv/, 109 for the 126 questions (some share one). HVA = the ones with sound; it is off until the speaker is tapped */
 const HVF={4148:4147,4151:4150,4159:4158,4161:4160,4171:4170,4174:4173,4175:4173,4178:4177,4180:4179,4182:4181,4189:4188,4191:4190,4197:4196,4240:4239,4246:4245,4253:4252,4255:4254};
 const HVA=n=>n==4163||n==4173||n==4201||n==4203||n==4205||n==4208||n==4211||n>4212&&n!=4246;let VSND=LS.get('scVid')==='1';
@@ -1554,7 +1558,7 @@ function vfull(){const v=$('#ses .vw video');if(!v)return;const b=v.closest('.vb
   if(b.requestFullscreen)b.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)try{v.webkitEnterFullscreen()}catch(e){}
   vplay(v)}
 const opts=(q,st,off)=>`<div class="opts">${q[3].map((o,k)=>`<button class="opt b3 ${st(k+1)}" data-act="pick" data-v="${k+1}" ${off?'disabled':''}><span class="k">${k+1}</span><span>${esc(tidy(o))}</span></button>`).join('')}</div>`;
-const qBody=(q,tag,st,off,dir,noaid)=>`<div class="sbody"><div class="wrap ${dir==null?'':'qw'} ${dir||''}"><div class="qtop">${tag}${noaid||X.kind=='wrong'?'':upd(q)}${mkBtn(q[0])}${noaid?'':aidBtn(q[0])}${starBtn(q[0])}</div>${vbox(q)}<p class="qh">${esc(stem(q))}</p>${vid(q)}${img(q[4],'qimg','zoom')}${opts(q,st,off)}${vsrc(q)}${noaid?'':aid(q[0])}</div></div>`;
+const qBody=(q,tag,st,off,dir,noaid)=>`<div class="sbody"><div class="wrap ${dir==null?'':'qw'} ${dir||''}"><div class="qtop">${noaid||!X.title||X.kind=='wrong'?tag:`<span class="qwh"><b>${esc(X.title)}</b>${tag}</span>`}${noaid||X.kind=='wrong'?'':upd(q)}${mkBtn(q[0])}${noaid?'':aidBtn(q[0])}${starBtn(q[0])}</div>${vbox(q)}<p class="qh">${esc(stem(q))}</p>${vid(q)}${img(q[4],'qimg','zoom')}${opts(q,st,off)}${vsrc(q)}${noaid?'':aid(q[0])}</div></div>`;
 const qtag=q=>`<span class="tag">${X.kind=='wrong'?['Q','Hazard ','Situation '][qg(q)]+qnum(q):qname(q)}</span>`;
 const barHTML=(pct,cls)=>`<div class="pbar ${cls||''}" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%;--gs:${pct?1e4/pct:100}%"><span class="ph"></span></i></div>`;
 function setBar(pct,cls){const p=$('#ses .pbar'),i=p&&p.querySelector('i');if(!i)return;p.className='pbar '+cls;p.setAttribute('aria-valuenow',Math.round(pct));i.style.width=pct+'%';i.style.setProperty('--gs',(pct?1e4/pct:100)+'%')}
