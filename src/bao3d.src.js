@@ -1,4 +1,4 @@
-import {WebGLRenderer,Scene,PerspectiveCamera,Group,Mesh,SphereGeometry,LatheGeometry,TorusGeometry,CylinderGeometry,CapsuleGeometry,ShapeGeometry,ExtrudeGeometry,PlaneGeometry,BufferGeometry,BufferAttribute,Shape,Path,Vector2,Vector3,Quaternion,Color,MeshPhysicalMaterial,MeshStandardMaterial,MeshBasicMaterial,DirectionalLight,HemisphereLight,PMREMGenerator,CanvasTexture,SRGBColorSpace,NeutralToneMapping,PCFShadowMap,DoubleSide,BackSide,BoxGeometry,ShadowMaterial} from 'three';
+import {WebGLRenderer,Scene,PerspectiveCamera,Group,Mesh,SphereGeometry,LatheGeometry,TorusGeometry,CylinderGeometry,CapsuleGeometry,ShapeGeometry,ExtrudeGeometry,PlaneGeometry,BufferGeometry,BufferAttribute,Shape,Path,Vector2,Vector3,Quaternion,Color,MeshPhysicalMaterial,MeshStandardMaterial,MeshBasicMaterial,DirectionalLight,HemisphereLight,PMREMGenerator,CanvasTexture,SRGBColorSpace,NeutralToneMapping,PCFShadowMap,DoubleSide,BackSide,BoxGeometry,ShadowMaterial,ShaderChunk} from 'three';
 
 const ASP=.86,SC=.7;
 const V=(x=0,y=0,z=0)=>new Vector3(x,y,z),PI=Math.PI,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t;
@@ -20,12 +20,12 @@ function radial(stops,s=128){const c=document.createElement('canvas');c.width=c.
 const phys=(color,o={})=>new MeshPhysicalMaterial(Object.assign({color,roughness:.4,metalness:0,envMapIntensity:1},o));
 
 class Bao{
-  constructor(){
-    const r=this.r=new WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
-    r.setPixelRatio(Math.min(2.5,Math.max(2,window.devicePixelRatio||1)));r.setClearColor(0,0);r.toneMapping=NeutralToneMapping;r.toneMappingExposure=1.02;r.shadowMap.enabled=true;r.shadowMap.type=PCFShadowMap;
-    this.cv=r.domElement;this.cv.className='bao3d';this.cv.setAttribute('aria-hidden','true');this.cv.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(this.raf);if(one===this)one=null});
+  constructor(slow,cv,dpr){
+    const r=this.r=new WebGLRenderer({canvas:cv||undefined,antialias:true,alpha:true,powerPreference:'high-performance'});
+    r.setPixelRatio(Math.min(2.5,Math.max(2,dpr||self.devicePixelRatio||1)));r.setClearColor(0,0);r.toneMapping=NeutralToneMapping;r.toneMappingExposure=1.02;r.shadowMap.enabled=true;r.shadowMap.type=PCFShadowMap;
+    this.cv=r.domElement;if(!cv){this.cv.className='bao3d';this.cv.setAttribute('aria-hidden','true')}this.cv.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(this.raf);if(one===this)one=null});
     this.scene=new Scene();this.cam=new PerspectiveCamera(24,1,.1,60);
-    this.lights();this.build();this.v='brake';this.size(320,350);
+    this.v='brake';if(slow)return;this.lights();this.build();this.hairNow();this.size(320,350);
   }
   size(w,h){if(this.w===w&&this.h===h)return;this.w=w;this.h=h;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.position.set(0,2.95,12.6);this.cam.lookAt(0,1.98,0);this.cam.updateProjectionMatrix()}
   lights(){
@@ -80,7 +80,7 @@ class Bao{
     this.feet=[-1,1].map(s=>{const f=add(T,new SphereGeometry(.25,32,24),this.bunMat);f.scale.set(1,.62,1.2);f.position.set(.36*s,.14,.16);return f});
     /* arms: soft bending tubes with a round hand */
     this.arms=[-1,1].map(s=>this.arm(s));
-    this.buildHelmet(add);this.buildScooter(add);
+    this.hairNow=()=>this.buildHair(add);this.buildHelmet(add);this.buildScooter(add);
     /* soft contact shadow */
     this.shadowMat=new MeshBasicMaterial({map:radial([[0,'rgba(30,38,48,.42)'],[.3,'rgba(30,38,48,.27)'],[.6,'rgba(30,38,48,.08)'],[.85,'rgba(30,38,48,.015)'],[1,'rgba(30,38,48,0)']],256),transparent:true,depthWrite:false});
     this.sh=new Mesh(new PlaneGeometry(2.3,4.3),this.shadowMat);this.sh.rotation.x=-PI/2;this.shG=new Group();this.shG.add(this.sh);this.scene.add(this.shG);
@@ -96,6 +96,44 @@ class Bao{
     for(let i=0;i<=L;i++){const u=i/L,w=1-u;c.set(0,0,0).addScaledVector(o,w*w).addScaledVector(mid,2*w*u).addScaledVector(hand,u*u);t.set(0,0,0).addScaledVector(mid.clone().sub(o),2*w).addScaledVector(hand.clone().sub(mid),2*u).normalize();n.crossVectors(up,t).normalize();b.crossVectors(t,n);const r=mix(.165,.128,E.s(u));
       for(let j=0;j<=R;j++){const q=j/R*2*PI;p.setXYZ(i*(R+1)+j,c.x+(n.x*Math.cos(q)+b.x*Math.sin(q))*r,c.y+(n.y*Math.cos(q)+b.y*Math.sin(q))*r,c.z+(n.z*Math.cos(q)+b.z*Math.sin(q))*r)}}
     p.needsUpdate=true;a.g.computeVertexNormals();a.h.position.copy(hand);a.h.quaternion.setFromUnitVectors(V(0,1,0),t);a.hand.copy(hand)}
+  /* hair: a dark close cap and about 5000 fine strands in clumps, swept to one side. The strands at the crown lie flat under the helmet
+     and spring up when it comes off. Everything ends above the rim, so with the helmet on nothing shows */
+  buildHair(add){
+    const H=this.hair=new Group();this.body.add(H);let sd=20261;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},rr=(a,b)=>a+(b-a)*rnd(),gs=()=>(rnd()+rnd()+rnd())/1.5-1;
+    const at=(th,ph,o=0)=>{const x=Math.sin(th)*Math.cos(ph),y=Math.sin(ph),z=Math.cos(th)*Math.cos(ph),n=V(x/A,y/BY,z/C).normalize();return V(x*A,y*BY,z*C).addScaledVector(n,o)};
+    /* cap: the dark depth between the strands */
+    const R=20,N=120,pos=[],ix=[];for(let r=0;r<=R;r++)for(let i=0;i<=N;i++){const q=r/R,th=i/N*2*PI,f=E.s(cl((Math.cos(th)+.15)/1.0)),lo=mix(.25,.47,f)+.035*Math.sin(th*11+1),v=at(th,mix(PI/2,lo,q),.062*(1-Math.pow(q,6))-.02*Math.pow(q,6));pos.push(v.x,v.y,v.z)}
+    for(let r=0;r<R;r++)for(let i=0;i<N;i++){const a=r*(N+1)+i,b=a+N+1;ix.push(a,b,a+1,a+1,b,b+1)}
+    const g=new BufferGeometry();g.setAttribute('position',new BufferAttribute(new Float32Array(pos),3));g.setIndex(ix);g.computeVertexNormals();add(H,g,phys('#1d0f08',{roughness:.85}));
+    const m=this.hairMat=phys('#ffffff',{vertexColors:true,roughness:.4,anisotropy:.8,side:DoubleSide,envMapIntensity:.7,specularIntensity:.62,specularColor:new Color('#e0ac80')});
+    /* flat strands seen from behind keep their own light, otherwise they sparkle */
+    m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <normal_fragment_begin>',ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0','1.0'))};
+    const cols=['#1f130d','#2e1c13','#40291c','#523626','#684735'].map(c=>new Color(c)),c0=new Color();
+    const set=()=>({p:[],n:[],t:[],c:[],i:[]});
+    /* one strand: a thin ribbon that lies on the hair, a little rounded, darker at the root */
+    const strand=(o,P,w,tone,L,out)=>{const b0=o.p.length/3,up=V(),t=V(),b=V();c0.copy(cols[Math.min(4,Math.floor(tone))]).lerp(cols[Math.min(4,Math.floor(tone)+1)],tone%1);
+      for(let i=0;i<=L;i++){const u=i/L,q=P(u);t.copy(P(Math.min(1,u+.05))).sub(P(Math.max(0,u-.05))).normalize();up.copy(out(q));b.crossVectors(t,up).normalize();up.crossVectors(b,t).normalize();const k=w*(u<.12?.55+u*3.75:Math.pow(1-(u-.12)/.88,.55)+.04),sh=mix(.62,1.12,E.s(cl(u*1.5)));
+        for(const e of[-1,1]){o.p.push(q.x+b.x*k*e,q.y+b.y*k*e,q.z+b.z*k*e);const nx=up.x+b.x*.4*e,ny=up.y+b.y*.4*e,nz=up.z+b.z*.4*e,l=Math.hypot(nx,ny,nz);o.n.push(nx/l,ny/l,nz/l);o.t.push(b.x,b.y,b.z,1);o.c.push(c0.r*sh,c0.g*sh,c0.b*sh)}
+        if(i<L){const a=b0+i*2;o.i.push(a,a+2,a+1,a+1,a+2,a+3)}}};
+    const mesh=(o,par,sh)=>{const g=new BufferGeometry(),f=(k,n)=>new BufferAttribute(new Float32Array(o[k]),n);g.setAttribute('position',f('p',3));g.setAttribute('normal',f('n',3));g.setAttribute('tangent',f('t',4));g.setAttribute('color',f('c',3));g.setIndex(o.i);const q=add(par,g,m);q.castShadow=sh;return q};
+    const outB=q=>V(q.x,q.y*1.02,q.z).normalize();
+    /* where a strand with its tip at angle b starts: in front it comes over from a side parting, at the back straight from the crown */
+    const root=b=>{const f=E.s(cl((Math.cos(b)+.35)/1.2));return[mix(b,-.52+.36*b,f),mix(1.3,1.2,f)]};
+    const low=b=>{const f=E.s(cl((Math.cos(b)+.1)/1.0));return mix(.19,.215,f)};
+    const hs=set();
+    for(let lay=0;lay<3;lay++){const nc=[52,46,34][lay];
+      for(let k=0;k<nc;k++){const bc=-PI+2*PI*(k+rr(-.55,.55)+lay*.37)/nc,tone=cl(1.6+lay*.45+gs()*.85,0,3.9),len=low(bc)+[.0,.04,.15][lay]+Math.pow(rnd(),1.6)*.19-.025,curl=rr(-.16,.16),lift=rr(-.012,.026),ns=[30,30,26][lay],wd=2*PI/nc;
+        for(let j=0;j<ns;j++){const off=gs()*.95,b=bc+off*wd,[a0,h0]=root(b),stray=rnd()<.05,u0=lay<2?rr(0,.42):rr(.0,.25),tip=len+Math.abs(off)*.07+rr(-.02,.045),bt=mix(b,bc,stray?.1:.72)+curl*.6,o1=.066+lay*.017+lift+rr(-.005,.007)+(stray?.02:0),wv=rr(-.02,.02),ph=rr(0,6);
+          strand(hs,u=>{const v=mix(u0,1,u),e=Math.pow(v,1.2),th=mix(mix(a0,b,e),mix(a0,bt,e),Math.pow(v,2.5))+wv*Math.sin(v*5+ph)*v,h=mix(h0,tip,v);return at(th,h,mix(.05,o1,E.s(cl(u*4)))+[.05,.075,.095][lay]*Math.sin(PI*Math.pow(v,.85))-(.03-.01*lay)*Math.pow(v,5))},rr(.0085,.0145),cl(tone+gs()*.7+(stray?.5:0),0,3.99),lay?9:10,outB)}}}
+    mesh(hs,H,false);
+    /* crown: longer clumps that rise and fall over to the side and to the front */
+    const T=this.tuft=new Group();H.add(T);T.position.set(-.2,.97,-.04);const ts=set();
+    for(let k=0;k<40;k++){const a=k*2.4,ra=.02+.34*Math.sqrt(k/40),x0=Math.cos(a)*ra,z0=Math.sin(a)*ra,dir=.35+Math.sin(a)*.55+Math.cos(a)*-.25+gs()*.45,far=rr(.34,.6)*(1-ra*.6),up=rr(.2,.36)*(1-ra*1.0),tone=cl(1.7+gs()*1,0,3.9),bend=rr(1.9,2.6);
+      for(let j=0;j<26;j++){const ox=gs()*.06,oz=gs()*.06,fly=rnd()<.06,l=rr(.75,1.1),d=dir+gs()*(fly?.6:.14),y0=.0-.5*ra*ra,uu=up*rr(.8,1.15)*(fly?1.35:1);
+        strand(ts,u=>{const q=1.25-.95*u,f=far*l*Math.pow(u,1.15);return V(x0+ox*q+Math.cos(d)*f,y0-.03+uu*Math.sin(u*bend)/.95-.12*f*f*2,z0+oz*q+Math.sin(d)*f)},rr(.0085,.014),cl(tone+gs()*.7,0,3.99),10,q=>V(q.x*.6,1,q.z*.6+.35).normalize())}}
+    mesh(ts,T,false);
+    this.setTuft(0)}
+  setTuft(k){this.tuft.scale.set(mix(.8,1,k),Math.max(.2,mix(.26,1,k)),mix(.8,1,k));this.tuft.rotation.z=.12*(1-k)}
   buildHelmet(add){
     const H=this.helmet=new Group();this.turn.add(H);
     const pts=[];for(let i=0;i<=40;i++){const a=i/40*PI/2;pts.push(new Vector2(Math.max(.0001,Math.sin(a)*1.13),Math.cos(a)*1.06))}pts.push(new Vector2(1.125,-.1));pts.reverse();
@@ -169,6 +207,8 @@ class Bao{
     this.root.position.set(0,1.0,-.56);this.jump.position.set(0,hop/SC,0);this.jump.scale.set(1+sq*.5,1-sq,1+sq*.5);this.jump.rotation.set(lean,0,sway);this.turn.rotation.y=f.by||0;
     const hh=E.s(cl(hop/.28));this.feet.forEach((o,i)=>{const k=i?1:-1;o.position.set(mix(.36,.34,hh)*k,mix(-.42,.02,hh),mix(.86,.22,hh));o.rotation.x=mix(-.05,.5,hh)});
     this.helmet.position.set(0+(f.hx||0),1.29+(f.hy||0)-sq*.05,(f.hz||0));this.helmet.rotation.set(nod*.35+(f.hrx||0),0,f.hrz||0);this.goggles(f.gog||0);
+    this.hair.visible=this.warming||(f.hy||0)>.003;   /* under the helmet it need not be drawn */
+    this.setTuft(Math.max(0,this.spring('tuft',cl((f.hy||0)/.34),260,11,h)));
     this.body.rotation.set(nod*.12,0,0);this.mouth.scale.set(f.mw||1,f.mh||1,1);this.eye(f.eL??0,f.eR??0,f.wide||1.04);
     this.scene.updateMatrixWorld(true);
     /* hands: on the grips, or free (mix 0..1) */
@@ -189,7 +229,7 @@ class Bao{
     const air=t>.7&&t<1.68;
     return{x,yaw:K(t,[[.5,1.3],[1.08,1.08,'s'],[1.68,1.05],[2.1,.72,'s']]),pitch:K(t,[[.56,0],[1.06,.6,'o'],[1.2,.67,'s'],[1.36,.63,'s'],[1.66,0,'i']]),steer:K(t,[[1.7,0],[2.1,-.32,'s']]),
       by:K(t,[[.6,-.5],[1.3,-.62,'s'],[1.75,-.6],[2.15,-.7,'s']]),lean:K(t,[[.3,.14],[.6,-.08,'s'],[1.1,-.34,'s'],[1.66,-.05,'i'],[1.9,0,'s']])+nd*.1,sway:K(t,[[2.1,0],[2.4,-.07,'s'],[3,-.07],[3.25,.02,'s']]),
-      L:[reach,[0,0,0],[-1.02,-.12,.42]],hx:-.36*li,hy:.72*li,hz:.05*li,hrz:.36*li,hrx:-.1*li+.22*nd*li,
+      L:[reach,[0,0,0],[-1.02,-.12,.42]],hx:-.44*li,hy:.84*li,hz:.05*li,hrz:.42*li,hrx:-.1*li+.22*nd*li,
       eL:t<.62?0:t<1.68?0:t<2.2?(t<1.82?1:0):t<3.22?1:0,eR:t<1.68?0:t<1.82?1:t<2.2?0:t<3.02?1:t>3.24?1:0,wide:air?1.2:1.04,mw:air?.8:1.05,mh:air?1.35:1+.25*tip,
       lamp:t<1.05?.55:Math.max(0,.55-(t-1.05)*3)+(t>3.28&&t<3.4||t>3.5&&t<3.64?1:0),smoke:t>tb+.02&&t<1.02?[1.0]:0,cam:E.s(cl((t-1.0)/1.4)),
       ev:[[1.66,{sus:-3.4,sq:5.4,hop:3.6,nod:5,cam:-1.5}],[3.2,{sq:2.6,sus:-.8}]]}
@@ -236,7 +276,20 @@ class Bao{
     const go=now=>{if(!this.cv.isConnected)return;if(!last)last=now;acc+=Math.min(.05,(now-last)/1000);last=now;while(acc>=H){this.step(H);acc-=H}this.draw();if(this.t<12)this.raf=requestAnimationFrame(go)};this.raf=requestAnimationFrame(go)}
 }
 let one=null;
-/* build it and compile everything early, so the first trick starts without a hitch */
-export function warm(){if(one)return one;one=new Bao();for(const v of['brake','wheelie','jump']){one.reset(v);one.draw()}return one}
+/* get him ready in small pieces with pauses between them, so that taps on the page always work. `free()` says when a piece may run */
+const parts=function*(b){
+  b.lights();yield;b.size(320,350);yield;b.build();yield;b.hairNow();yield;
+  b.warming=true;b.reset('brake');b.cv.width=b.cv.height=64;yield;
+  const seen=new Set(),A=[];b.scene.traverse(o=>{if(o.isMesh&&!seen.has(o.material)){seen.add(o.material);A.push(o)}});
+  for(const o of A){try{b.r.compile(o,b.cam,b.scene)}catch(e){}yield}
+  /* first drawing: a few objects more each time */
+  const M=[];b.scene.traverse(o=>{if(o.isMesh)M.push(o)});const vis=M.map(o=>o.visible);M.forEach(o=>{o.visible=false});
+  for(let k=0;k<M.length;k+=9){for(let q=k;q<Math.min(M.length,k+9);q++)M[q].visible=vis[q];b.draw();yield}
+  for(const v of['wheelie','jump']){b.reset(v);b.draw();yield}
+  b.warming=false;b.w=0};
+let job=null;
+export function prep(free){if(one)return Promise.resolve(one);if(job)return job;
+  return job=new Promise((ok,no)=>{let b,g;const go=()=>{if(free&&!free())return setTimeout(go,150);try{if(!b)b=new Bao(true);else{g=g||parts(b);if(g.next().done){one=b;job=null;return ok(b)}}}catch(e){job=null;return no(e)}setTimeout(go,40)};go()})}
+export function warm(){return one||(one=new Bao())}
 export function play(el,v){warm().play(el,v)}
-export {Bao};
+export {Bao,parts,ASP};

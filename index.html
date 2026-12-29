@@ -905,6 +905,8 @@ p.bst+p{margin-top:10px}
 @media(max-width:374px){.hzn{font-size:13.5px;padding:10px 12px}}
 /* questions 97 and 144: the right answer changed in the official file of December 2026 */
 .upd{display:inline-block;flex:none;margin-left:8px;padding:2px 9px;border-radius:99px;background:#ffc800;color:#3d2c00;font-size:12px;font-weight:900;line-height:1.45;white-space:nowrap}
+/* while a quiz is open, the page behind it rests: its small movements would only cost power */
+html.lock #app,html.lock .tabs,html.lock .top{visibility:hidden;transition:visibility 0s .5s}
 </style>
 </head>
 <body>
@@ -944,7 +946,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b88';
+const BUILD='b89';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1220,11 +1222,13 @@ const hush=()=>{PLN++;try{SRC&&SRC.stop()}catch(e){}SRC=null;for(const k in AUD)
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'){hush();STALE=true;try{const r=TC&&TC.suspend();r&&r.catch&&r.catch(()=>{})}catch(e){}}});
 addEventListener('pagehide',()=>{hush();STALE=true});
 function play(k){if(!SNDON||document.visibilityState=='hidden')return;const me=++PLN,t0=Date.now(),c=TC;
-  if(c&&BUF[k]){const go=()=>{if(me!==PLN||c!==TC||Date.now()-t0>300)return;
+  if(c&&BUF[k]){const go=()=>{if(me!==PLN||c!==TC||Date.now()-t0>900)return;
       try{SRC&&SRC.stop()}catch(e){}
       try{const s=SRC=c.createBufferSource(),at=c.currentTime;s.buffer=BUF[k];s.connect(c.destination);s.start(0);
-        /* the clock stands still: this sound system is broken. Take the sound back and make a new one at the next touch */
-        setTimeout(()=>{if(c===TC&&c.currentTime<=at){try{s.stop();s.disconnect()}catch(e){}STALE=true}},260)}catch(e){STALE=true}};
+        /* the clock stands still for almost a second: this sound system is broken. Take the sound back and make a new one at the next touch.
+           A busy phone or Bluetooth earphones can start late, so only moments when the page is free are counted */
+        let n=0,w=Date.now();const iv=setInterval(()=>{const busy=Date.now()-w>320;w=Date.now();if(c!==TC||c.currentTime>at||c.state!='running'){clearInterval(iv);return}
+          if(!busy&&++n>=5){clearInterval(iv);try{s.stop();s.disconnect()}catch(e){}STALE=true}},180)}catch(e){STALE=true}};
     if(c.state=='running')go();else try{const r=c.resume();r&&r.then&&r.then(()=>{if(c.state=='running')go()},()=>{})}catch(e){STALE=true}
     return}
   if(ACX&&c)return;   /* the clips are still loading */
@@ -1519,7 +1523,7 @@ function dropQ(no,from){const b=B(),k=from=='unstar'?'star':'wrong',i=b[k].index
 /* ---------- quiz ----------
    X = the running quiz: qs questions, queue what is still to ask, first = right at the first try?, hist = what was chosen */
 let X=null,CHT=0;
-const paint=h=>{vstop();$('#ses').innerHTML=h;guard();vinit()};
+const paint=h=>{vstop();stop3d();$('#ses').innerHTML=h;guard();vinit()};
 const starBtn=no=>{const on=B().star.includes(no);return `<button class="star ${on?'on':''}" data-act="star" data-v="${no}" aria-pressed="${on}" aria-label="${on?'Remove star':'Star this question'}">${IC.star}</button>`};
 const mkBtn=no=>{if(!X||X.kind!='wrong')return '';if(B().wrong.includes(no))return `<button class="mkx" data-act="unmk" data-v="${no}">✕ Remove from mistakes</button>`;return X.removed&&X.removed.has(no)?`<button class="mkx off" data-act="remk" data-v="${no}">Removed · Undo</button>`:''};
 /* official hazard videos: small copies in hv/, 109 for the 126 questions (some share one). HVA = the ones with sound; it is off until the speaker is tapped */
@@ -1593,7 +1597,7 @@ function check(){
   const f=$('#ses .foot');f?f.outerHTML=fbHTML(q):$('#ses .ses').insertAdjacentHTML('beforeend',fbHTML(q));
   setBar(sbar(),barCls()+(ok?'up':'bad'));const bk=$('#ses .x[data-act=qback]');if(bk)bk.disabled=false;const bl=$('.bulb');if(!ok&&bl&&AIDOPEN==null)bl.classList.add('hint');
   /* saving, sound and vibration come after the picture and can never stop it */
-  [()=>was==null&&record(q[0],ok),()=>{if(ok&&X.queue.length==1)stepWork();keepPlace();save()},()=>play(ok?'ok':'bad'),()=>hap(ok?'':'bad'),seeAnswer,()=>setTimeout(prep3d,500)].forEach(f=>{try{f()}catch(e){}})}
+  [()=>was==null&&record(q[0],ok),()=>{if(ok&&X.queue.length==1)stepWork();keepPlace();save()},()=>play(ok?'ok':'bad'),()=>hap(ok?'':'bad'),seeAnswer].forEach(f=>{try{f()}catch(e){}})}
 /* scroll so that the right answer (and the wrong one that was chosen, if there is room) can be read */
 function seeAnswer(){const s=$('#ses .sbody'),o=$('#ses .opt.ok');if(!s||!o)return;const r0=s.getBoundingClientRect(),vw=$('#ses .sbody .vw'),r={top:r0.top+(vw?vw.offsetHeight+4:0),bottom:r0.bottom},a=o.getBoundingClientRect(),w=$('#ses .opt.bad'),b=w&&w.getBoundingClientRect(),room=r.bottom-r.top-56;
   let t=a.top,e=a.bottom;if(b&&Math.max(e,b.bottom)-Math.min(t,b.top)<=room){t=Math.min(t,b.top);e=Math.max(e,b.bottom)}
@@ -1620,14 +1624,16 @@ function showCheer(c){
   between(`<div class="fixv stk"><div class="fixb">${c.t}</div><div class="funw"></div><p class="skip">Tap to go on</p></div>`);play('done');
   const el=$('.funw'),three=bao3d(el);if(!three)el.outerHTML=`<div class="fixm hopb">${b3('yes')}</div>`;goOn(three?4300:2600)}
 function showFix(){const n=X.queue.length;between(`<div class="fixv"><div class="fixb">Let’s fix the ${n==1?'one you':n+' you'} missed!</div><div class="fixm">${b3('fix')}</div><p class="skip">Tap to go on</p></div>`);goOn(2400)}
-/* real 3D Bao on his scooter (bao3d.js, three.js inside): brake stand, wheelie, big jump, one after the other. The file loads quietly when a quiz
-   starts. Getting him ready is a lot of work for a phone, so it waits for the first answer and then goes in small pieces, never right after a touch */
-let B3=0,TOUCHT=0;const STUNTS=['brake','wheelie','jump'];
-['pointerdown','pointerup'].forEach(e=>document.addEventListener(e,()=>{TOUCHT=Date.now()},{passive:true,capture:true}));
-const calmNow=()=>document.visibilityState=='visible'&&Date.now()-TOUCHT>350&&!(X&&X.sel&&!X.fb);
-function load3d(){if(B3||calm())return;B3=1;const s=document.createElement('script');s.src='bao3d-3.js';s.async=true;s.onload=()=>{B3=1.5};s.onerror=()=>{B3=0;s.remove()};document.head.appendChild(s)}
-function prep3d(){if(B3!=1.5)return;B3=1.7;BAO3D.prep(calmNow).then(()=>{B3=2},()=>{B3=3})}
-function bao3d(el){if(B3!=2||calm())return false;const n=(+LS.get('scStunt')||0)%3;try{el.classList.add('g3');BAO3D.play(el,STUNTS[n]);LS.set('scStunt',n+1);return true}catch(e){B3=3;el.innerHTML='';return false}}
+/* real 3D Bao on his scooter (bao3d-4.js, three.js inside): brake stand, wheelie, big jump, one after the other. He lives in his own thread (a worker):
+   building him is a lot of work for a phone, and there it can never hold up a tap or a sound. No worker drawing on this phone, or not ready yet: the picture of Bao */
+let B3=0,BW=null,BC=null,B3N=0;const STUNTS=['brake','wheelie','jump'],B3OK=!!(window.Worker&&window.OffscreenCanvas&&HTMLCanvasElement.prototype.transferControlToOffscreen);   /* B3: 0 not started, 1 getting ready, 2 ready */
+function load3d(){if(B3||calm()||!B3OK||B3N>2)return;B3=1;B3N++;setTimeout(()=>{try{
+  const w=BW=new Worker('bao3d-4.js'),c=BC=document.createElement('canvas');c.className='bao3d';c.setAttribute('aria-hidden','true');c.style.aspectRatio='1/.86';
+  w.onmessage=e=>{if(w!==BW)return;if(e.data=='ready')B3=2;else if(e.data=='go')c.style.visibility='';else drop3d()};w.onerror=()=>{if(w===BW)drop3d()};
+  const o=c.transferControlToOffscreen();w.postMessage({cv:o,dpr:window.devicePixelRatio||1},[o])}catch(e){drop3d()}},900)}
+function drop3d(){try{BW&&BW.terminate()}catch(e){}const c=BC;BW=BC=null;B3=0;if(c&&c.isConnected)c.parentNode.outerHTML=`<div class="fixm hopb">${b3('yes')}</div>`}
+const stop3d=()=>{if(BW&&BC&&BC.isConnected)BW.postMessage({stop:1})};
+function bao3d(el){if(B3!=2||calm())return false;const n=(+LS.get('scStunt')||0)%3;try{el.classList.add('g3');BC.style.visibility='hidden';el.appendChild(BC);BW.postMessage({play:STUNTS[n],w:el.clientWidth||320});LS.set('scStunt',n+1);return true}catch(e){drop3d();return false}}
 let WRM=0;function warm(){if(WRM)return;WRM=1;setTimeout(()=>['ok','no','yes','fix','cup'].forEach(p=>{new Image().src=bfile(p)}),400)}   /* have the pictures ready before they are needed */
 
 /* ---------- end of a quiz ---------- */
