@@ -907,6 +907,8 @@ p.bst+p{margin-top:10px}
 .upd{display:inline-block;flex:none;margin-left:8px;padding:2px 9px;border-radius:99px;background:#ffc800;color:#3d2c00;font-size:12px;font-weight:900;line-height:1.45;white-space:nowrap}
 /* while a quiz is open, the page behind it rests: its small movements would only cost power */
 html.lock #app,html.lock .tabs,html.lock .top{visibility:hidden;transition:visibility 0s .5s}
+/* signs far below the screen are not laid out or drawn before you scroll to them */
+.sgrid .sg{content-visibility:auto;contain-intrinsic-size:auto 170px}
 </style>
 </head>
 <body>
@@ -946,7 +948,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b89';
+const BUILD='b90';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1096,7 +1098,7 @@ const GRN=['Lesson ','Hazard ','Situation '],grp=i=>i<NG()?0:i<data.ne?1:2,g0=g=
 const key=i=>['','h','s'][grp(i)]+(i-g0(grp(i))),lnum=i=>i-g0(grp(i))+1,lname=i=>GRN[grp(i)]+lnum(i);
 const qg=q=>q[0]/1000|0,hzq=q=>qg(q)==1,qnum=q=>q[0]%1000,qname=q=>['Question ','Hazard question ','Situation question '][qg(q)]+qnum(q);
 const need=n=>Math.ceil(PASS*n);
-const img=(k,cls,act)=>{if(!k)return '';const s=k.startsWith('st/')?k:data.pics&&data.pics[k];return `<img class="${cls||''} ${s&&ph(s)?'ph':''}" alt="Picture for this question" draggable="false" ${s===k?'data-st="1"':`data-k="${esc(k)}"`} ${act?`data-act="${act}"`:''} ${s?`src="${s}"`:''}>`};
+const img=(k,cls,act,lazy)=>{if(!k)return '';const s=k.startsWith('st/')?k:data.pics&&data.pics[k];return `<img class="${cls||''} ${s&&ph(s)?'ph':''}" alt="Picture for this question" draggable="false" ${lazy?'loading="lazy" decoding="async"':''} ${s===k?'data-st="1"':`data-k="${esc(k)}"`} ${act?`data-act="${act}"`:''} ${s?`src="${s}"`:''}>`};
 const tidy=o=>String(o).replace(/[\s,.;]+$/,''),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const stem=q=>q[2]||'What does this sign, marking or signal mean?';
 const ans=q=>tidy(q[3][q[1]-1]);
@@ -1487,7 +1489,7 @@ function admSample(){const D=k=>{const d=new Date();d.setDate(d.getDate()-k);ret
 /* ---------- signs page ---------- */
 const signHit=()=>{const f=S.signF.trim().toLowerCase();return f?signQ().filter(q=>(ans(q)+' '+q[2]+' '+(GOF[q[0]]||[])[1]).toLowerCase().includes(f)):signQ(S.signG)};
 function signGrid(){const g=GR.find(x=>x[0]==S.signG),f=S.signF.trim(),A=signHit();
-  return `${f?'':`<div class="rule"><span>${g?g[2]:`${A.length} signs, markings and signals from the test. Tap one to see it large.`}</span><button class="go" data-act="pr" data-v="signs">Quiz</button></div>`}<div class="sgrid">${A.map(q=>`<button class="sg" data-act="sign" data-v="${q[0]}">${img(q[4])}<span>${esc(cap(ans(q)))}</span></button>`).join('')}</div>${A.length?'':`<div class="empty">${b3('think')}<h2>No sign found</h2><p>Try another word, for example turn, bus or speed.</p></div>`}`}
+  return `${f?'':`<div class="rule"><span>${g?g[2]:`${A.length} signs, markings and signals from the test. Tap one to see it large.`}</span><button class="go" data-act="pr" data-v="signs">Quiz</button></div>`}<div class="sgrid">${A.map(q=>`<button class="sg" data-act="sign" data-v="${q[0]}">${img(q[4],'','',1)}<span>${esc(cap(ans(q)))}</span></button>`).join('')}</div>${A.length?'':`<div class="empty">${b3('think')}<h2>No sign found</h2><p>Try another word, for example turn, bus or speed.</p></div>`}`}
 function signsView(){
   const seg=`<div class="seg"><button class="${S.sv=='rules'?'':'on'}" data-act="sv" data-v="signs">Signs</button><button class="${S.sv=='rules'?'on':''}" data-act="sv" data-v="rules">Rules in pictures</button></div>`;if(S.sv=='rules')return `<h1 class="pg">Signs and rules</h1>${seg}${rulesView()}`;
   return `<h1 class="pg">Signs and rules</h1>${seg}<input id="sf" class="sfl" type="search" enterkeyhint="search" placeholder="Search, for example turn" aria-label="Search signs" value="${esc(S.signF)}"><div class="cats" role="group" aria-label="Groups">${[['all','All'],...GR].map(g=>`<button class="${S.signG==g[0]?'on':''}" data-act="cat" data-v="${g[0]}" aria-pressed="${S.signG==g[0]}">${g[1]}</button>`).join('')}</div><div id="sgr">${signGrid()}</div>`}
@@ -1591,7 +1593,7 @@ function check(){
   if(ok){X.ok.add(qi);X.combo++;
     if(X.combo===3&&!X.cheered||X.combo%10===0){X.cheered=1;X.cheer={k:'cheer',t:X.combo===3?'3 in a row! You’re on a roll!':X.combo===10?'10 in a row! Amazing!':X.combo+' in a row! You really know this!'}}}
   else{const brk=X.combo>=5;X.combo=0;if(brk||!X.motd){X.motd=1;X.cheer={k:'motiv',t:brk?'That streak was great. Start a new one!':MOTIV[Math.random()*MOTIV.length|0]}}}
-  X.fb=ok?'ok':'bad';X.say=ok?(X.fixed?'Fixed!':PRAISE[Math.random()*PRAISE.length|0]):MISS[Math.random()*MISS.length|0];X.hist.push({qi,sel:X.sel});X.hold=Date.now()+350;
+  X.fb=ok?'ok':'bad';X.say=ok?(X.fixed?'Fixed!':PRAISE[Math.random()*PRAISE.length|0]):MISS[Math.random()*MISS.length|0];X.hist.push({qi,sel:X.sel});X.hold=Date.now()+(ok?200:350);
   /* paint the result into the page as it is, so nothing jumps */
   $$('#ses .opt').forEach(o=>{const n=+o.dataset.v;o.disabled=true;o.classList.remove('sel');if(n===q[1])o.classList.add('ok');else if(n===X.sel)o.classList.add('bad')});
   const f=$('#ses .foot');f?f.outerHTML=fbHTML(q):$('#ses .ses').insertAdjacentHTML('beforeend',fbHTML(q));
