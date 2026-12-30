@@ -1033,7 +1033,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b107';
+const BUILD='b108';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1053,6 +1053,9 @@ let FULL=0;function save(){ST.ts=Date.now();ST.j=ST.j||ST.days[0]||today();   /*
 function setST(n){ST=n;tidyST();LS.set('scooterTW',JSON.stringify(ST))}
 const B=()=>{const b=ST[BK]||(ST[BK]={});for(const k of ['best','last','seen','fix','res','rev'])b[k]=b[k]||{};for(const k of ['wrong','star','mock'])b[k]=b[k]||[];
   if(!b.srs){b.srs={};for(const k in b.seen)b.srs[k]=[b.seen[k]?1:0,today()]}
+  /* w3: the hard questions. {number: [times wrong, times right in a row since then]}. Wrong 3 times = it is in "Hardest"; right 3 times in a row = it is taken out.
+     Before this was counted: a saved mistake was wrong at least once */
+  if(!b.w3){b.w3={};for(const n of b.wrong)b.w3[n]=[1,0]}
   if(!b.stp){b.stp={};const o=b.step||{};for(const i in o)b.stp[i]=o[i]>=4?2:o[i]>=2?1:0}return b};
 /* join two copies of the progress (two phones used offline, or progress made before logging in): nothing answered is lost */
 function mergeST(a,b){const nw=(a.ts||0)>=(b.ts||0)?a:b,od=nw===a?b:a,r=Object.assign({},od,nw),x=nw[BK]||{},y=od[BK]||{},z=Object.assign({},y,x);
@@ -1060,6 +1063,7 @@ function mergeST(a,b){const nw=(a.ts||0)>=(b.ts||0)?a:b,od=nw===a?b:a,r=Object.a
   const each=(k,f)=>{const p=x[k]||{},q=y[k]||{},o={};for(const n of uni(Object.keys(p),Object.keys(q)))o[n]=n in p&&n in q?f(p[n],q[n]):n in p?p[n]:q[n];z[k]=o};
   each('best',top);each('stp',top);each('seen',top);each('last',keep);each('fix',keep);each('rev',keep);
   each('srs',(p,q)=>p[1]===q[1]?(p[0]>=q[0]?p:q):p[1]>q[1]?p:q);
+  if(x.w3||y.w3)each('w3',keep);
   z.wrong=uni(x.wrong,y.wrong).sort((p,q)=>p-q);z.star=uni(x.star,y.star);z.res=x.res||{};
   const t=new Set();z.mock=[...(x.mock||[]),...(y.mock||[])].filter(m=>!t.has(m.t)&&t.add(m.t)).sort((p,q)=>p.t-q.t).slice(-20);
   r[BK]=z;r.days=uni(a.days,b.days).sort();
@@ -1217,6 +1221,7 @@ const dueIn=qs=>{const b=B();return qs.filter(q=>isDue(b,q[0])).sort((x,y)=>{con
 /* the 20 of the daily review: up to 10 tricky ones have a sure place, the order stays the same */
 const dayPick=()=>{const d=dueIn(ALL()),t=d.filter(tricky).slice(0,10),s=new Set(t),k=new Set(t.concat(d.filter(q=>!s.has(q)).slice(0,20-t.length)));return d.filter(q=>k.has(q))};
 const dueToday=()=>setRes('dr')?setRes('dr').q.length:B().dr===today()?0:Math.min(20,dueIn(ALL()).length);
+const focus=()=>{const o=B().w3;return ALL().filter(q=>o[q[0]]&&o[q[0]][0]>=3).sort((x,y)=>o[y[0]][0]-o[x[0]][0]||x[0]-y[0])};   /* the most mistakes first */
 const bySaved=ids=>{const s=new Set(ids),b=B(),d=q=>b.srs[q[0]]?dayN(b.srs[q[0]][1]):0;return ALL().filter(q=>s.has(q[0])).sort((x,y)=>d(x)-d(y))};   /* the ones not practised for the longest time first */
 /* ---------- daily goal and streak ----------
    A day counts when the goal is finished: 1, 2 or 3 steps (3 = one full lesson: both parts and the test), right or wrong.
@@ -1258,10 +1263,14 @@ const MON=['January','February','March','April','May','June','July','August','Se
 function readyOn(g){const left=stepsLeft(),rest=Math.max(0,g-units()),off=left<=rest?0:Math.ceil((left-rest)/g),d=new Date();d.setDate(d.getDate()+off);
   return {left,k:left?ds(d):'',n:left?off+(rest>0?1:0):0,d:`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`,s:`${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`}}
 const goalGrace=()=>!!ST.gt&&dayN(today())-dayN(ST.gt)<3&&(ST.gb||1)<goalN();
+/* count for "Hardest": every wrong answer counts, also a second one in the same quiz; right answers count once in a quiz */
+function hard(no,ok){const o=B().w3,h=o[no];
+  if(!ok)o[no]=[(h?h[0]:0)+1,0];else if(h){if(h[1]>=2)delete o[no];else o[no]=[h[0],h[1]+1]}}
 /* write down one answer */
 function record(no,ok){const b=B(),r=b.srs[no];b.seen[no]=ok?1:0;
   b.srs[no]=[ok?(r?(r[1]===today()&&r[0]>0?r[0]:Math.min(r[0]+1,5)):1):0,today()];
   if(!ok){if(!b.wrong.includes(no)){b.wrong.push(no);b.wrong.sort((a,c)=>a-c)}b.fix[no]=0}
+  hard(no,ok);
   if(!(X&&X.step))work(0,1)}   /* lesson parts count when they are finished */
 
 /* ---------- signs, in groups ---------- */
@@ -1284,6 +1293,7 @@ const IC={
  trophy:sf('<path d="M7 3h10v2h3v3a4 4 0 01-4 4h-.3A5 5 0 0113 14.9V18h3v3H8v-3h3v-3.1A5 5 0 018.3 12H8a4 4 0 01-4-4V5h3zm0 4H6v1a2 2 0 001 1.7zm10 0v2.7A2 2 0 0018 8V7z"/>'),
  check:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>',4),cross:sv('<path d="M6 6l12 12M18 6 6 18"/>',4),x:sv('<path d="M6 6l12 12M18 6 6 18"/>',3),
  back:sv('<path d="M15 5l-7 7 7 7"/>'),next:sv('<path d="M9 5l7 7-7 7"/>'),right:sv('<path d="M5 12h14M13 6l6 6-6 6"/>',3),down:sv('<path d="M12 5v14M6 13l6 6 6-6"/>',3),
+ brain:sf('<path d="M11.200 4.300A2.900 2.900 0 0 0 5.900 5.700 3.300 3.300 0 0 0 3.700 10.300 3.500 3.500 0 0 0 4.200 15.600 3.400 3.400 0 0 0 7.500 19.700 2.500 2.500 0 0 0 11.200 18.600z"/><path d="M12.800 4.300A2.900 2.900 0 0 1 18.100 5.700 3.300 3.300 0 0 1 20.300 10.300 3.500 3.500 0 0 1 19.800 15.600 3.400 3.400 0 0 1 16.500 19.700 2.500 2.500 0 0 1 12.800 18.600z"/><path d="M8.900 8.300A2.300 2.300 0 0 1 6.800 10.300M6.900 14.900A2.400 2.400 0 0 1 9.300 13.200M15.100 8.300A2.300 2.300 0 0 0 17.200 10.300M17.100 14.900A2.400 2.400 0 0 0 14.700 13.200" fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/>'),
  cards:sf('<path d="M7 3h12a2 2 0 0 1 2 2v12h-2V5H7z" opacity=".6"/><path d="M3 7h13a2 2 0 0 1 2 2v12H5a2 2 0 0 1-2-2z"/>'),
  scene:sf('<path fill-rule="evenodd" d="M5 4h14a2.500 2.500 0 0 1 2.500 2.500v11A2.500 2.500 0 0 1 19 20H5a2.500 2.500 0 0 1-2.500-2.500v-11A2.500 2.500 0 0 1 5 4zm3 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-2.800 10.200h13.600L14.500 11l-3.600 4.300-1.900-2z"/>'),
  miss:sf('<path fill-rule="evenodd" d="M6.500 2h7.300L20 8.200V19.500A2.500 2.500 0 0 1 17.500 22h-11A2.500 2.500 0 0 1 4 19.500v-15A2.500 2.500 0 0 1 6.500 2zM13 3.800V9h5.200zM7.600 11.700h8.800v1.900H7.600zM7.600 15.700h6v1.900h-6z"/>'),
@@ -1576,21 +1586,20 @@ const mockSaved=()=>{try{const m=JSON.parse(LS.get(MRUN)||'null');return m&&m.q&
 const mmss=t=>{t=Math.ceil(t/1000);return `${t/60|0}:${String(t%60).padStart(2,'0')}`};
 function practiceView(){
   const b=B(),all=ALL(),seen=all.filter(q=>b.seen[q[0]]!=null),right=seen.filter(q=>b.seen[q[0]]===1).length,L=lessons(),pas=L.filter((_,i)=>passed(i)).length;
-  const ns=b.star.length,ms=mockSaved(),last=b.mock.slice(-5);
-  const T=[['list-starred','star','Starred',ns?`${ns} saved`:'None yet','#f5b400',1],
-    ['pr-signs','sign','Signs quiz','20 pictures','#e0383e',1],HZ().length?['pr-haz','eye','Hazard quiz',`${MOCK.haz} with videos`,'#1899d6',1]:null,SIT().length?['pr-sit','scene','Situations','10 pictures','#0fa3a3',1]:null].filter(Boolean);
+  const ns=b.star.length,nf=focus().length,ms=mockSaved(),last=b.mock.slice(-5);
+  const T=[['list-focus','brain','Hardest',nf?`${nf} question${nf==1?'':'s'}`:'Wrong 3 times','#e056a0',1],['list-starred','star','Starred',ns?`${ns} saved`:'None yet','#f5b400',1]];
   return `<h1 class="pg">Practice</h1><section class="mock">${b3('think')}<h2>Mock test</h2><p>${ms?`You stopped at question ${ms.at+1}. ${mmss(MOCK.min*60000-ms.el)} minutes left.`:`${MOCK.n} questions in ${MOCK.min} minutes, like the real test. ${need(MOCK.n)} right is a pass.`}</p>${last.length&&!ms?`<div class="mres" aria-label="Last mock tests">${last.map(m=>`<span class="${m.s>=need(m.n)?'y':'n'}">${m.s}/${m.n}</span>`).join('')}</div>`:''}<button class="go" data-act="pr" data-v="mock">${ms?'Continue the test':'Start the test'}</button>${ms?`<button class="lre" data-act="pr" data-v="mocknew">Start a new test</button>`:''}</section>
   <h2 class="gt">Quick practice</h2><div class="lt3">${T.map(([v,ic,t,s,c,ok])=>`<button class="tl" style="--t:${c}" data-act="${v.split('-')[0]}" data-v="${v.split('-')[1]}" ${ok?'':'disabled'}><span class="ic">${IC[ic]}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>
   <h2 class="gt">Your progress</h2><div class="recs"><div><b>${pas}/${L.length}</b><small>Lessons</small></div><div><b>${seen.length}</b><small>Answered</small></div><div><b>${seen.length?Math.round(right/seen.length*100):0}%</b><small>Correct</small></div><div><b>${streak()}</b><small>Day streak</small></div></div>${bestLine(best(),'Best streak')}`;
 }
 
 /* ---------- the saved mistakes and the starred questions, as a list ---------- */
-const qrow=(q,o)=>`<div class="qr" data-no="${q[0]}">${q[4]?img(q[4],'','zoom'):''}<div class="m"><small>${o&&o.at?'Question '+o.at:qname(q)}${upd(q)}</small><p>${esc(stem(q))}</p>${o&&'you' in o?`<span class="u">${o.you?'You chose: '+esc(tidy(q[3][o.you-1])):'No answer'}</span>`:''}<span class="a">${esc(cap(ans(q)))}</span>${o&&o.rm?`<button class="rmb" data-act="${o.rm}" data-v="${q[0]}">${o.rm=='unstar'?'Remove star':'I know it, remove'}</button>`:''}</div></div>`;
+const qrow=(q,o)=>`<div class="qr" data-no="${q[0]}">${q[4]?img(q[4],'','zoom'):''}<div class="m"><small>${o&&o.at?'Question '+o.at:qname(q)}${o&&o.w?` · wrong ${o.w} times`:''}${upd(q)}</small><p>${esc(stem(q))}</p>${o&&'you' in o?`<span class="u">${o.you?'You chose: '+esc(tidy(q[3][o.you-1])):'No answer'}</span>`:''}<span class="a">${esc(cap(ans(q)))}</span>${o&&o.rm?`<button class="rmb" data-act="${o.rm}" data-v="${q[0]}">${o.rm=='unstar'?'Remove star':'I know it, remove'}</button>`:''}</div></div>`;
 function listView(){
-  const w=S.list=='wrong',b=B(),ids=w?b.wrong:b.star,s=new Set(ids),qs=ALL().filter(q=>s.has(q[0])),n=qs.length,shown=qs.slice(0,S.listN);
-  const head=`<div class="lbar"><button class="lback" data-act="listback">${IC.back}${S.from=='learn'?'Lessons':'Practice'}</button></div><h1 class="pg">${w?'Mistakes':'Starred'}</h1>`;
-  if(!n)return head+`<div class="empty">${b3(w?'yes':'think')}<h2>${w?'No saved mistakes':'Nothing starred yet'}</h2><p>${w?'When you get a question wrong, it is saved here so you can practise it again.':'Tap the star next to any question to keep it here.'}</p></div>`;
-  return head+`<p class="sub">${w?`${n} saved. They stay here until you remove them.`:`${n} question${n==1?'':'s'} you starred.`}</p><div class="stk2"><button class="go" data-act="pr" data-v="${S.list}10">Practise ${n>10?10:n==1?'this question':`all ${n}`}</button>${n>10?`<button class="go ghost" data-act="pr" data-v="${S.list}">Practise all ${n}</button>`:''}</div><div class="wrl">${shown.map(q=>qrow(q,{rm:w?'rm':'unstar'})).join('')}</div>${n>S.listN?`<button class="go ghost" data-act="more">Show more</button>`:''}`;
+  const w=S.list=='wrong',fo=S.list=='focus',b=B(),s=new Set(w?b.wrong:b.star),qs=fo?focus():ALL().filter(q=>s.has(q[0])),n=qs.length,shown=qs.slice(0,S.listN);
+  const head=`<div class="lbar"><button class="lback" data-act="listback">${IC.back}${S.from=='learn'?'Lessons':'Practice'}</button></div><h1 class="pg">${w?'Mistakes':fo?'Hardest':'Starred'}</h1>`;
+  if(!n)return head+`<div class="empty">${b3(w||fo?'yes':'think')}<h2>${w?'No saved mistakes':fo?'No hard questions':'Nothing starred yet'}</h2><p>${w?'When you get a question wrong, it is saved here so you can practise it again.':fo?'When you get the same question wrong 3 times, it comes here. Lessons, tests, mock tests and practice all count.':'Tap the star next to any question to keep it here.'}</p></div>`;
+  return head+`<p class="sub">${w?`${n} saved. They stay here until you remove them.`:fo?`${n} question${n==1?'':'s'} you got wrong 3 times or more. Get one right 3 times in a row and it leaves.`:`${n} question${n==1?'':'s'} you starred.`}</p><div class="stk2"><button class="go" data-act="pr" data-v="${S.list}10">Practise ${n>10?10:n==1?'this question':`all ${n}`}</button>${n>10?`<button class="go ghost" data-act="pr" data-v="${S.list}">Practise all ${n}</button>`:''}</div><div class="wrl">${shown.map(q=>qrow(q,fo?{w:b.w3[q[0]][0]}:{rm:w?'rm':'unstar'})).join('')}</div>${n>S.listN?`<button class="go ghost" data-act="more">Show more</button>`:''}`;
 }
 
 /* ---------- admin: who uses the app. Only the owner gets rows from the server, whatever this page shows ---------- */
@@ -1730,7 +1739,7 @@ function check(){
   const f=$('#ses .foot');f?f.outerHTML=fbHTML(q):$('#ses .ses').insertAdjacentHTML('beforeend',fbHTML(q));
   setBar(sbar(),barCls()+(ok?'up':'bad'));const bk=$('#ses .x[data-act=qback]');if(bk)bk.disabled=false;const bl=$('.bulb');if(!ok&&bl&&AIDOPEN==null)bl.classList.add('hint');
   /* saving, sound and vibration come after the picture and can never stop it */
-  [()=>was==null&&record(q[0],ok),()=>{if(ok&&X.queue.length==1)stepWork();keepPlace();save()},()=>play(ok?okSnd(X.combo):'bad'),()=>hap(ok?'':'bad'),seeAnswer,()=>ok&&TAP1&&autoNext()].forEach(f=>{try{f()}catch(e){}})}
+  [()=>was==null?record(q[0],ok):ok||hard(q[0],ok),()=>{if(ok&&X.queue.length==1)stepWork();keepPlace();save()},()=>play(ok?okSnd(X.combo):'bad'),()=>hap(ok?'':'bad'),seeAnswer,()=>ok&&TAP1&&autoNext()].forEach(f=>{try{f()}catch(e){}})}
 /* "Show result": after a right answer the next question comes by itself. Continue fills up meanwhile; a touch anywhere else, a key or leaving the app stops it */
 const AUTO=1500;let ATM=0;
 function autoStop(){if(!ATM)return;clearTimeout(ATM);ATM=0;const b=$('#ses .go.auto');b&&b.classList.remove('auto')}
@@ -1933,6 +1942,7 @@ function practice(v){const b=B(),q=ALL();
   if(v=='mock'||v=='mocknew')mockStart(v=='mocknew');
   else if(v=='wrong'||v=='wrong10'){const A=bySaved(b.wrong);start(v=='wrong10'?A.slice(0,10):A,'Mistakes',{kind:'wrong'})}
   else if(v=='starred'||v=='starred10'){const A=bySaved(b.star);start(v=='starred10'?A.slice(0,10):A,'Starred',{kind:'starred'})}
+  else if(v=='focus'||v=='focus10'){const A=focus();start(v=='focus10'?A.slice(0,10):A,'Hardest',{kind:'focus'})}
   else if(v=='signs'){const A=shuf(signQ(S.tab=='signs'?S.signG:'all')).slice(0,20);start(A,'Signs quiz',{kind:'signs',more:A.length})}
   else if(v=='haz')start(shuf(HZ()).slice(0,MOCK.haz),'Hazard quiz',{kind:'haz',more:MOCK.haz});
   else if(v=='sit')start(shuf(SIT()).slice(0,10),'Situation quiz',{kind:'sit',more:10});
