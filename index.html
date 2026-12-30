@@ -946,6 +946,10 @@ html:has(#drw>*),html:has(>body>.mkc){overflow:hidden}
 .lbar .lback{margin:0 0 0 -4px;color:var(--ink)}
 @media(min-width:410px){.lp .lbar{margin-bottom:48px}}
 @media(max-width:360px){.lp .lbar{margin-bottom:10px}}
+.calh button:disabled{visibility:hidden}
+.calg{min-height:229px;align-content:start}
+.calg .g b{background:light-dark(#4fb000,#6ed025);color:light-dark(#fff,#10240a)}
+.call .g u{background:light-dark(#4fb000,#6ed025)}
 </style>
 </head>
 <body>
@@ -985,7 +989,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b95';
+const BUILD='b96';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1203,7 +1207,7 @@ const stepsLeft=()=>lessons().reduce((n,_,i)=>n+NST-stepN(i),0);
 /* the day all lessons are finished with g parts a day: n study days left (today too, if its goal is still open), on date d */
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function readyOn(g){const left=stepsLeft(),rest=Math.max(0,g-units()),off=left<=rest?0:Math.ceil((left-rest)/g),d=new Date();d.setDate(d.getDate()+off);
-  return {left,n:left?off+(rest>0?1:0):0,d:`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`,s:`${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`}}
+  return {left,k:left?ds(d):'',n:left?off+(rest>0?1:0):0,d:`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`,s:`${d.getDate()} ${MON[d.getMonth()].slice(0,3)} ${d.getFullYear()}`}}
 const goalGrace=()=>!!ST.gt&&dayN(today())-dayN(ST.gt)<3&&(ST.gb||1)<goalN();
 /* write down one answer */
 function record(no,ok){const b=B(),r=b.srs[no];b.seen[no]=ok?1:0;
@@ -1336,15 +1340,18 @@ const goalNow=()=>dayDone()?'done today':goalN()==1?'not done today':`${Math.min
 /* "ready" comes from the mock tests: 3 passes in a row */
 const RDY=3,mockRow=()=>{const m=B().mock;let k=0;while(k<m.length&&m[m.length-1-k].s>=need(m[m.length-1-k].n))k++;return k};
 const readyCard=()=>{const R=readyOn(goalN());return `<div class="rdc">${R.left?`<small>Ready for the test</small><b>${R.d}</b><span>${nd(R.n,'study day')} left</span>`:mockRow()>=RDY?`<small>All lessons done</small><b>You are ready!</b><span>You passed your last ${RDY} mock tests.</span>`:`<small>All lessons done. Last step:</small><b>${RDY} mock tests</b><span>Pass ${RDY} in a row and you are ready. ${mockRow()?`Now: ${mockRow()} of ${RDY}.`:''}</span>`}</div>`};
-/* the month in the streak box: orange = studied, empty red ring = missed (only after the first study day), dark ring = today */
+/* the month in the streak box: orange = studied, empty red ring = missed (only after the first study day), dark ring = today, green = ready for the test.
+   It goes from the month of the first study day to the month of the test date; an arrow with nothing behind it is not shown */
 let CALM=0;
-function calHTML(){const t=new Date(),a=new Date(t.getFullYear(),t.getMonth()+CALM,1),y=a.getFullYear(),m=a.getMonth(),n=new Date(y,m+1,0).getDate(),s=new Set(ST.days),D=[...s].sort(),st=D[0]||today(),T=today();let Y=0,M=0,h='';
+function calHTML(){const t=new Date(),a=new Date(t.getFullYear(),t.getMonth()+CALM,1),y=a.getFullYear(),m=a.getMonth(),n=new Date(y,m+1,0).getDate(),s=new Set(ST.days),D=[...s].sort(),st=D[0]||today(),T=today(),R=readyOn(goalN()),last=calLast(),rh=R.k>T&&(CALM>0||R.k.slice(0,7)===ds(a).slice(0,7));let Y=0,M=0,h='';
   for(let i=0;i<a.getDay();i++)h+='<i></i>';
   for(let i=1;i<=n;i++){const k=ds(new Date(y,m,i)),y1=s.has(k),ms=!y1&&k>st&&k<T,nx=y1&&i<n&&(a.getDay()+i)%7&&s.has(ds(new Date(y,m,i+1)));y1&&Y++;ms&&M++;
-    h+=`<span class="${y1?'y':ms?'m':''} ${nx?'n':''} ${k===T?'t':''}" role="img" aria-label="${i} ${MON[m]}${y1?', studied':ms?', missed':k===T?', today':''}"><b>${i}</b></span>`}
-  return `<div class="cal"><div class="calh"><button data-act="calm" data-v="-1" aria-label="Month before" ${ds(a)<=st?'disabled':''}>${IC.back}</button><b>${MON[m]} ${y}</b><button data-act="calm" data-v="1" aria-label="Next month" ${CALM>=0?'disabled':''}>${IC.next}</button></div>
-  <div class="calg"><em>Sun</em><em>Mon</em><em>Tue</em><em>Wed</em><em>Thu</em><em>Fri</em><em>Sat</em>${h}</div><div class="call"><span class="y"><u></u>${Y} studied</span><span class="m"><u></u>${M} missed</span></div></div>`}
-function calMove(v){CALM=Math.min(0,CALM+v);const c=$('.cal');if(c)c.outerHTML=calHTML()}
+    h+=`<span class="${y1?'y':ms?'m':''} ${nx?'n':''} ${k===T?'t':''} ${k===R.k&&k>T?'g':''}" role="img" aria-label="${i} ${MON[m]}${y1?', studied':ms?', missed':k===T?', today':k===R.k?', ready for the test':''}"><b>${i}</b></span>`}
+  return `<div class="cal"><div class="calh"><button data-act="calm" data-v="-1" aria-label="Month before" ${ds(a)<=st?'disabled':''}>${IC.back}</button><b>${MON[m]} ${y}</b><button data-act="calm" data-v="1" aria-label="Next month" ${CALM>=last?'disabled':''}>${IC.next}</button></div>
+  <div class="calg"><em>Sun</em><em>Mon</em><em>Tue</em><em>Wed</em><em>Thu</em><em>Fri</em><em>Sat</em>${h}</div><div class="call">${CALM>0?'':`<span class="y"><u></u>${Y} studied</span><span class="m"><u></u>${M} missed</span>`}${rh?`<span class="g"><u></u>${CALM>0?`Ready for the test: ${R.s}`:'Ready'}</span>`:''}</div></div>`}
+/* the calendar ends in the month of the "ready for the test" date */
+function calLast(){const k=readyOn(goalN()).k,t=new Date();return k?Math.max(0,(+k.slice(0,4)-t.getFullYear())*12+(+k.slice(5,7)-1-t.getMonth())):0}
+function calMove(v){CALM=Math.min(calLast(),CALM+v);const c=$('.cal');if(c)c.outerHTML=calHTML()}
 /* tap on the flame: only to look at, nothing to change here */
 const bestLine=(m,w)=>m?`<p class="bst">${w||'Best'}: ${nd(m)}</p>`:'';
 function streakSheet(){CALM=0;const n=streak(),m=best(),g=goalN(),left=stepsLeft();
