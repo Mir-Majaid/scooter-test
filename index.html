@@ -176,7 +176,7 @@ h1.pg{font-size:34px;margin:6px 0 14px;font-weight:800}
 .mkc-b{position:relative;width:min(480px,calc(100% - 24px));margin-bottom:calc(12px + env(safe-area-inset-bottom));padding:92px 20px 12px;border-radius:30px;background:light-dark(#fff,#1a352e);text-align:center;animation:mku .42s cubic-bezier(.2,1.15,.35,1) both}
 .mkc-b img{position:absolute;left:50%;top:-74px;height:158px;width:auto;transform:translateX(-50%);user-select:none;-webkit-user-drag:none}
 .mkc-b h2{margin:0;font-size:25px;font-weight:900;line-height:1.15}
-.mkc-b p{margin:8px auto 18px;max-width:30ch;font-size:16px;font-weight:600;line-height:1.4;color:var(--mute);text-wrap:balance}
+.mkc-b p{margin:8px auto 18px;max-width:40ch;text-wrap:balance;font-size:16px;font-weight:600;line-height:1.4;color:var(--mute);text-wrap:balance}
 .mkc-b .go1{display:block;width:100%;min-height:54px;border:0;border-radius:17px;background:#d93a3a;color:#fff;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #a82828}
 .mkc-b .go1:active{transform:translateY(4px);box-shadow:none}
 .mkc-b .no1{display:block;width:100%;min-height:48px;margin-top:8px;border:0;background:none;color:var(--mute);font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
@@ -341,7 +341,7 @@ h1.pg{font-size:34px;margin:6px 0 14px;font-weight:800}
 /* 5 in a row: twirls the scooter key round his finger */
 /* 8+ in a row: traffic police, whistle and a spinning glowing baton */
 .fixv{display:flex;flex-direction:column;align-items:center;padding-top:9vh;gap:26px}
-.fixb{position:relative;max-width:300px;padding:18px 22px;border:2px solid var(--line);border-radius:20px;font-size:21px;font-weight:800;line-height:1.35;text-align:left;background:light-dark(#fff,#22313a);animation:fixin .5s cubic-bezier(.34,1.5,.6,1) both}
+.fixb{position:relative;box-sizing:border-box;max-width:min(100vw - 28px,560px);padding:16px 18px;text-wrap:balance;border:2px solid var(--line);border-radius:20px;font-size:21px;font-weight:800;line-height:1.35;text-align:left;background:light-dark(#fff,#22313a);animation:fixin .5s cubic-bezier(.34,1.5,.6,1) both}
 .fixb::after{content:"";position:absolute;left:50%;bottom:-11px;width:18px;height:18px;margin-left:-9px;background:inherit;border:2px solid var(--line);border-top:0;border-left:0;transform:rotate(45deg)}
 .fixm{position:relative;animation:fixin .5s .12s cubic-bezier(.34,1.5,.6,1) both}
 @keyframes fixin{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
@@ -439,7 +439,7 @@ img{-webkit-touch-callout:none}
 .endc{position:relative;margin:26px 0 6px;padding:22px 20px 20px;border-radius:26px;background:var(--tile);text-align:center}
 .endc .b3i{height:150px;margin:-60px auto 6px}
 .endc h2{margin:0;font-size:23px;font-weight:900;line-height:1.2}
-.endc p{margin:6px auto 16px;max-width:32ch;font-weight:700;font-size:15px;color:var(--mute);line-height:1.4}
+.endc p{margin:6px auto 16px;max-width:44ch;text-wrap:balance;font-weight:700;font-size:15px;color:var(--mute);line-height:1.4}
 .endc.win{margin-top:74px;background:light-dark(#fff6da,#33301a)}
 .endc .go+.go{margin-top:10px}
 /* tiles (Practice, lesson page) */
@@ -508,7 +508,7 @@ img{-webkit-touch-callout:none}
 .endw>.b3i{height:min(210px,28vh);margin:6px auto 4px;animation:endin .7s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes endin{from{opacity:0;transform:translateY(40px) scale(.7)}}
 .endw h1{margin:4px 0 0;font-size:30px;font-weight:900;line-height:1.15;color:var(--ink)}
-.endw>p{margin:8px auto 0;max-width:34ch;font-size:16px;font-weight:700;color:var(--mute);line-height:1.4}
+.endw>p{margin:8px auto 0;max-width:48ch;text-wrap:balance;font-size:16px;font-weight:700;color:var(--mute);line-height:1.4}
 .sring{position:relative;width:132px;height:132px;margin:18px auto 4px}
 .sring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .sring circle{fill:none;stroke-width:11}
@@ -531,7 +531,7 @@ img{-webkit-touch-callout:none}
 .empty{text-align:center;padding:24px 0}
 .empty .b3i{height:170px;margin:0 auto 10px}
 .empty h2{margin:0;font-size:22px;font-weight:900}
-.empty p{margin:6px auto 0;max-width:30ch;font-weight:700;color:var(--mute)}
+.empty p{margin:6px auto 0;max-width:44ch;text-wrap:balance;font-weight:700;color:var(--mute)}
 /* signs */
 .sfl{width:100%;min-height:48px;border:2px solid var(--line);border-radius:16px;padding:0 16px;font-family:inherit;font-weight:700;font-size:16px;background:var(--card);color:var(--ink);outline:0}
 .sfl:focus{border-color:var(--selB)}
@@ -887,7 +887,7 @@ html:has(#drw>*),html:has(>body>.mkc){overflow:hidden}
 .mpg{padding:2px 0 6px}.mpg p{display:flex;align-items:baseline;gap:5px;margin:0;font-size:15px;font-weight:700;color:var(--mute)}
 .mpg p b{color:var(--ink);font-size:18px;font-weight:900}.mpg em{margin-left:auto;font-style:normal;font-weight:900;color:var(--okInk)}
 .mpg .bar{display:block;height:10px;margin:8px 0 0;border-radius:99px;background:var(--chip);overflow:hidden}.mpg .bar i{display:block;height:100%;min-width:10px;border-radius:99px;background:#58cc02}
-.fixb small{display:block;margin-top:6px;font-size:16px;font-weight:700;line-height:1.35;color:var(--okInk)}
+.fixb small{display:block;margin-top:6px;font-size:.77em;font-weight:700;line-height:1.35;color:var(--okInk)}
 .mg2{margin-top:clamp(22px,4.6vh,40px)}
 .mg{border-radius:18px;background:var(--tile);overflow:hidden}
 .mr{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:7px 14px;border:0;background:none;color:var(--ink);font-family:inherit;text-align:left}
@@ -999,7 +999,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b100';
+const BUILD='b101';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1671,6 +1671,7 @@ function keepPlace(){if(!X.rk)return;const q=X.queue.slice();if(X.fb){const d=q.
 
 function showQ(enter,dir){
   if(X.mock)return showM(enter,dir);if(X.back!=null)return showPast(dir);
+  if(!X.queue.length)return X.end?0:finish();
   const qi=X.queue[0],q=X.qs[qi],fb=X.fb,again=X.first[qi]!=null&&!fb;AIDOPEN=null;
   const st=n=>fb?(n===q[1]?'ok still':n===X.sel?'bad still':''):X.sel===n?'sel':'';
   paint(`<div class="ses ${enter?'enter':''}"><div class="wrap sh"><button class="x" data-act="quit" aria-label="Close">${IC.x}</button><button class="x" data-act="qback" ${X.hist.length?'':'disabled'} aria-label="Previous question">${IC.back}</button>${barHTML(sbar(),barCls())}<span class="cnt">${counter()}</span></div>
@@ -1687,7 +1688,7 @@ function check(){
   if(was==null)X.first[qi]=ok;
   if(ok){X.ok.add(qi);X.combo++;
     if(X.combo===3&&!X.cheered||X.combo%10===0){X.cheered=1;X.cheer={k:'cheer',t:X.combo===3?'3 in a row! You’re on a roll!':X.combo===10?'10 in a row! Amazing!':X.combo+' in a row! You really know this!'}}}
-  else{const brk=X.combo>=5;X.combo=0;if(brk||!X.motd){X.motd=1;X.cheer={k:'motiv',t:brk?'That streak was great. Start a new one!':MOTIV[Math.random()*MOTIV.length|0]}}}
+  else{const brk=X.combo>=5;X.combo=0;if(brk||!X.motd){X.motd=1;X.cheer={k:'motiv',t:brk?'Great streak! Start a new one.':MOTIV[Math.random()*MOTIV.length|0]}}}
   X.fb=ok?'ok':'bad';X.say=ok?(X.fixed?'Fixed!':PRAISE[Math.random()*PRAISE.length|0]):MISS[Math.random()*MISS.length|0];X.hist.push({qi,sel:X.sel});X.hold=Date.now()+(ok?200:350);
   /* paint the result into the page as it is, so nothing jumps */
   $$('#ses .opt').forEach(o=>{const n=+o.dataset.v;o.disabled=true;o.classList.remove('sel');if(n===q[1])o.classList.add('ok');else if(n===X.sel)o.classList.add('bad')});
@@ -1707,7 +1708,7 @@ function seeAnswer(){const s=$('#ses .sbody'),o=$('#ses .opt.ok');if(!s||!o)retu
   let d=0;if(e>r.bottom-46)d=e-r.bottom+46;if(t-d<r.top+6)d=t-r.top-6;if(Math.abs(d)>1)s.scrollBy({top:d,behavior:calm()?'auto':'smooth'})}
 function cont(){autoStop();
   if(!X||!X.fb||X.end||Date.now()<X.hold)return;const qi=X.queue.shift();if(X.fb=='bad')X.queue.push(qi);X.sel=null;X.fb=null;X.hold=Date.now()+(TAP1?250:0);
-  if(!X.queue.length)return finish();
+  if(!X.queue.length){const c=X.cheer;X.cheer=null;return c&&c.k=='cheer'?showCheer(c):finish()}   /* 10 of 10: Bao first, then the result */
   if(!X.fixShown&&X.first[X.queue[0]]!=null){X.fixShown=true;X.cheer=null;return showFix()}
   if(X.cheer){const c=X.cheer;X.cheer=null;return showCheer(c)}
   showQ(false,'')}
@@ -1719,18 +1720,20 @@ function showPast(dir){
   <div class="foot"><div class="wrap rvnav"><button class="go ghost" data-act="qback" ${X.back>0?'':'disabled'}>Previous</button><button class="go" data-act="qfwd">${X.back<n-1?'Next':'Back to the quiz'}</button></div></div></div>`)}
 
 /* ---------- Bao between questions ---------- */
-const MOTIV=['Don’t worry! Mistakes help you remember.','You’ll get it next time!','Keep going, you’re learning!','Almost! Remember this one for the test.','No problem. Every mistake makes you stronger!'];
-const between=(body,skip)=>paint(`<div class="ses" data-act="cheergo"><div class="wrap sh"><button class="x" data-act="quit" aria-label="Close">${IC.x}</button><span style="flex:1"></span></div><div class="sbody">${body}</div></div>`);
+const MOTIV=['Don’t worry! You’re learning.','You’ll get it next time!','Keep going, you can do it!','Almost! Remember this for the test.','Mistakes make you stronger!'];
+const between=body=>{paint(`<div class="ses" data-act="cheergo"><div class="wrap sh"><button class="x" data-act="quit" aria-label="Close">${IC.x}</button><span style="flex:1"></span></div><div class="sbody">${body}</div></div>`);fit1()};
+/* what Bao says stays on one line where it can: a little smaller if needed, never under 17px */
+function fit1(){const f=$('#ses .fixb');if(!f)return;const s=f.style,m=Math.min(innerWidth-28,560);s.whiteSpace='nowrap';s.maxWidth='none';const w=f.offsetWidth;s.maxWidth='';if(w>m){const z=Math.floor(21*(m-44)/(w-44)*10)/10;if(z>=17)s.fontSize=z+'px';else s.whiteSpace=''}}
 function goOn(ms){clearTimeout(CHT);const me=X;CHT=setTimeout(()=>{if(X===me&&$('[data-act=cheergo]'))showQ(false,'')},ms)}
 function showCheer(c){
   if(c.k!='cheer'){between(`<div class="fixv"><div class="fixb">${c.t}</div><div class="fixm">${b3('ok')}</div><p class="skip">Tap to go on</p></div>`);return goOn(2600)}
   between(`<div class="fixv stk"><div class="fixb">${c.t.replace(/!.*/,'!')}<small>${rule3()[1]}</small></div><div class="funw"></div><p class="skip">Tap to go on</p></div>`);play('cheer');
-  const el=$('.funw'),three=bao3d(el);if(!three)el.outerHTML=`<div class="fixm hopb">${b3('yes')}</div>`;goOn(three?4500:3000)}
+  const el=$('.funw'),three=bao3d(el);if(!three)LS.set('scStunt',(+LS.get('scStunt')||0)+1),el.outerHTML=`<div class="fixm hopb">${b3('yes')}</div>`;goOn(three?4500:3000)}
 function showFix(){const n=X.queue.length;between(`<div class="fixv"><div class="fixb">Let’s fix the ${n==1?'one you':n+' you'} missed!</div><div class="fixm">${b3('fix')}</div><p class="skip">Tap to go on</p></div>`);goOn(2400)}
 /* real 3D Bao on his scooter (bao3d-6.js, three.js inside). No stunts: each time he shows another rule of the road. He lives in his own thread (a worker):
    building him is a lot of work for a phone, and there it can never hold up a tap or a sound. No worker drawing on this phone, or not ready yet: the picture of Bao */
 let B3=0,BW=null,BC=null,B3N=0;document.addEventListener('pointerdown',()=>{if(B3==1&&BW)BW.postMessage({tap:1})},{passive:true,capture:true});   /* while he is being built, every tap goes first */
-const RULE3=[['light','Red light? Stop behind the line.'],['helmet','Helmet on, strap closed, shield down.'],['slow','Too fast? Slow down!'],['load','Too much load is dangerous. Keep it small.']],rule3=()=>RULE3[(+LS.get('scStunt')||0)%RULE3.length],B3OK=!!(window.Worker&&window.OffscreenCanvas&&HTMLCanvasElement.prototype.transferControlToOffscreen);   /* B3: 0 not started, 1 getting ready, 2 ready */
+const RULE3=[['light','Red light? Stop behind the line.'],['helmet','Helmet on, strap closed, shield down.'],['slow','Too fast? Slow down!'],['load','Too much load is dangerous.']],rule3=()=>RULE3[(+LS.get('scStunt')||0)%RULE3.length],B3OK=!!(window.Worker&&window.OffscreenCanvas&&HTMLCanvasElement.prototype.transferControlToOffscreen);   /* B3: 0 not started, 1 getting ready, 2 ready */
 function load3d(){if(B3||calm()||!B3OK||B3N>2)return;B3=1;B3N++;setTimeout(()=>{try{
   const w=BW=new Worker('bao3d-6.js'),c=BC=document.createElement('canvas');c.className='bao3d';c.setAttribute('aria-hidden','true');c.style.aspectRatio='1/.86';
   w.onmessage=e=>{if(w!==BW)return;if(e.data=='ready')B3=2;else if(e.data=='go')c.style.visibility='';else drop3d()};w.onerror=()=>{if(w===BW)drop3d()};
@@ -1769,7 +1772,8 @@ function closeSes(){clearTimeout(CHT);clearInterval(MT);closeSheet();X=null;F=nu
 /* ✕ or the phone's back button */
 function leave(){
   if(X&&X.mock&&!X.end){mockSave();closeSes();toast('Test stopped. Continue it in Practice.');return}
-  if(X&&!X.end&&X.fb&&X.queue.length==1&&X.fb=='ok'){X.hold=0;cont();return}   /* it was the last question: show the result */
+  if(X&&!X.end&&X.fb&&X.queue.length==1&&X.fb=='ok'){X.hold=0;X.cheer=null;cont();return}   /* it was the last question: show the result */
+  if(X&&!X.end&&X.queue&&!X.queue.length){clearTimeout(CHT);finish();return}
   const kept=X&&X.rk&&!X.end&&X.hist.length;closeSes();if(kept)toast('Saved. You can continue from here.')}
 /* ---------- mock test, like the real one: 50 questions, 30 minutes, no answers until the end ---------- */
 let MT=0;
