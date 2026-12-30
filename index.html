@@ -933,11 +933,23 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 @media(prefers-reduced-motion:reduce){.lkb.gone{display:none}}
 .mkc-b.gsh:not(:has(.go1))>.no1[data-act=shx]{margin:16px 0 0;min-height:68px;padding:0;border-bottom:18px solid light-dark(#fff,#1a352e);border-radius:16px/16px 16px 34px 34px;background-clip:padding-box;box-shadow:0 0 0 12px light-dark(#fff,#1a352e)}
 @media(max-width:374px){[data-act=film] em{display:none}}
-/* the four parts of the road: full width, more room around the text */
-.secs.s4{gap:4px;padding:4px;border-radius:16px}.secs.s4>button{align-content:start;padding:9px 4px 7px;border-radius:12px;row-gap:2px}.secs.s4>button .xq{margin-top:7px}
-.secs.s4 .sgl{flex:2.15;gap:4px;padding:4px 4px 7px;border-radius:12px;row-gap:4px}.secs.s4 .sgl button{padding:5px 4px;border-radius:9px;align-content:start;row-gap:2px}
-.secs.s4 .sr{font-size:16px;gap:3px}.secs.s4 .sr svg{width:13px;height:13px}.secs.s4 small{font-size:12px}.secs.s4 .xq{font-size:11.5px}
+/* the four parts of the road: full width, thin, three close lines. The tap area of 1-20 and 21-41 also covers the line below them */
+.mhead{padding:6px 16px}
+.secs.s4{gap:4px;padding:2px;border-radius:13px}.secs.s4>button{min-height:0;align-content:start;padding:4px 4px 3px;border-radius:11px;row-gap:0}
+.secs.s4 .sgl{flex:2.15;gap:4px;padding:2px 2px 3px;border-radius:11px;row-gap:1px}.secs.s4 .sgl button{min-height:0;padding:2px 4px;border-radius:9px;align-content:start;row-gap:0}
+.secs.s4 .sgl button::before{content:'';position:absolute;inset:-4px -2px -20px}
+.secs.s4 .sr{font-size:15.5px;line-height:19px;gap:3px}.secs.s4 .sr svg{width:13px;height:13px}.secs.s4 small{font-size:12px;line-height:14px}.secs.s4 .xq{font-size:11.5px;line-height:14px}.secs.s4>button .xq{margin-top:3px}
+/* a part that was never opened shows "New" in the place of 0/7 */
+.secs.s4 .new{top:22px;right:auto;left:50%;transform:translateX(-50%);padding:0 8px;line-height:15px}.secs.s4 button:has(.new) .sr+small{visibility:hidden}
 @media(max-width:374px){.secs.s4 .sr{font-size:13.5px;gap:1px}.secs.s4 .sr svg{width:11px;height:11px}.secs.s4 .xq{font-size:10.5px}}
+/* two lines only: the name with its count, and the number in the exam below. Very narrow phones keep three lines */
+@media(min-width:358px){.mhead{padding:5px 16px}
+.secs.s4 button{grid-template-columns:auto auto;justify-content:center;align-items:baseline;column-gap:3px}.secs.s4>button{padding:4px 2px 2px}.secs.s4>button:last-child{flex:1.16}.secs.s4 .sgl{flex:2.2;gap:2px}.secs.s4 .sgl button{flex:1 1 auto}.secs.s4 .sgl .sr{font-size:14px;letter-spacing:-.02em}.secs.s4 .sgl button{padding:2px 2px}
+.secs.s4 .sr{font-size:14.5px;gap:1px}.secs.s4 .sr svg{width:11px;height:11px}.secs.s4 small{font-size:11px;line-height:19px}
+.secs.s4 .xq{font-size:11px;line-height:13px}.secs.s4>button .xq{grid-column:1/-1;margin-top:3px}
+.secs.s4>button::before{content:'';position:absolute;inset:-4px 0}
+.secs.s4 .new{position:static;transform:none;grid-row:1;grid-column:2;align-self:center;width:8px;height:8px;padding:0;font-size:0}.secs.s4 button:has(.new) .sr+small{display:none}}
+@media(min-width:358px) and (max-width:379px){.secs.s4 .sr,.secs.s4 .sgl .sr{font-size:13px}.secs.s4 small{font-size:10.5px}.secs.s4 button{column-gap:2px}}
 /* daily review in the bottom bar: the number shows how many wait */
 .rvi{position:relative;display:block;height:30px}.rvi svg{transform:rotate(180deg)}#rvn{position:absolute;top:-5px;left:20px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#d23b3b;color:#fff;font:900 12px/20px Nunito,sans-serif;text-align:center;box-shadow:0 0 0 2px light-dark(#fff,#16302a)}#rvn[hidden]{display:none}
 .tabs button.due1{opacity:1;filter:none}
@@ -1021,7 +1033,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b105';
+const BUILD='b106';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
