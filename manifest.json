@@ -1,7 +1,7 @@
 {
-  "name": "Scooter Test Lessons",
-  "short_name": "Scooter",
-  "description": "Taiwan scooter licence written test, 2026 English question bank in lessons of 20.",
+  "name": "Motorcycle Test",
+  "short_name": "Moto Test",
+  "description": "Taiwan motorcycle licence written test, 2026 English question bank in lessons of 20.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

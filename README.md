@@ -1,7 +1,7 @@
-# Scooter Test Lessons
+# Motorcycle Test 機車筆試
 
-Study app for the Taiwan scooter (motorcycle) licence written test.
-Uses the 2026 English question bank from the Highway Bureau (806 questions, 41 lessons of 20).
+Study app for the Taiwan motorcycle (scooter) licence written test.
+Uses the 2026 English question bank from the Highway Bureau (808 questions in 41 lessons), plus 126 hazard questions with the official videos and 120 situation questions.
 
 ## Files
 
