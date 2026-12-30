@@ -10,7 +10,8 @@ Uses the 2026 English question bank from the Highway Bureau (808 questions in 41
 | index.html | The whole app (screens, styles, code) |
 | bank2026.json | Questions and answers |
 | bank2026-img.json | Sign and picture images for the questions |
-| correct.mp3, wrong.mp3, finished.mp3, completed.mp3, click.mp3 | Sound effects |
+| snd/ | Sound effects, the same as in the Chinese app |
+| film.js, film/ | The two short films in the menu. film/ holds app screens, made by src/film-shots.py |
 | manifest.json, icon-*.png | Lets the phone install it as an app with the Bao icon |
 | sw.js | Lets the app open without internet after the first visit |
 

@@ -598,8 +598,6 @@ html.lock{overflow:hidden}
 .new{position:absolute;right:-3px;top:-10px;padding:1px 7px;border-radius:99px;background:#ff5a5a;color:#fff;font-style:normal;font-size:10.5px;font-weight:900;line-height:1.5}
 .secs button{position:relative}
 .secs small.ok{color:light-dark(#3f8a00,#8ee53f)}
-.hzn{display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px;padding:12px 14px;border-radius:18px;background:light-dark(#e6f4ff,#15333f);font-size:14.5px;font-weight:700;line-height:1.4}
-.hzn svg{flex:none;width:22px;height:22px;color:light-dark(#1578b5,#6fcbf7)}
 .ex2 span svg{color:light-dark(#9aa7a2,#7f9d93)}
 .ex2.rdy span{background:light-dark(#fff4d0,#4a3f17);box-shadow:0 0 0 2px #ffc94a,0 4px 10px rgba(0,0,0,.1)}
 .ex2.rdy span svg{color:#e0a100}
@@ -837,12 +835,16 @@ p.bst+p{margin-top:10px}
 .face .qimg[data-st],.face.front .qimg[data-st]{width:min(100%,250px,31vh);max-height:none;margin:4px auto 8px;flex:none}
 /* four roads: small text on small phones */
 .secs button{min-width:0}
-.secs:has(>button:nth-child(4)) button{padding:4px 2px}
-.secs:has(>button:nth-child(4)) .sr{font-size:14.5px;gap:2px;letter-spacing:-.01em}
-.secs:has(>button:nth-child(4)) .sr svg{width:12px;height:12px}
-.secs:has(>button:nth-child(4)) small i{display:none}
-.secs:has(>button:nth-child(4)) small.ok i{display:none}
-@media(max-width:374px){.secs:has(>button:nth-child(4)) .sr{font-size:12.5px}.mhead .rvp{padding:5px 8px}}
+.secs.s4 button{padding:4px 2px}
+.sgl{flex:2;display:flex;gap:3px;padding:3px;border-radius:10px}.sgl.on{background:light-dark(#fff,#2c5248);box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.sgl{flex-wrap:wrap;row-gap:0;padding-bottom:4px}.sgl button{min-height:40px}.sgl .xq{flex:0 0 100%;text-align:center}
+/* how many of the 50 exam questions are of this kind */
+.secs .xq{font-size:10.500px;line-height:1.35;font-weight:800;color:light-dark(#1578b5,#6fcbf7)}.secs.s4>button{align-content:center;row-gap:1px}.sgl button.on{background:light-dark(#e6f7d4,#3f6d4c);box-shadow:none}
+.secs.s4 .sr{font-size:14.5px;gap:2px;letter-spacing:-.01em}
+.secs.s4 .sr svg{width:12px;height:12px}
+.secs.s4 small i{display:none}
+.secs.s4 small.ok i{display:none}
+@media(max-width:374px){.secs.s4 .sr{font-size:12.5px}.mhead .rvp{padding:5px 8px}}
 /* Daily review button: its number and its name */
 .rvp{display:grid;gap:0;justify-items:center;align-content:center;padding:5px 11px;line-height:1.15}
 .rvp>span{display:flex;align-items:center;gap:4px;font-size:15px}
@@ -859,7 +861,6 @@ p.bst+p{margin-top:10px}
 .gt+.lt3>.tl:last-child:nth-child(odd){grid-column:1/-1}
 .tabs button{opacity:.78}
 .mres.two2{flex-wrap:wrap;gap:8px}
-@media(max-width:374px){.hzn{font-size:13.5px;padding:10px 12px}}
 /* questions 97 and 144: the right answer changed in the official file of December 2026 */
 .upd{display:inline-block;flex:none;margin-left:8px;padding:2px 9px;border-radius:99px;background:#ffc800;color:#3d2c00;font-size:12px;font-weight:900;line-height:1.45;white-space:nowrap}
 /* while a quiz is open, the page behind it rests: its small movements would only cost power */
@@ -880,7 +881,7 @@ html:has(#drw>*),html:has(>body>.mkc){overflow:hidden}
 /* menu: one line per setting, everything on the same left edge */
 .drawer.mn{gap:14px;padding-left:18px;padding-right:18px}
 .zh{display:block;margin-top:3px;font-size:14px;font-weight:700;line-height:1.3;color:var(--mute)}
-.mn .dh{margin:0;align-items:flex-start}.mn .dh b{line-height:1.2;padding-top:7px}.mn .dh .x{margin-right:-11px}
+.mn .dh{margin:0}.mn .dh .x{margin-right:-11px}
 .mpg{padding:2px 0 6px}.mpg p{display:flex;align-items:baseline;gap:5px;margin:0;font-size:15px;font-weight:700;color:var(--mute)}
 .mpg p b{color:var(--ink);font-size:18px;font-weight:900}.mpg em{margin-left:auto;font-style:normal;font-weight:900;color:var(--okInk)}
 .mpg .bar{display:block;height:10px;margin:8px 0 0;border-radius:99px;background:var(--chip);overflow:hidden}.mpg .bar i{display:block;height:100%;min-width:10px;border-radius:99px;background:#58cc02}
@@ -891,11 +892,34 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 .mr>svg{flex:none;width:22px;height:22px;color:var(--mute)}.mr>svg:last-child{width:16px;height:16px;margin-left:-4px}
 .mr>span{flex:1}.mr b{display:block;font-size:16px;font-weight:800;line-height:1.25}.mr small{display:block;font-size:13px;font-weight:700;line-height:1.3;color:var(--mute)}
 .mr em{flex:none;font-style:normal;font-size:14px;font-weight:700;color:var(--mute)}
+.mchk{flex-wrap:wrap;row-gap:9px;padding-top:13px;padding-bottom:13px}.mchk .mth3{flex:0 0 100%;box-sizing:border-box}.mchk .mth3 button{flex:1;min-height:40px}
 .mth3{flex:none;display:flex;padding:3px;border-radius:12px;background:var(--chip)}
 .mth3 button{display:grid;place-items:center;min-width:42px;height:36px;padding:0 8px;border:0;border-radius:9px;background:none;color:var(--mute);font:800 14px Nunito,sans-serif;cursor:pointer}
 .mth3 button.on{background:light-dark(#fff,#3a665a);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}.mth3 svg{width:19px;height:19px}
 .mn .who{padding:14px 0 0;border:0;border-top:1px solid var(--line);border-radius:0}.mn .who .av{width:40px;height:40px;font-size:17px}.mn .who>div{flex:1}.mn .who b{font-size:15px;line-height:1.3}
 .mout{flex:none;min-height:44px;padding:0 4px;border:0;background:none;color:var(--noInk);font:800 14px Nunito,sans-serif;cursor:pointer}
+/* the film */
+#film{position:fixed;inset:0;z-index:90;overflow:hidden;background:#0a1f19;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none}
+#film canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}#film.ready canvas{opacity:1}
+.fwait{position:absolute;inset:0;display:grid;place-items:center}.fwait img{height:130px}
+.fshade{position:absolute;left:0;right:0;bottom:0;height:calc(110px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(transparent,rgba(6,24,19,.82))}
+.fcap{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fx,.fbar button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}
+.fx{position:absolute;top:calc(8px + env(safe-area-inset-top));right:10px;background:rgba(8,28,22,.5)}.fx svg{width:20px;height:20px}
+.fbar{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;max-width:520px;margin:0 auto;padding:0 12px;box-sizing:border-box}.fbar svg{width:24px;height:24px}
+.fbar input{flex:1;min-width:0;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}
+.fbar input::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(90deg,#7be02a var(--p,0%),rgba(255,255,255,.3) 0)}.fbar input::-moz-range-track{height:5px;border-radius:9px;background:linear-gradient(90deg,#7be02a var(--p,0%),rgba(255,255,255,.3) 0)}
+.fbar input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5.500px;border-radius:50%;background:#fff}.fbar input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff}
+#film button:focus-visible,.fbar input:focus-visible{outline:3px solid #7ccdf8;outline-offset:2px}
+.fend{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:none;max-width:400px;margin:0 auto;padding:0 20px;box-sizing:border-box;text-align:center}
+#film.ended .fend{display:block;animation:fixin .4s both}#film.ended .fbar{display:none}
+.fagain{min-height:48px;margin-top:6px;padding:0 20px;border:0;background:none;color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer}
+/* a card whose only button is Close: a real button, not a line of text */
+.mkc-b:not(:has(.go1)) .no1[data-act=shx]{display:block;width:100%;min-height:50px;margin:10px 0 2px;border-radius:16px;background:light-dark(#e4eaec,#2f5449);color:var(--ink);font-size:17px;font-weight:900}
+.mkc-b:not(:has(.go1)) .no1[data-act=shx]:active{background:light-dark(#d5dde0,#3a6558)}
+@media(prefers-reduced-motion:reduce){.lkb.gone{display:none}}
+.mkc-b.gsh:not(:has(.go1))>.no1[data-act=shx]{box-shadow:0 0 0 14px light-dark(#fff,#1a352e)}
+@media(max-width:374px){[data-act=film] em{display:none}}
 .drawer,.mkc-b{overscroll-behavior:contain}
 /* streak calendar */
 .cal{margin:12px 0 0;padding:8px 10px 10px;border-radius:20px;background:light-dark(#f5f7f8,#14291f)}
@@ -969,7 +993,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b97';
+const BUILD='b98';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1140,13 +1164,18 @@ const setRes=k=>{const r=B().res[k];return r&&r.i&&r.i.every(n=>data.by.has(n))&
 const resOf=(i,k)=>{const r=B().res[key(i)+'-'+k];return r&&r.n===lsteps(i)[k].qs.length&&Object.keys(r.f).length?r:null};   /* a part that was stopped half way */
 const stepFrac=i=>{const n=stepN(i);if(n>=NST)return 1;const r=resOf(i,n);return (n+(r?Object.keys(r.f).length/r.n:0))/NST};
 const dayN=s=>Math.round(new Date(s+'T12:00').getTime()/864e5);
-const INT=[1,2,4,7,14,30];
+const INT=[1,2,4,7,14,30],INTT=[1,1,2,4,7,14];
+/* tricky questions ask for the option that is wrong ("which is incorrect", "which is NOT ..."). They come back about twice as often in the reviews.
+   Nothing on the screen says so: in the real exam nothing is marked either */
+const TRK=/\b([Ii]ncorrect|inappropriate|false)\b|\bNOT\b|["“*]not\b|\b[Ww]hich\b[^.?]*\b(not (true|a proper|travel|allowed)|(is|the) wrong\b|(being )?violate[sd]?\b|error\b)/,tricky=q=>!!q&&TRK.test(q[2]);
 /* the right answer of these questions changed in the official file of 7 December 2026: ask them again, whatever was known before */
 /* a small label on the two questions whose right answer changed */
 const upd=q=>q[0]==97||q[0]==144?'<span class="upd">New answer</span>':'';
 const CHG=[97,144,307],CHGD='2026-12-30',isChg=(no,r)=>CHG.includes(no)&&r[1]<CHGD;
-const isDue=(b,no)=>{const r=b.srs[no];return !!r&&(isChg(no,r)?r[1]!==today():dayN(today())-dayN(r[1])>=INT[Math.min(r[0],5)])};
+const isDue=(b,no)=>{const r=b.srs[no];return !!r&&(isChg(no,r)?r[1]!==today():dayN(today())-dayN(r[1])>=(tricky(data.by.get(+no))?INTT:INT)[Math.min(r[0],5)])};
 const dueIn=qs=>{const b=B();return qs.filter(q=>isDue(b,q[0])).sort((x,y)=>{const a=b.srs[x[0]],c=b.srs[y[0]];return isChg(y[0],c)-isChg(x[0],a)||a[0]-c[0]||dayN(a[1])-dayN(c[1])})};
+/* the 20 of the daily review: up to 10 tricky ones have a sure place, the order stays the same */
+const dayPick=()=>{const d=dueIn(ALL()),t=d.filter(tricky).slice(0,10),s=new Set(t),k=new Set(t.concat(d.filter(q=>!s.has(q)).slice(0,20-t.length)));return d.filter(q=>k.has(q))};
 const dueToday=()=>setRes('dr')?setRes('dr').q.length:B().dr===today()?0:Math.min(20,dueIn(ALL()).length);
 const bySaved=ids=>{const s=new Set(ids),b=B(),d=q=>b.srs[q[0]]?dayN(b.srs[q[0]][1]):0;return ALL().filter(q=>s.has(q[0])).sort((x,y)=>d(x)-d(y))};   /* the ones not practised for the longest time first */
 /* ---------- daily goal and streak ----------
@@ -1230,7 +1259,8 @@ const IC={
  fire:sf('<path d="M12 1.5c1.2 4.2 6.5 6.4 6.5 12.6a6.5 6.5 0 0 1-13 0c0-3.3 2-5.4 3.2-6.4.1 2.2 1 3.3 2.1 3.4-.2-3.3-.8-6.6 1.2-9.6z"/>')
 };
 /* ---------- sound and touch ---------- */
-const FILES={ok:'correct.mp3',bad:'wrong.mp3',done:'finished.mp3',pass:'completed.mp3',pop:'click.mp3'},AUD={},BUF={};
+/* the same sounds as in the Chinese app. ok, ok2 ... ok5 go up with every right answer in a row; done = applause; streak = the day counts */
+const FILES=Object.fromEntries(['ok','ok2','ok3','ok4','ok5','bad','cheer','pop','win','done','streak'].map(k=>[k,`snd/${k}.mp3`])),AUD={},BUF={};
 if(!(window.AudioContext||window.webkitAudioContext))try{for(const k in FILES){AUD[k]=new Audio(FILES[k]);AUD[k].preload='auto'}}catch(e){}
 /* Clips are decoded once and played with Web Audio (no delay); plain audio is only the backup for old browsers.
    iPhones put the sound to sleep when you switch to another app, and it can wake up broken: silent, with every sound waiting and then all playing at once.
@@ -1241,6 +1271,7 @@ newTC();
 if(TC)for(const k in FILES)fetch(FILES[k]).then(r=>r.arrayBuffer()).then(ab=>{const c=TC;if(!c)return;const r=c.decodeAudioData(ab,b=>{BUF[k]=b},()=>{});if(r&&r.catch)r.catch(()=>{})}).catch(()=>{});
 function wake(){try{if(!ACX||document.visibilityState=='hidden')return;if(STALE||!TC)newTC();if(TC&&TC.state!='running'){const r=TC.resume();r&&r.catch&&r.catch(()=>{})}}catch(e){}}
 ['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,wake,{passive:true,capture:true}));
+const okSnd=n=>n>1&&(n-1)%5?'ok'+((n-1)%5+1):'ok',fin=k=>play(NEWDAY?'streak':k);   /* fin: the end of a quiz; the streak sound if this finished the daily goal */
 const hush=()=>{PLN++;try{SRC&&SRC.stop()}catch(e){}SRC=null;for(const k in AUD)try{AUD[k].pause()}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'){hush();STALE=true;try{const r=TC&&TC.suspend();r&&r.catch&&r.catch(()=>{})}catch(e){}}});
 addEventListener('pagehide',()=>{hush();STALE=true});
@@ -1299,15 +1330,15 @@ function vcheck(){if(PREV||Date.now()-VCt<60000)return;VCt=Date.now();
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.b||j.b==BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('vcb')||''}catch(e){}if(tried==j.b)return;
     const go=()=>{try{sessionStorage.setItem('vcb',j.b)}catch(e){}location.replace(location.pathname+'?v='+j.b)};
-    const busy=()=>X||F||$('.mkc')||MN.open||(GT.busy||$('#gate input:focus'));
+    const busy=()=>X||F||FM||$('.mkc')||MN.open||(GT.busy||$('#gate input:focus'));
     if(busy()){const t=setInterval(()=>{if(!busy()){clearInterval(t);go()}},3000)}else go()}).catch(()=>{})}
 setTimeout(vcheck,2500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')vcheck()});
 
 /* ---------- phone back button and back swipe: close the top screen, do not leave the app ---------- */
-const layer=()=>$('.zoom')?'zoom':$('.mkc')?'sheet':MN.open?'menu':X||F?'ses':$('#gate')?'':S.view=='lesson'?'lesson':S.view=='list'||S.view=='admin'?'list':S.tab!='learn'?'tab':'';
-function guard(){document.documentElement.classList.toggle('lock',!!(X||F||$('#gate')));if(layer()&&!(history.state&&history.state.g))try{history.pushState({g:1},'')}catch(e){}}
+const layer=()=>FM?'film':$('.zoom')?'zoom':$('.mkc')?'sheet':MN.open?'menu':X||F?'ses':$('#gate')?'':S.view=='lesson'?'lesson':S.view=='list'||S.view=='admin'?'list':S.tab!='learn'?'tab':'';
+function guard(){document.documentElement.classList.toggle('lock',!!(X||F||FM||$('#gate')));if(layer()&&!(history.state&&history.state.g))try{history.pushState({g:1},'')}catch(e){}}
 addEventListener('popstate',()=>{const l=layer();if(!l)return;
-  if(l=='zoom')$('.zoom').remove();else if(l=='sheet')closeSheet();else if(l=='menu')menuToggle();
+  if(l=='film')closeFilm();else if(l=='zoom')$('.zoom').remove();else if(l=='sheet')closeSheet();else if(l=='menu')menuToggle();
   else if(l=='ses'){if(X&&X.back!=null){X.back=null;showQ(false,'')}else leave()}
   else if(l=='lesson')goMap();else if(l=='list')listBack();else setTab('learn');
   guard()});
@@ -1335,7 +1366,7 @@ function calMove(v){CALM=Math.min(calLast(),CALM+v);const c=$('.cal');if(c)c.out
 const bestLine=(m,w)=>m?`<p class="bst">${w||'Best'}: ${nd(m)}</p>`:'';
 function streakSheet(){CALM=0;const n=streak(),m=best(),g=goalN(),left=stepsLeft();
   sheet(`<h2 class="gh2 ${dayDone()?'':'off'}">${IC.fire}${m?`${n} day streak`:'No streak yet'}</h2>${bestLine(m)}<p>${dayDone()?'Today is done. Come back tomorrow!':g==1?'Finish 1 part today, right or wrong.':`${units()} of ${g} parts done today`}</p>${calHTML()}
-  ${readyCard()}<ul class="gn">${left?`<li><b>${nd(left,'part')} left.</b> Do extra parts and the date comes closer.</li>`:'<li>10 practice questions count as 1 part.</li>'}<li>Your goal: <b>${GOALS[g][0]} a day</b>. You can change it in the menu.</li></ul><button class="no1" data-act="shx">Close</button>`,'flat grn gsh')}
+  ${readyCard()}<ul class="gn">${left?`<li><b>${nd(left,'part')} left.</b> Extra parts bring the date closer.</li>`:'<li>10 practice questions count as 1 part.</li>'}<li>Your goal: <b>${GOALS[g][0]} a day</b>. Change it in the menu.</li></ul><button class="no1" data-act="shx">Close</button>`,'flat grn gsh')}
 /* menu > Daily goal: choose the goal; an easier one cuts the streak in half, after a warning */
 function goalSheet(still){const g0=goalN(),left=stepsLeft();
   const d=sheet(`<h2>Daily goal</h2><p>Finish it and the day counts for your streak, right or wrong.</p>
@@ -1356,7 +1387,7 @@ function goalLine(){const g=goalN(),u=units(),n=streak(),d=dayDone(),nw=NEWDAY,y
 let DAYK=today();
 function newDay(){if(today()===DAYK||!ready())return;DAYK=today();if(!X&&!F&&!$('.mkc')&&!MN.open)render();else goalTop()}
 setInterval(newDay,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay()});
-const MI={goal:sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',2.2),snd:sv('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>',2.2),chk:sv('<circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.800 2.800L16 9.500"/>',2.2),look:sv('<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/>',2.2),
+const MI={exam:sv('<path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="9" y="2.500" width="6" height="3.500" rx="1.200"/><path d="M8.800 13.500l2.300 2.300 4.300-4.600"/>',2.2),film:sv('<rect x="3" y="5" width="18" height="14" rx="3.500"/><path d="M10 9.200v5.600l5-2.800z" fill="currentColor"/>',2.2),goal:sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',2.2),snd:sv('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>',2.2),chk:sv('<circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.800 2.800L16 9.500"/>',2.2),look:sv('<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/>',2.2),
  sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>',2.2),moon:sv('<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>',2.2),
  ppl:sv('<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.500A6.500 6.500 0 0 1 21.500 20"/>',2.2)};
 function menuHTML(){
@@ -1364,11 +1395,12 @@ function menuHTML(){
   const me=SY.rt?`<div class="who"><span class="av">${esc((SY.em||'?')[0])}</span><div><b>${esc(SY.em||'')}</b><small>${SYm?esc(SYm):SY.last?'Progress saved '+ago(SY.last):'Saving…'}</small></div><button class="mout" data-act="outask">Log out</button></div>`
     :!PREV&&SY.uid?`<button class="go" data-act="relog">Log in again to save</button>`:PREV?`<div class="who"><span class="av">C</span><div><b>Test version</b><small>Log in on the website</small></div></div>`:'';
   const g=goalN(),row=(ic,t,sub,end,at)=>`<button class="mr" ${at}>${ic}<span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${end}</button>`,sw=on=>`<i class="sw ${on?'on':''}"></i>`;
-  return `<div class="dim" data-act="menu"></div><aside class="drawer mn" role="dialog" aria-label="Menu"><div class="dh"><b>Motorcycle Test<small class="zh" lang="zh-Hant">機車筆試</small></b><button class="x" data-act="menu" aria-label="Close menu">${IC.cross}</button></div>
+  return `<div class="dim" data-act="menu"></div><aside class="drawer mn" role="dialog" aria-label="Menu"><div class="dh"><b>Motorcycle Test</b><button class="x" data-act="menu" aria-label="Close menu">${IC.cross}</button></div>
   <div class="mpg"><p><b>${np} of ${L.length}</b> lessons passed<em>${pc}%</em></p><span class="bar"><i style="width:${pc}%"></i></span></div>
+  <div class="mg">${row(MI.exam,'About the exam','',`<em>1 min</em>${IC.next}`,'data-act="film" data-v="exam"')}${row(MI.film,'How the app works','',`<em>1 min</em>${IC.next}`,'data-act="film" data-v="app"')}</div>
   <div class="mg">${row(MI.goal,'Daily goal','',`<em>${dayDone()?'Done today':`${Math.min(units(),g)} of ${g} today`}</em>${IC.next}`,'data-act="goal"')}
   ${row(MI.snd,'Sound','',sw(SNDON),`role="switch" aria-checked="${SNDON}" data-act="set" data-v="snd"`)}
-  ${row(MI.chk,'Check button',TAP1?'Answers show at once':'Confirm each answer',sw(!TAP1),`role="switch" aria-checked="${!TAP1}" data-act="tapm" data-v="${TAP1?0:1}"`)}
+  <div class="mr mchk">${MI.chk}<span><b>When I tap an answer</b></span><div class="mth3" role="radiogroup" aria-label="When I tap an answer">${[[0,'Check first'],[1,'Show result']].map(([v,l])=>`<button class="${+TAP1==v?'on':''}" role="radio" aria-checked="${+TAP1==v}" data-act="tapm" data-v="${v}">${l}</button>`).join('')}</div></div>
   <div class="mr">${MI.look}<span><b>Theme</b></span><div class="mth3">${[['auto','Auto'],['light',MI.sun,'Light'],['dark',MI.moon,'Dark']].map(([k,l,n])=>`<button class="${THEME==k?'on':''}" data-act="theme" data-v="${k}" aria-label="${n||l}" aria-pressed="${THEME==k}">${l}</button>`).join('')}</div></div></div>
   <div class="mg">${row(IC.share,'Share the app','',IC.next,'data-act="share"')}${isAdmin()?row(MI.ppl,'Who uses the app','',IC.next,'data-act="admin"'):''}</div>
   <div style="flex:1"></div>${me}</aside>`}
@@ -1377,6 +1409,19 @@ function menuToggle(){MN.open=!MN.open;menuShow()}
 async function share(){const url=PREV?'https://mir-majaid.github.io/scooter-test/':HOME_URL(),d={title:'Motorcycle Test',text:'Learn the Taiwan motorcycle licence test in English',url};
   try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e&&e.name=='AbortError')return}
   try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){toast(url)}}
+/* ---------- menu > About the exam, How the app works: two short films (film.js, loaded when one is opened) ---------- */
+let FM=null;
+const FSIGN=[515,67,710,411,516,583,587,731,706,514,408];
+function openFilm(part){if(FM)return;MN.open=false;menuShow();noToast();hush();
+  /* the sound must be made inside the tap, or an iPhone keeps it silent */
+  let audio=null;try{const C=window.AudioContext||window.webkitAudioContext;audio=C?new C():null;const p=audio&&audio.resume();p&&p.catch&&p.catch(()=>{})}catch(e){}
+  const host=document.createElement('div');host.id='film';host.setAttribute('role','dialog');host.setAttribute('aria-label',part=='app'?'How the app works, a short film':'About the exam, a short film');host.innerHTML=`<div class="fwait">${b3('ride')}</div>`;document.body.appendChild(host);
+  const me=FM={close(){try{audio&&audio.close()}catch(e){}}};guard();
+  const go=()=>{if(FM!==me)return;FM=window.BaoFilm({part,host,audio,sound:SNDON,calm:calm(),qs:[['Sign',710],['Rule',1],['Safety',579]].map(([tag,n])=>{const q=data.by.get(n);return {tag,text:q[2]?tidy(q[2]).replace(/:$/,''):'What does this sign mean?',o:q[3].map(x=>cap(tidy(x))),a:q[1],pic:q[4]&&data.pics&&data.pics[q[4]]}}),pics:FSIGN.map(n=>{const q=data.by.get(n);return q&&data.pics&&data.pics[q[4]]}).filter(Boolean),
+    n:{all:MOCK.n,min:MOCK.min,haz:MOCK.haz,sit:MOCK.sit,q:MOCK.n-MOCK.haz-MOCK.sit,need:need(MOCK.n),les:NG(),nh:data.ne-NG(),ns:lessons().length-data.ne,tn:need(PER)},onClose:f=>{closeFilm();if(f=='start')goMap();else if(f=='next')openFilm('app')}})};
+  if(window.BaoFilm)return go();
+  const s=document.createElement('script');s.src='film.js'+(PREV?'':'?'+BUILD);s.onload=go;s.onerror=()=>{s.remove();if(FM===me){closeFilm();toast('The film needs internet. Please try again.')}};document.head.appendChild(s)}
+function closeFilm(){if(!FM)return;const f=FM;FM=null;try{f.close()}catch(e){}const h=$('#film');h&&h.remove();guard()}
 /* ---------- the road (home) ---------- */
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>';
 const DECO=[
@@ -1425,10 +1470,12 @@ function mapView(){
   const chests=[];if(!hz)for(let i=r0;i<r1;i++)if(i%5==4){const ro=[0,1,2,3,4].every(k=>passed(i-k)),dn=ro&&b.rev[i-4],sv=ro&&setRes('rv'+(i-4));chests.push(`<button class="ex2 ${ro?dn?'dn':'rdy':'lkx'}" data-act="${ro?'review':'revlock'}" data-v="${i-4}" style="left:${xs(i)>CX?Math.max(19,xs(i)-AMP-22):Math.min(86,xs(i)+AMP+22)}%;top:${ys(i)+130}px"><span>${IC.trophy}${dn?`<i class="dnb">${IC.check}</i>`:''}</span>Review ${i-3}–${i+1}${sv?`<i class="sv">${Object.keys(sv.f).length} of ${sv.n}</i>`:''}</button>`)}
   const decos=[];for(let i=r0;i<r1-1;i++){if(!hz&&i%5==4)continue;const y=(ys(i)+ys(i+1))/2+46,rx=(xs(i)+xs(i+1))/2,left=rx>50,x=left?(i%2?9:14):(i%2?91:86),x2=left?x+13:x-13;
     decos.push(`<span class="deco" style="left:${x}%;top:${y-38}px">${DECO[i%DECO.length]}</span>`,`<span class="deco sm" style="left:${x2}%;top:${y+42}px">${DECO[(i*3+2)%DECO.length]}</span>`)}
-  const segs=R.map((r,k)=>{const h=grp(r[0]),p=L.slice(r[0],r[1]).filter((_,j)=>passed(r[0]+j)).length,t=r[1]-r[0];return `<button class="${S.sec==k?'on':''}" data-act="sec" data-v="${k}" aria-pressed="${S.sec==k}"><span class="sr">${h?GRN[h].trim():`${r[0]+1}${IC.right}${r[1]}`}</span><small class="${p==t?'ok':''}">${p==t?'All<i> passed</i>':`${p}/${t}<i> passed</i>`}</small>${h&&!p&&!LS.get(h==1?'scHz':'scSt')&&S.sec!=k?'<i class="new">New</i>':''}</button>`}).join('');
+  const segs=R.map((r,k)=>{const h=grp(r[0]),p=L.slice(r[0],r[1]).filter((_,j)=>passed(r[0]+j)).length,t=r[1]-r[0];return `<button class="${S.sec==k?'on':''}" data-act="sec" data-v="${k}" aria-pressed="${S.sec==k}"><span class="sr">${h?GRN[h].trim():`${r[0]+1}${IC.right}${r[1]}`}</span><small class="${p==t?'ok':''}">${p==t?'All<i> passed</i>':`${p}/${t}<i> passed</i>`}</small>${h?`<small class="xq">${h==1?MOCK.haz:MOCK.sit} in exam</small>`:''}${h&&!p&&!LS.get(h==1?'scHz':'scSt')&&S.sec!=k?'<i class="new">New</i>':''}</button>`});
+  /* the lesson roads (1-20, 21-41) are one part of the test: they share one white tab */
+  const nl=R.filter(r=>!grp(r[0])).length,segH=`<div class="sgl ${G?'':'on'}">${segs.slice(0,nl).join('')}<small class="xq">${MOCK.n-MOCK.haz-MOCK.sit} in exam</small></div>${segs.slice(nl).join('')}`;
   const nextBtn=more?`<button class="nsec" data-act="sec" data-v="${S.sec+1}" style="left:${xs(r1-1)}%;top:${ys(r1-1)+150}px">Lessons ${R[S.sec+1][0]+1}${IC.right}${R[S.sec+1][1]}</button>`:'';
   const due=dueToday();
-  return `<div class="mhead"><div class="seg secs">${segs}</div>${due?`<button class="rvp" data-act="pr" data-v="review" aria-label="Daily review, ${due} questions"><span>${IC.review}<b>${due}</b></span><small>Review</small></button>`:''}</div>${hz?`<p class="hzn">${IC.eye}<span>${G==1?'Watch a short official video':'Look at the picture'}, then choose what to do. ${G==1?MOCK.haz:MOCK.sit} of the 50 questions in the real test are like this.</span></p>`:''}<div class="map" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" fill="none" style="stroke:light-dark(#d4f5b8,#1f4a2c)" stroke-width="62" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#5a6472" stroke-width="40" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-dasharray="16 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${decos.join('')}${nodes}${chests.join('')}${nextBtn}</div>${endCard(G,r1)}
+  return `<div class="mhead"><div class="seg secs ${R.length>3?'s4':''}">${segH}</div>${due?`<button class="rvp" data-act="pr" data-v="review" aria-label="Daily review, ${due} questions"><span>${IC.review}<b>${due}</b></span><small>Review</small></button>`:''}</div><div class="map" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" fill="none" style="stroke:light-dark(#d4f5b8,#1f4a2c)" stroke-width="62" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#5a6472" stroke-width="40" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-dasharray="16 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${decos.join('')}${nodes}${chests.join('')}${nextBtn}</div>${endCard(G,r1)}
   <div class="fabs"><button class="fab" data-act="go-cur" aria-label="Go to your lesson">${IC.down}</button></div>`;
 }
 /* at the end of a road where every lesson is passed */
@@ -1640,7 +1687,7 @@ function check(){
   const f=$('#ses .foot');f?f.outerHTML=fbHTML(q):$('#ses .ses').insertAdjacentHTML('beforeend',fbHTML(q));
   setBar(sbar(),barCls()+(ok?'up':'bad'));const bk=$('#ses .x[data-act=qback]');if(bk)bk.disabled=false;const bl=$('.bulb');if(!ok&&bl&&AIDOPEN==null)bl.classList.add('hint');
   /* saving, sound and vibration come after the picture and can never stop it */
-  [()=>was==null&&record(q[0],ok),()=>{if(ok&&X.queue.length==1)stepWork();keepPlace();save()},()=>play(ok?'ok':'bad'),()=>hap(ok?'':'bad'),seeAnswer].forEach(f=>{try{f()}catch(e){}})}
+  [()=>was==null&&record(q[0],ok),()=>{if(ok&&X.queue.length==1)stepWork();keepPlace();save()},()=>play(ok?okSnd(X.combo):'bad'),()=>hap(ok?'':'bad'),seeAnswer].forEach(f=>{try{f()}catch(e){}})}
 /* scroll so that the right answer (and the wrong one that was chosen, if there is room) can be read */
 function seeAnswer(){const s=$('#ses .sbody'),o=$('#ses .opt.ok');if(!s||!o)return;const r0=s.getBoundingClientRect(),vw=$('#ses .sbody .vw'),r={top:r0.top+(vw?vw.offsetHeight+4:0),bottom:r0.bottom},a=o.getBoundingClientRect(),w=$('#ses .opt.bad'),b=w&&w.getBoundingClientRect(),room=r.bottom-r.top-56;
   let t=a.top,e=a.bottom;if(b&&Math.max(e,b.bottom)-Math.min(t,b.top)<=room){t=Math.min(t,b.top);e=Math.max(e,b.bottom)}
@@ -1664,7 +1711,7 @@ const between=(body,skip)=>paint(`<div class="ses" data-act="cheergo"><div class
 function goOn(ms){clearTimeout(CHT);const me=X;CHT=setTimeout(()=>{if(X===me&&$('[data-act=cheergo]'))showQ(false,'')},ms)}
 function showCheer(c){
   if(c.k!='cheer'){between(`<div class="fixv"><div class="fixb">${c.t}</div><div class="fixm">${b3('ok')}</div><p class="skip">Tap to go on</p></div>`);return goOn(2600)}
-  between(`<div class="fixv stk"><div class="fixb">${c.t}</div><div class="funw"></div><p class="skip">Tap to go on</p></div>`);play('done');
+  between(`<div class="fixv stk"><div class="fixb">${c.t}</div><div class="funw"></div><p class="skip">Tap to go on</p></div>`);play('cheer');
   const el=$('.funw'),three=bao3d(el);if(!three)el.outerHTML=`<div class="fixm hopb">${b3('yes')}</div>`;goOn(three?4300:2600)}
 function showFix(){const n=X.queue.length;between(`<div class="fixv"><div class="fixb">Let’s fix the ${n==1?'one you':n+' you'} missed!</div><div class="fixm">${b3('fix')}</div><p class="skip">Tap to go on</p></div>`);goOn(2400)}
 /* real 3D Bao on his scooter (bao3d-4.js, three.js inside): brake stand, wheelie, big jump, one after the other. He lives in his own thread (a worker):
@@ -1686,18 +1733,18 @@ function endScreen(o){X.end=1;clearTimeout(CHT);
 const missRows=()=>{const A=X.qs.map((q,i)=>[q,i]).filter(([,i])=>X.first[i]===false);return A.length?`<section class="wrl"><h3>Look at ${A.length==1?'this one':'these'} again</h3>${A.map(([q,i])=>qrow(q,{you:(X.hist.find(h=>h.qi===i)||{}).sel})).join('')}</section>`:''};
 function finish(){const n=X.qs.length,sc=Object.values(X.first).filter(Boolean).length,b=B();if(X.rk)delete b.res[X.rk];
   if(!X.step)return endSet(sc,n);X.step.k<NST-1?endPart(sc,n):endTest(sc,n)}
-function endPart(sc,n){const {i,k}=X.step,nx=lsteps(i)[k+1];stepWork();stepDone(i,k);save();play('pass');if(sc==n)setTimeout(confetti,250);
+function endPart(sc,n){const {i,k}=X.step,nx=lsteps(i)[k+1];stepWork();stepDone(i,k);save();fin('done');if(sc==n)setTimeout(confetti,250);
   endScreen({pose:sc==n?'yes':'ok',h:`Part ${k+1} done!`,p:sc==n?'Perfect. Every answer right the first time.':`You fixed ${n-sc==1?'the one':`all ${n-sc}`} you missed. ${n-sc==1?'It is':'They are'} saved in Mistakes.`,ring:ringHTML(sc,n,sc==n?'#58cc02':'#ffb020','first try'),rows:missRows(),
     btn:`<button class="go" data-act="nextstep">${k+1<NST-1?`Next: ${nx.t}`:'Take the lesson test'}</button><button class="go ghost" data-act="close">Back to the lesson</button>`})}
 function endTest(sc,n){const {i}=X.step,b=B(),K=key(i),nd=need(n),ok=sc>=nd,was=passed(i);stepWork();b.best[K]=Math.max(b.best[K]||0,sc);b.last[K]=sc;save();
-  if(!ok){play('done');const near=sc/n>=.7;return endScreen({pose:'think',h:near?'Almost there!':'Not passed yet',p:`You need ${nd} of ${n} to pass. ${near?'Look at the ones you missed, then try again.':'Do Part 1 and Part 2 again first, then try the test.'}`,ring:ringHTML(sc,n,'#ff9600',`pass ${nd}`),rows:missRows(),btn:`<button class="go" data-act="redo">Try the test again</button><button class="go ghost" data-act="close">Back to the lesson</button>`})}
-  play('pass');setTimeout(confetti,250);CEN=true;S.mapY=null;if(!was)S.just=i;
+  if(!ok){fin('pop');const near=sc/n>=.7;return endScreen({pose:'think',h:near?'Almost there!':'Not passed yet',p:`You need ${nd} of ${n} to pass. ${near?'Look at the ones you missed, then try again.':'Do Part 1 and Part 2 again first, then try the test.'}`,ring:ringHTML(sc,n,'#ff9600',`pass ${nd}`),rows:missRows(),btn:`<button class="go" data-act="redo">Try the test again</button><button class="go ghost" data-act="close">Back to the lesson</button>`})}
+  fin('done');setTimeout(confetti,250);CEN=true;S.mapY=null;if(!was)S.just=i;
   const L=lessons(),nx=L[i+1]&&grp(i+1)==grp(i)?i+1:-1,road=`<button class="go ghost" data-act="road" data-v="${nx>=0?nx:i}">Back to the road</button>`,ring=ringHTML(sc,n,'#58cc02','passed');
   if(!was&&curOf(grp(i))<0){S.just=i;const N=nextRoad(grp(i));return endScreen({pose:'cup',h:N.h,p:N.p,ring,rows:missRows(),
     btn:(N.g<0?`<button class="go" data-act="pr" data-v="mock">Take a mock test</button>`:`<button class="go" data-act="golesson" data-v="${N.i}">${N.b}</button>`)+road})}
   endScreen({pose:sc==n?'cup':'yes',h:`${lname(i)} passed!`,p:sc==n?'Perfect. Every answer right the first time.':`You needed ${nd}. The ${n-sc==1?'one':n-sc} you missed ${n-sc==1?'is':'are'} saved in Mistakes.`,ring,rows:missRows(),
     btn:(nx>=0&&lessonOpen(nx)?`<button class="go" data-act="golesson" data-v="${nx}">Go to ${lname(nx)}</button>`:'')+road})}
-function endSet(sc,n){const b=B(),k=X.kind,all=sc==n;if(k=='review')b.dr=today();if(k=='check')b.rev[X.rev]=today();save();play(sc/n>=PASS?'pass':'done');if(all&&n>=5)setTimeout(confetti,250);
+function endSet(sc,n){const b=B(),k=X.kind,all=sc==n;if(k=='review')b.dr=today();if(k=='check')b.rev[X.rev]=today();save();fin(sc/n>=PASS?'done':'pop');if(all&&n>=5)setTimeout(confetti,250);
   let p=all?(n==1?'You got it right.':`All ${n} right the first time.`):`You got ${sc} of ${n} right the first time.`,rows=missRows();
   if(k=='review')p+=' That was your review for today.';
   if(k=='wrong'){const G=X.qs.filter((q,i)=>X.first[i]&&b.wrong.includes(q[0]));if(G.length)rows=`<section class="wrl"><h3>Right this time. Do you know ${G.length==1?'it':'them'} now?</h3>${G.map(q=>qrow(q,{rm:'rm'})).join('')}</section>`+rows;p+=' They stay in Mistakes until you remove them.'}
@@ -1735,7 +1782,7 @@ function mockAsk(){const un=X.qs.filter(q=>!X.ans[q[0]]).length;if(!un)return mo
 function mockEnd(late){if(!X||!X.mock||X.end)return;clearInterval(MT);closeSheet();if($('.zoom'))$('.zoom').remove();
   const b=B(),n=X.qs.length,nd=need(n),bad=[],t=[0,0,0,0,0,0];let sc=0;
   X.qs.forEach(q=>{const a=X.ans[q[0]],ok=a===q[1],h=qg(q)*2;t[h+1]++;if(ok){sc++;t[h]++}else bad.push(q);if(a)record(q[0],ok)});
-  const m=Math.max(1,Math.round(X.el/60000)),ok=sc>=nd,A=X.ans;b.mock.push({t:Date.now(),s:sc,n,m});b.mock=b.mock.slice(-20);save();LS.del(MRUN);X.bad=bad;play(ok?'pass':'done');if(ok)setTimeout(confetti,250);
+  const m=Math.max(1,Math.round(X.el/60000)),ok=sc>=nd,A=X.ans;b.mock.push({t:Date.now(),s:sc,n,m});b.mock=b.mock.slice(-20);save();LS.del(MRUN);X.bad=bad;fin(ok?'done':'pop');if(ok)setTimeout(confetti,250);
   endScreen({pose:ok?'cup':'think',h:ok?'You passed!':late?'Time is up':'Not yet',p:`${n==50?`${sc*2} points. You need 85 to pass. `:''}You used ${m} minute${m==1?'':'s'}.`,ring:ringHTML(sc,n,ok?'#58cc02':'#ff9600',ok?'passed':`pass ${nd}`),
     rows:`${t[3]?`<div class="mres two2"><span>General ${t[0]}/${t[1]}</span><span>Hazard ${t[2]}/${t[3]}</span>${t[5]?`<span>Situation ${t[4]}/${t[5]}</span>`:''}</div>`:''}${bad.length?`<section class="wrl"><h3>Look at ${bad.length==1?'this one':`these ${bad.length}`} again</h3>${bad.map(q=>qrow(q,{you:A[q[0]]||0})).join('')}</section>`:''}`,
     btn:bad.length?`<button class="go" data-act="mprac">Practise ${bad.length==1?'this one':`these ${bad.length}`}</button><button class="go ghost" data-act="close">Done</button>`:'<button class="go" data-act="close">Done</button>'})}
@@ -1812,7 +1859,7 @@ const faceMore=f=>f&&f.classList.toggle('more',f.scrollHeight-f.clientHeight-f.s
 document.addEventListener('scroll',e=>{const f=e.target;f.classList&&f.classList.contains('face')&&faceMore(f)},{capture:true,passive:true});
 function flip(){F.flip=!F.flip;const v=$('#ses video');v&&F.flip&&v.pause();$('.fin').classList.toggle('flipped',F.flip);$('.flipb').textContent=F.flip?'Show question':'Show answer'}
 function cardGo(d){if(!F||F.end)return;const i=F.i+d;if(i<0)return;if(i<F.qs.length){F.i=i;return showCard(false,d<0?'bk':'')}
-  F.end=1;play('done');paint(`<div class="ses"><div class="sbody"><div class="wrap endw">${b3('ok')}<h1>All ${F.qs.length} cards done!</h1><p>Do you want to see how many you remember?</p></div></div><div class="foot"><div class="wrap btns"><button class="go" data-act="cquiz">Quiz me on these</button><button class="go ghost" data-act="close">Done</button></div></div></div>`)}
+  F.end=1;play('cheer');paint(`<div class="ses"><div class="sbody"><div class="wrap endw">${b3('ok')}<h1>All ${F.qs.length} cards done!</h1><p>Do you want to see how many you remember?</p></div></div><div class="foot"><div class="wrap btns"><button class="go" data-act="cquiz">Quiz me on these</button><button class="go ghost" data-act="close">Done</button></div></div></div>`)}
 let TX=null;
 document.addEventListener('touchstart',e=>{TX=F&&e.touches.length==1&&e.target.closest('.fc3')?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
 document.addEventListener('touchend',e=>{if(!TX||!F)return;const t=e.changedTouches[0],dx=t.clientX-TX.x,dy=t.clientY-TX.y;TX=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)cardGo(dx<0?1:-1)},{passive:true});
@@ -1838,7 +1885,7 @@ function practice(v){const b=B(),q=ALL();
   else if(v=='sit')start(shuf(SIT()).slice(0,10),'Situation quiz',{kind:'sit',more:10});
   else if(v=='rand')start(shuf(q).slice(0,20),'Random 20',{kind:'rand',more:20});
   else if(v=='unseen'){const A=q.filter(x=>b.seen[x[0]]==null);start(A.slice(0,20),'New questions',{kind:'unseen',more:Math.min(20,A.length-20)>0?Math.min(20,A.length-20):0})}
-  else if(v=='review')startSet('dr',()=>dueIn(q).slice(0,20),'Daily review',{kind:'review'});
+  else if(v=='review')startSet('dr',dayPick,'Daily review',{kind:'review'});
   else if(v=='cards')cards(shuf(q).slice(0,20),'Flashcards')}
 const nope=(el,m)=>{toast(m);hap('bad');if(el){el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope')}};
 const ACT={
@@ -1847,7 +1894,8 @@ const ACT={
   lesson:(v,t)=>{const i=+v;if(!lessonOpen(i))return nope(t.closest('.ln'),`${lname(i)} is locked. Pass ${lname(curOf(grp(i)))} first.`);openLesson(i)},
   'go-cur':()=>centerMap(true),
   lsn:v=>{const b=B(),l=lessons()[S.lesson],n=lname(S.lesson);v=='cards'?cards(l,n):v=='wrong'?start(l.filter(q=>b.wrong.includes(q[0])),'Mistakes',{kind:'wrong'}):start(l.filter(q=>b.star.includes(q[0])),'Starred',{kind:'starred'})},
-  review:v=>{const i=+v,b=B();startSet('rv'+i,()=>{const qs=lessons().slice(i,i+5).flat(),w=shuf(qs.filter(q=>b.wrong.includes(q[0])));return (w.length>=20?w:w.concat(shuf(qs.filter(q=>!b.wrong.includes(q[0]))))).slice(0,20)},`Review ${i+1}–${i+5}`,{kind:'check',rev:i})},
+  review:v=>{const i=+v,b=B();startSet('rv'+i,()=>{const qs=lessons().slice(i,i+5).flat(),w=shuf(qs.filter(q=>b.wrong.includes(q[0]))).slice(0,20),o=shuf(qs.filter(q=>!b.wrong.includes(q[0]))),t=o.filter(tricky).slice(0,6);   /* missed ones first, then up to 6 tricky ones mixed with the others */
+    return w.concat(shuf(t.concat(o.filter(q=>!t.includes(q))).slice(0,20-w.length)))},`Review ${i+1}–${i+5}`,{kind:'check',rev:i})},
   revlock:(v,t)=>nope(t,`Pass Lessons ${+v+1}–${+v+5} to open this review`),
   pr:v=>practice(v),list:v=>openList(v,'practice'),hearts:()=>openList('wrong',S.tab=='learn'?'learn':'practice'),
   more:()=>{const y=scrollY;S.listN+=40;render();scrollTo(0,y)},
@@ -1874,7 +1922,7 @@ const ACT={
   cat:(v,t)=>{S.signG=v;S.signF='';const f=$('#sf');if(f)f.value='';$$('.cats button').forEach(e=>{const on=e===t;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)});t.scrollIntoView({behavior:calm()?'auto':'smooth',inline:'center',block:'nearest'});$('#sgr').innerHTML=signGrid()},
   sv:v=>{S.sv=v;S.signF='';render()},rule:v=>ruleSheet(v),rulego:v=>{const n=RULL.find(r=>r[0]==v)[1];closeSheet();start(shuf(ruleQ(v)),n,{kind:'rule'})},
   sign:v=>signSheet(+v),shx:closeSheet,mkgo:()=>{const p=mkPick();closeSheet();start(p,'Mistakes',{kind:'wrong'})},
-  menu:menuToggle,share,retry:boot,
+  menu:menuToggle,film:v=>openFilm(v),share,retry:boot,
   set:()=>{SNDON=!SNDON;LS.set('scSnd',SNDON?'1':'0');play('ok');menuShow()},tapm:v=>{TAP1=v==='1';LS.set('scTap',v);menuShow()},
   theme:v=>{THEME=v;LS.set('scTheme',v);applyTheme();menuShow()},
   outask:()=>{MN.open=false;menuShow();sheet(`${b3('no')}<h2>Log out?</h2><p>Your progress stays in your account. Log in again to see it.</p><button class="go1" data-act="outyes">Log out</button><button class="no1" data-act="shx">Stay logged in</button>`,'red')},
@@ -1892,8 +1940,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.endw>.b3i,.mock .b3i,.empty .b3i,.endc .b3i,.gbox .b3i');if(s){play('pop');hap();boing(s)}});
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||$('#gate'))return;const k=e.key;
-  if(k=='Escape'){if($('.zoom'))$('.zoom').remove();else if($('.mkc'))closeSheet();else if(MN.open)menuToggle();else if(X||F)leave();guard();return}
-  if($('.zoom,.mkc')||MN.open)return;const go=f=>{e.preventDefault();f()};
+  if(k=='Escape'){if(FM)closeFilm();else if($('.zoom'))$('.zoom').remove();else if($('.mkc'))closeSheet();else if(MN.open)menuToggle();else if(X||F)leave();guard();return}
+  if($('.zoom,.mkc')||MN.open||FM)return;const go=f=>{e.preventDefault();f()};
   if(F){if(F.end)return;if(k=='ArrowRight')cardGo(1);else if(k=='ArrowLeft')cardGo(-1);else if(k==' '||k=='Enter')go(flip);return}
   if(!X)return;if($('[data-act=cheergo]')){if(k=='Enter'||k==' ')go(ACT.cheergo);return}
   if(X.end)return;if(X.back!=null){if(k=='ArrowLeft')ACT.qback();else if(k=='ArrowRight'||k=='Enter')go(ACT.qfwd);return}
