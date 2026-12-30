@@ -406,7 +406,7 @@ img{-webkit-touch-callout:none}
 .go.ghost:active{background:var(--soft)}
 .fb.ok .go{box-shadow:0 4px 0 var(--gD)}
 .go.auto{position:relative;overflow:hidden;isolation:isolate}
-.go.auto::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.17);transform-origin:0 50%;animation:autof var(--auto,2s) linear both}
+.go.auto::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.17);transform-origin:0 50%;animation:autof var(--auto,1.5s) linear both}
 @keyframes autof{from{transform:scaleX(0)}to{transform:none}}
 .fb.bad .go{background:#e5484d;box-shadow:0 4px 0 #b9343a}
 .fb .go:active{box-shadow:none}
@@ -1013,7 +1013,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b103';
+const BUILD='b104';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1567,7 +1567,7 @@ function practiceView(){
 }
 
 /* ---------- the saved mistakes and the starred questions, as a list ---------- */
-const qrow=(q,o)=>`<div class="qr" data-no="${q[0]}">${q[4]?img(q[4],'','zoom'):''}<div class="m"><small>${qname(q)}${upd(q)}</small><p>${esc(stem(q))}</p>${o&&'you' in o?`<span class="u">${o.you?'You chose: '+esc(tidy(q[3][o.you-1])):'No answer'}</span>`:''}<span class="a">${esc(cap(ans(q)))}</span>${o&&o.rm?`<button class="rmb" data-act="${o.rm}" data-v="${q[0]}">${o.rm=='unstar'?'Remove star':'I know it, remove'}</button>`:''}</div></div>`;
+const qrow=(q,o)=>`<div class="qr" data-no="${q[0]}">${q[4]?img(q[4],'','zoom'):''}<div class="m"><small>${o&&o.at?'Question '+o.at:qname(q)}${upd(q)}</small><p>${esc(stem(q))}</p>${o&&'you' in o?`<span class="u">${o.you?'You chose: '+esc(tidy(q[3][o.you-1])):'No answer'}</span>`:''}<span class="a">${esc(cap(ans(q)))}</span>${o&&o.rm?`<button class="rmb" data-act="${o.rm}" data-v="${q[0]}">${o.rm=='unstar'?'Remove star':'I know it, remove'}</button>`:''}</div></div>`;
 function listView(){
   const w=S.list=='wrong',b=B(),ids=w?b.wrong:b.star,s=new Set(ids),qs=ALL().filter(q=>s.has(q[0])),n=qs.length,shown=qs.slice(0,S.listN);
   const head=`<div class="lbar"><button class="lback" data-act="listback">${IC.back}${S.from=='learn'?'Lessons':'Practice'}</button></div><h1 class="pg">${w?'Mistakes':'Starred'}</h1>`;
@@ -1665,7 +1665,8 @@ function vfull(){const v=$('#ses .vw video');if(!v)return;const b=v.closest('.vb
   vplay(v)}
 const opts=(q,st,off)=>`<div class="opts">${q[3].map((o,k)=>`<button class="opt b3 ${st(k+1)}" data-act="pick" data-v="${k+1}" ${off?'disabled':''}><span class="k">${k+1}</span><span>${esc(tidy(o))}</span></button>`).join('')}</div>`;
 const qBody=(q,tag,st,off,dir,noaid)=>`<div class="sbody"><div class="wrap ${dir==null?'':'qw'} ${dir||''}"><div class="qtop">${noaid||!X.title||X.kind=='wrong'?tag:`<span class="qwh"><b>${esc(X.title)}</b>${tag}</span>`}${noaid||X.kind=='wrong'?'':upd(q)}${mkBtn(q[0])}${noaid?'':aidBtn(q[0])}${starBtn(q[0])}</div>${vbox(q)}<p class="qh">${esc(stem(q))}</p>${vid(q)}${img(q[4],'qimg','zoom')}${opts(q,st,off)}${vsrc(q)}${noaid?'':aid(q[0])}</div></div>`;
-const qtag=q=>`<span class="tag">${X.kind=='wrong'?['Q','Hazard ','Situation '][qg(q)]+qnum(q):qname(q)}</span>`;
+/* in a part or a test: the place in it (1 to 10, 1 to 20). The number in the question bank is only for the lists */
+const qtag=()=>`<span class="tag">Question ${X.queue[0]+1}</span>`;
 const barHTML=(pct,cls)=>`<div class="pbar ${cls||''}" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%;--gs:${pct?1e4/pct:100}%"><span class="ph"></span></i></div>`;
 function setBar(pct,cls){const p=$('#ses .pbar'),i=p&&p.querySelector('i');if(!i)return;p.className='pbar '+cls;p.setAttribute('aria-valuenow',Math.round(pct));i.style.width=pct+'%';i.style.setProperty('--gs',(pct?1e4/pct:100)+'%')}
 const sbar=()=>X.ok.size/X.qs.length*100;
@@ -1690,7 +1691,7 @@ function showQ(enter,dir){
   const qi=X.queue[0],q=X.qs[qi],fb=X.fb,again=X.first[qi]!=null&&!fb;AIDOPEN=null;
   const st=n=>fb?(n===q[1]?'ok still':n===X.sel?'bad still':''):X.sel===n?'sel':'';
   paint(`<div class="ses ${enter?'enter':''}"><div class="wrap sh"><button class="x" data-act="quit" aria-label="Close">${IC.x}</button><button class="x" data-act="qback" ${X.hist.length?'':'disabled'} aria-label="Previous question">${IC.back}</button>${barHTML(sbar(),barCls())}<span class="cnt">${counter()}</span></div>
-  ${qBody(q,again?'<span class="tag again">Try again</span>':qtag(q),st,!!fb,enter?null:dir==null?'':dir)}${fb?fbHTML(q):TAP1?'':`<div class="foot"><div class="wrap"><button class="go" data-act="check" ${X.sel?'':'disabled'}>Check</button></div></div>`}</div>`)}
+  ${qBody(q,again?'<span class="tag again">Try again</span>':qtag(),st,!!fb,enter?null:dir==null?'':dir)}${fb?fbHTML(q):TAP1?'':`<div class="foot"><div class="wrap"><button class="go" data-act="check" ${X.sel?'':'disabled'}>Check</button></div></div>`}</div>`)}
 function pick(n){if(!X||X.back!=null||X.end)return;if(X.mock)return mockPick(n);if(X.fb||TAP1&&Date.now()<(X.hold||0))return;const q=X.qs[X.queue[0]];if(n>q[3].length)return;
   X.sel=n;$$('#ses .opt').forEach(o=>o.classList.toggle('sel',+o.dataset.v===n));if(TAP1)check();else{const c=$('#ses .foot .go');if(c)c.disabled=false}}
 const PRAISE=['Nice!','Correct!','Great job!','Well done!','Exactly!'],MISS=['Not quite','Almost!','Not this one'];
@@ -1712,7 +1713,7 @@ function check(){
   /* saving, sound and vibration come after the picture and can never stop it */
   [()=>was==null&&record(q[0],ok),()=>{if(ok&&X.queue.length==1)stepWork();keepPlace();save()},()=>play(ok?okSnd(X.combo):'bad'),()=>hap(ok?'':'bad'),seeAnswer,()=>ok&&TAP1&&autoNext()].forEach(f=>{try{f()}catch(e){}})}
 /* "Show result": after a right answer the next question comes by itself. Continue fills up meanwhile; a touch anywhere else, a key or leaving the app stops it */
-const AUTO=2000;let ATM=0;
+const AUTO=1500;let ATM=0;
 function autoStop(){if(!ATM)return;clearTimeout(ATM);ATM=0;const b=$('#ses .go.auto');b&&b.classList.remove('auto')}
 function autoNext(){autoStop();const b=$('#ses .fb.ok .go'),me=X,k=X.hist.length;if(!b)return;b.style.setProperty('--auto',AUTO+'ms');b.classList.add('auto');
   ATM=setTimeout(()=>{const go=ATM&&X===me&&X.fb=='ok'&&X.back==null&&!X.end&&X.hist.length===k&&!document.hidden&&!$('.mkc,.zoom')&&!MN.open&&!FM;autoStop();if(go)cont()},AUTO)}
@@ -1762,7 +1763,7 @@ let WRM=0;function warm(){if(WRM)return;WRM=1;setTimeout(()=>['ok','no','yes','f
 const ringHTML=(sc,n,c,lab)=>{const r=60,C=2*Math.PI*r;return `<div class="sring"><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="${r}" style="stroke:var(--line)"/>${sc?`<circle class="v" cx="66" cy="66" r="${r}" style="stroke:${c}" stroke-dasharray="${C*sc/n} ${C}"/>`:''}</svg><b>${sc}/${n}<small>${lab}</small></b></div>`};
 function endScreen(o){X.end=1;clearTimeout(CHT);
   paint(`<div class="ses"><div class="sbody"><div class="wrap endw">${b3(o.pose)}<h1>${o.h}</h1><p>${o.p}</p>${o.ring||''}${goalLine()}${o.rows||''}</div></div><div class="foot"><div class="wrap btns">${o.btn}</div></div></div>`)}
-const missRows=()=>{const A=X.qs.map((q,i)=>[q,i]).filter(([,i])=>X.first[i]===false);return A.length?`<section class="wrl"><h3>Look at ${A.length==1?'this one':'these'} again</h3>${A.map(([q,i])=>qrow(q,{you:(X.hist.find(h=>h.qi===i)||{}).sel})).join('')}</section>`:''};
+const missRows=()=>{const A=X.qs.map((q,i)=>[q,i]).filter(([,i])=>X.first[i]===false);return A.length?`<section class="wrl"><h3>Look at ${A.length==1?'this one':'these'} again</h3>${A.map(([q,i])=>qrow(q,{at:i+1,you:(X.hist.find(h=>h.qi===i)||{}).sel})).join('')}</section>`:''};
 function finish(){const n=X.qs.length,sc=Object.values(X.first).filter(Boolean).length,b=B();if(X.rk)delete b.res[X.rk];
   if(!X.step)return endSet(sc,n);X.step.k<NST-1?endPart(sc,n):endTest(sc,n)}
 function endPart(sc,n){const {i,k}=X.step,nx=lsteps(i)[k+1];stepWork();stepDone(i,k);save();fin('done');if(sc==n)setTimeout(confetti,250);
@@ -1817,7 +1818,7 @@ function mockEnd(late){if(!X||!X.mock||X.end)return;clearInterval(MT);closeSheet
   X.qs.forEach(q=>{const a=X.ans[q[0]],ok=a===q[1],h=qg(q)*2;t[h+1]++;if(ok){sc++;t[h]++}else bad.push(q);if(a)record(q[0],ok)});
   const m=Math.max(1,Math.round(X.el/60000)),ok=sc>=nd,A=X.ans;b.mock.push({t:Date.now(),s:sc,n,m});b.mock=b.mock.slice(-20);save();LS.del(MRUN);X.bad=bad;fin(ok?'done':'pop');if(ok)setTimeout(confetti,250);
   endScreen({pose:ok?'cup':'think',h:ok?'You passed!':late?'Time is up':'Not yet',p:`${n==50?`${sc*2} points. You need 85 to pass. `:''}You used ${m} minute${m==1?'':'s'}.`,ring:ringHTML(sc,n,ok?'#58cc02':'#ff9600',ok?'passed':`pass ${nd}`),
-    rows:`${t[3]?`<div class="mres two2"><span>General ${t[0]}/${t[1]}</span><span>Hazard ${t[2]}/${t[3]}</span>${t[5]?`<span>Situation ${t[4]}/${t[5]}</span>`:''}</div>`:''}${bad.length?`<section class="wrl"><h3>Look at ${bad.length==1?'this one':`these ${bad.length}`} again</h3>${bad.map(q=>qrow(q,{you:A[q[0]]||0})).join('')}</section>`:''}`,
+    rows:`${t[3]?`<div class="mres two2"><span>General ${t[0]}/${t[1]}</span><span>Hazard ${t[2]}/${t[3]}</span>${t[5]?`<span>Situation ${t[4]}/${t[5]}</span>`:''}</div>`:''}${bad.length?`<section class="wrl"><h3>Look at ${bad.length==1?'this one':`these ${bad.length}`} again</h3>${bad.map(q=>qrow(q,{at:X.qs.indexOf(q)+1,you:A[q[0]]||0})).join('')}</section>`:''}`,
     btn:bad.length?`<button class="go" data-act="mprac">Practise ${bad.length==1?'this one':`these ${bad.length}`}</button><button class="go ghost" data-act="close">Done</button>`:'<button class="go" data-act="close">Done</button>'})}
 /* ---------- picture guides: name -> picture, questions, short text (every line follows the official answers) ---------- */
 const AID={
@@ -1884,7 +1885,7 @@ function cards(qs,title){if(!qs.length)return;F={qs,i:0,flip:false,title};showCa
 function showCard(enter,dir){
   const q=F.qs[F.i],n=F.qs.length,tl=(stem(q)+q[3].join('')).length+(q[4]?90:0)+(vfile(q)?200:0);F.flip=false;
   paint(`<div class="ses ${enter?'enter':''}"><div class="wrap sh"><button class="x" data-act="quit" aria-label="Close">${IC.x}</button>${barHTML((F.i+1)/n*100,'plain')}<span class="cnt">${F.i+1}/${n}</span></div><div class="sbody"><div class="wrap fcw">
-  <div class="fc3 ${enter?'':'sl '+(dir||'')}" data-act="flip"><div class="fin"><div class="face front ${tl>400?'l2':tl>240?'l1':''}">${starBtn(q[0])}<span class="tag">${qname(q)}${upd(q)}</span>${img(q[4],'qimg')}${vbox(q)}<p class="qh fq">${esc(stem(q))}</p>${vid(q)}<div class="fopts">${q[3].map((o,k)=>`<div class="fo"><span class="k">${k+1}</span><span>${esc(tidy(o))}</span></div>`).join('')}</div><div class="hint">Tap to see the answer</div></div>
+  <div class="fc3 ${enter?'':'sl '+(dir||'')}" data-act="flip"><div class="fin"><div class="face front ${tl>400?'l2':tl>240?'l1':''}">${starBtn(q[0])}<span class="tag">Question ${F.i+1}${upd(q)}</span>${img(q[4],'qimg')}${vbox(q)}<p class="qh fq">${esc(stem(q))}</p>${vid(q)}<div class="fopts">${q[3].map((o,k)=>`<div class="fo"><span class="k">${k+1}</span><span>${esc(tidy(o))}</span></div>`).join('')}</div><div class="hint">Tap to see the answer</div></div>
   <div class="face backf ${ans(q).length>150?'l2':ans(q).length>80?'l1':''}">${img(q[4],'qimg')}<span class="tag ansr">Answer ${q[1]}</span><div class="big">${esc(cap(ans(q)))}</div></div></div></div>
   </div></div><div class="foot"><div class="wrap dnav"><button class="rb" data-act="cprev" ${F.i?'':'disabled'} aria-label="Previous card">${IC.back}</button><button class="go flipb" data-act="flip">Show answer</button><button class="rb" data-act="cnext" aria-label="Next card">${IC.next}</button></div></div></div>`);faceMore($('.face.front'));faceMore($('.face.backf'))}
 /* a soft edge at the bottom of a card that can still be scrolled */

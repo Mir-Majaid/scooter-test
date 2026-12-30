@@ -22,7 +22,7 @@ with sync_playwright() as p:
             e = g.evaluate("s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)]}", s); taps.setdefault(n, []).append(e)
     J = lambda s, w=250: (g.evaluate("s=>document.querySelector(s).click()", s), g.wait_for_timeout(w))
     def cur():
-        n = int(''.join(ch for ch in g.inner_text('#ses .qtop').split('Question')[-1] if ch.isdigit()) or 1); return n
+        return int(g.get_attribute('#ses .star', 'data-v'))
     close = lambda: g.evaluate("()=>{const c=document.querySelector('.mkc [data-act=shx]');c&&c.click()}")
     def play_step(wrong_first=False, shots=False):
         k = 0
