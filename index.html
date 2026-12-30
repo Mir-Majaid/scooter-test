@@ -364,8 +364,6 @@ h1.pg{font-size:34px;margin:6px 0 14px;font-weight:800}
 .star:active{transform:scale(.85)}
 .face .star{position:absolute;top:8px;right:8px;z-index:2}
 .due{position:absolute;top:-4px;right:-6px;min-width:26px;height:26px;border-radius:13px;background:#ff9600;color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;padding:0 7px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-.rvp{flex:none;min-height:44px;display:flex;align-items:center;gap:6px;border:0;cursor:pointer;background:#ff9600;color:#fff;border-radius:20px;padding:8px 14px;font-size:14px;font-weight:900;box-shadow:0 4px 0 #d97f00}
-.rvp svg{width:18px;height:18px}
 .fc3{perspective:1300px;width:100%;height:min(580px,calc(100vh - 190px));min-height:440px;margin-top:6px;cursor:pointer}
 .fin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.45,1)}
 .fin.flipped{transform:rotateY(180deg)}
@@ -418,7 +416,6 @@ img{-webkit-touch-callout:none}
 .ln.on.lr .nl{left:calc(50% + 58px)}
 .ln.on.ll .nl{right:calc(50% + 58px)}
 .nl i{font-weight:800}
-.rvp b{font-weight:900}
 .fabs{transition:opacity .2s,transform .25s;opacity:0;transform:translate(-50%,16px)}
 .fabs.on{opacity:1;transform:translate(-50%,0)}
 .fabs:not(.on) .fab{pointer-events:none}
@@ -664,7 +661,7 @@ a.vid{-webkit-touch-callout:default}
 .drawer>div[style]{flex:1 0 8px!important}
 .secs small i{font-style:normal}
 .secs small{white-space:nowrap}
-@media(max-width:374px){.secs small i{display:none}.mhead{gap:8px}.rvp{padding:8px 11px}.mock p{max-width:16ch}.mock .b3i{height:100px;right:-4px}.mock{padding:18px 16px}}
+@media(max-width:374px){.secs small i{display:none}.mhead{gap:8px}.mock p{max-width:16ch}.mock .b3i{height:100px;right:-4px}.mock{padding:18px 16px}}
 @media(max-height:620px){.endw>.b3i{height:112px}.sring{margin-top:12px}.fixm .b3i{height:min(200px,32vh)}}
 .rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:460px){.rgrid{grid-template-columns:repeat(3,1fr)}}
@@ -860,12 +857,8 @@ p.bst+p{margin-top:10px}
 .secs.s4 .sr svg{width:12px;height:12px}
 .secs.s4 small i{display:none}
 .secs.s4 small.ok i{display:none}
-@media(max-width:374px){.secs.s4 .sr{font-size:12.5px}.mhead .rvp{padding:5px 8px}}
+@media(max-width:374px){.secs.s4 .sr{font-size:12.5px}}
 /* Daily review button: its number and its name */
-.rvp{display:grid;gap:0;justify-items:center;align-content:center;padding:5px 11px;line-height:1.15}
-.rvp>span{display:flex;align-items:center;gap:4px;font-size:15px}
-.rvp small{font-size:11px;font-weight:800}
-.rvp svg{width:16px;height:16px}
 /* a review that was stopped half way */
 .ex2 .sv{display:block;font-style:normal;font-size:11px;font-weight:900;color:light-dark(#a86500,#ffc94a)}
 /* locked lessons in dark mode: darker than the lesson to do now, and not brighter than the finished ones */
@@ -940,6 +933,20 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 @media(prefers-reduced-motion:reduce){.lkb.gone{display:none}}
 .mkc-b.gsh:not(:has(.go1))>.no1[data-act=shx]{margin:16px 0 0;min-height:68px;padding:0;border-bottom:18px solid light-dark(#fff,#1a352e);border-radius:16px/16px 16px 34px 34px;background-clip:padding-box;box-shadow:0 0 0 12px light-dark(#fff,#1a352e)}
 @media(max-width:374px){[data-act=film] em{display:none}}
+/* the four parts of the road: full width, more room around the text */
+.secs.s4{gap:4px;padding:4px;border-radius:16px}.secs.s4>button{align-content:start;padding:9px 4px 7px;border-radius:12px;row-gap:2px}.secs.s4>button .xq{margin-top:7px}
+.secs.s4 .sgl{flex:2.15;gap:4px;padding:4px 4px 7px;border-radius:12px;row-gap:4px}.secs.s4 .sgl button{padding:5px 4px;border-radius:9px;align-content:start;row-gap:2px}
+.secs.s4 .sr{font-size:16px;gap:3px}.secs.s4 .sr svg{width:13px;height:13px}.secs.s4 small{font-size:12px}.secs.s4 .xq{font-size:11.5px}
+@media(max-width:374px){.secs.s4 .sr{font-size:13.5px;gap:1px}.secs.s4 .sr svg{width:11px;height:11px}.secs.s4 .xq{font-size:10.5px}}
+/* daily review in the bottom bar: the number shows how many wait */
+.rvi{position:relative;display:block;height:30px}.rvi svg{transform:rotate(180deg)}#rvn{position:absolute;top:-5px;left:20px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#d23b3b;color:#fff;font:900 12px/20px Nunito,sans-serif;text-align:center;box-shadow:0 0 0 2px light-dark(#fff,#16302a)}#rvn[hidden]{display:none}
+.tabs button.due1{opacity:1;filter:none}
+/* menu: smaller text, the email always on one line */
+.mn .dh b{font-size:21px}.mpg p{font-size:14px}.mpg p b{font-size:16.5px}
+.mth3.thw button{font-size:14px}.mth3.thw svg{width:18px;height:18px}.mchk .mth3 button{font-size:13px}
+.mn .mr b{font-size:15px}.mn .mr small{font-size:12px}.mn .mr em{font-size:13px}.mn .mr>svg:first-child{width:21px;height:21px}
+.mn .who{gap:10px}.mn .who .av{width:36px;height:36px;font-size:16px}.mn .who>div{min-width:0}.mn .who small{font-size:12px}
+.mn .who b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mout{font-size:13px}
 .drawer,.mkc-b{overscroll-behavior:contain}
 /* streak calendar */
 .cal{margin:12px 0 0;padding:8px 10px 10px;border-radius:20px;background:light-dark(#f5f7f8,#14291f)}
@@ -987,6 +994,7 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 <nav class="tabs"><div class="wrap" id="tabs">
   <button data-act="tab" data-v="learn"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 3 14h3v13h7v-8h6v8h7V14h3z" fill="#ffc800"/><path d="M16 4 3 14h3l10-7.6L26 14h3z" fill="#ffb84d"/><rect x="13" y="19" width="6" height="8" rx="1" fill="#c86f00"/></svg><span>Lessons</span></button>
   <button data-act="tab" data-v="practice"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#ff4b4b"/><circle cx="16" cy="16" r="8" fill="#fff"/><circle cx="16" cy="16" r="4.5" fill="#ff4b4b"/><path d="M16 16 27 5" stroke="#3c3c3c" stroke-width="2.5" stroke-linecap="round"/><path d="M24 4h4v4z" fill="#3c3c3c"/></svg><span>Practice</span></button>
+  <button data-act="rvtab" data-v="review" aria-label="Daily review"><span class="rvi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 16a10 10 0 1 1-3-7.100" fill="none" stroke="#ff9600" stroke-width="4.200" stroke-linecap="round"/><path d="M27.500 3.500v8.500H19z" fill="#ff9600" stroke="#ff9600" stroke-width="2" stroke-linejoin="round"/></svg><i id="rvn" hidden></i></span><span>Review</span></button>
   <button data-act="tab" data-v="signs"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 27H2z" fill="#ff4b4b" stroke="#ff4b4b" stroke-width="3" stroke-linejoin="round"/><path d="M16 10 24.5 24h-17z" fill="#fff"/><rect x="14.6" y="13" width="2.8" height="6.5" rx="1.4" fill="#3c3c3c"/><circle cx="16" cy="21.6" r="1.6" fill="#3c3c3c"/></svg><span>Signs</span></button>
 </div></nav>
 <div id="drw"></div>
@@ -1013,7 +1021,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b104';
+const BUILD='b105';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1425,7 +1433,8 @@ function menuHTML(){
   <div style="flex:1"></div>
   <div class="mg">${row(IC.share,'Share the app','',IC.next,'data-act="share"')}${isAdmin()?row(MI.ppl,'Who uses the app','',IC.next,'data-act="admin"'):''}</div>
   ${me}</aside>`}
-function menuShow(){const d=$('#drw'),had=d.innerHTML;d.innerHTML=MN.open?menuHTML():'';d.classList.toggle('still',!!had&&MN.open)}
+function menuShow(){const d=$('#drw'),had=d.innerHTML;d.innerHTML=MN.open?menuHTML():'';d.classList.toggle('still',!!had&&MN.open);
+  const m=d.querySelector('.who b');if(m)for(let f=14;f>11&&m.scrollWidth>m.clientWidth;)m.style.fontSize=(f-=.5)+'px'}
 function menuToggle(){MN.open=!MN.open;menuShow()}
 async function share(){const url=PREV?'https://mir-majaid.github.io/scooter-test/':HOME_URL(),d={title:'Motorcycle Test',text:'Learn the Taiwan motorcycle licence test in English',url};
   try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e&&e.name=='AbortError')return}
@@ -1495,8 +1504,7 @@ function mapView(){
   /* the lesson roads (1-20, 21-41) are one part of the test: they share one white tab */
   const nl=R.filter(r=>!grp(r[0])).length,segH=`<div class="sgl ${G?'':'on'}">${segs.slice(0,nl).join('')}<small class="xq">${MOCK.n-MOCK.haz-MOCK.sit} in exam</small></div>${segs.slice(nl).join('')}`;
   const nextBtn=more?`<button class="nsec" data-act="sec" data-v="${S.sec+1}" style="left:${xs(r1-1)}%;top:${ys(r1-1)+150}px">Lessons ${R[S.sec+1][0]+1}${IC.right}${R[S.sec+1][1]}</button>`:'';
-  const due=dueToday();
-  return `<div class="mhead"><div class="seg secs ${R.length>3?'s4':''}">${segH}</div>${due?`<button class="rvp" data-act="pr" data-v="review" aria-label="Daily review, ${due} questions"><span>${IC.review}<b>${due}</b></span><small>Review</small></button>`:''}</div><div class="map" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" fill="none" style="stroke:light-dark(#d4f5b8,#1f4a2c)" stroke-width="62" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#5a6472" stroke-width="40" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-dasharray="16 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${decos.join('')}${nodes}${chests.join('')}${nextBtn}</div>${endCard(G,r1)}
+  return `<div class="mhead"><div class="seg secs ${R.length>3?'s4':''}">${segH}</div></div><div class="map" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" fill="none" style="stroke:light-dark(#d4f5b8,#1f4a2c)" stroke-width="62" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#5a6472" stroke-width="40" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-dasharray="16 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${decos.join('')}${nodes}${chests.join('')}${nextBtn}</div>${endCard(G,r1)}
   <div class="fabs"><button class="fab" data-act="go-cur" aria-label="Go to your lesson">${IC.down}</button></div>`;
 }
 /* at the end of a road where every lesson is passed */
@@ -1609,6 +1617,7 @@ function signSheet(no){const A=signHit(),i=A.findIndex(q=>q[0]==no);if(i<0)retur
 function render(){if(!ready())return;
   expired();const home=S.tab=='learn'&&S.view=='map',old=$('.map'),fresh=home&&(!old||CEN);
   $$('#tabs button').forEach(t=>{const on=t.dataset.v==S.tab;t.classList.toggle('on',on);on?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
+  const due=dueToday(),rn=$('#rvn'),rb=rn.closest('button');rn.textContent=due;rn.hidden=!due;rb.classList.toggle('due1',!!due);rb.setAttribute('aria-label',due?`Daily review, ${due} questions`:'Daily review, nothing due today');
   document.body.classList.toggle('home',home);goalTop();mkTop();
   const just=home&&S.just!=null;
   $('#app').innerHTML=S.view=='admin'?adminView():S.view=='list'&&S.tab=='practice'?listView():S.tab=='practice'?practiceView():S.tab=='signs'?signsView():S.view=='lesson'?lessonView():mapView();
@@ -1923,7 +1932,7 @@ function practice(v){const b=B(),q=ALL();
   else if(v=='cards')cards(shuf(q).slice(0,20),'Flashcards')}
 const nope=(el,m)=>{toast(m);hap('bad');if(el){el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope')}};
 const ACT={
-  tab:v=>setTab(v),map:goMap,listback:listBack,
+  tab:v=>setTab(v),rvtab:()=>{if(dueToday())practice('review');else toast(B().dr===today()?'Your review is done for today':'No questions to review today')},map:goMap,listback:listBack,
   sec:v=>{noToast();S.sec=+v;S.tab='learn';S.view='map';S.mapY=null;seenRoad(secs()[S.sec][0]);CEN=true;render();if(GEO&&GEO.cur<0)requestAnimationFrame(()=>scrollTo(0,0))},
   lesson:(v,t)=>{const i=+v;if(!lessonOpen(i))return nope(t.closest('.ln'),`${lname(i)} is locked. Pass ${lname(curOf(grp(i)))} first.`);openLesson(i)},
   'go-cur':()=>centerMap(true),myroad:()=>{const i=nextRoad(0).i;hap();if(i<0)return streakSheet();if(S.tab=='learn'&&S.view=='map'&&S.sec===secOf(i))return centerMap(true);ACT.road(i)},
