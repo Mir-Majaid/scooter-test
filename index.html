@@ -133,10 +133,9 @@ h1.pg{font-size:34px;margin:6px 0 14px;font-weight:800}
 .lh-p i{flex:1;height:8px;border-radius:9px;background:color-mix(in srgb,var(--ink) 13%,transparent)}
 .lh-p i.on{background:var(--c)}
 .lh img{position:absolute;z-index:1;right:4px;bottom:10px;height:172px;width:auto;user-select:none;-webkit-user-drag:none;animation:lhin .7s cubic-bezier(.2,1.1,.35,1) both}
-.lh.p-go img{height:146px;right:-4px;bottom:14px}
-.lh.p-win img{height:186px}
-@media(max-width:374px){.lh-t{left:18px}.lh-t h1{font-size:27px}.lh .lh-p{width:108px}.lh img{height:142px!important}.lh.p-go img{height:122px!important}}
-@media(min-width:460px){.lh img{height:186px;right:26px}.lh.p-go img{height:166px;right:-4px}.lh.p-win img{height:198px}}
+.lh.p-win img{height:132px;right:-14px;bottom:18px}
+@media(max-width:374px){.lh-t{left:18px}.lh-t h1{font-size:27px}.lh .lh-p{width:108px}.lh img{height:142px!important}.lh.p-win img{height:112px!important}}
+@media(min-width:460px){.lh img{height:186px;right:26px}.lh.p-win img{height:160px}}
 @keyframes lhin{from{transform:translateX(-46px);opacity:0}to{transform:none;opacity:1}}
 .ls{margin-top:18px;display:grid;gap:10px}
 .st{position:relative;display:block;width:100%;border:0;padding:0;background:none;text-align:left;font-family:inherit;color:var(--ink)}
@@ -885,13 +884,16 @@ html:has(#drw>*),html:has(>body>.mkc){overflow:hidden}
 .mpg{padding:2px 0 6px}.mpg p{display:flex;align-items:baseline;gap:5px;margin:0;font-size:15px;font-weight:700;color:var(--mute)}
 .mpg p b{color:var(--ink);font-size:18px;font-weight:900}.mpg em{margin-left:auto;font-style:normal;font-weight:900;color:var(--okInk)}
 .mpg .bar{display:block;height:10px;margin:8px 0 0;border-radius:99px;background:var(--chip);overflow:hidden}.mpg .bar i{display:block;height:100%;min-width:10px;border-radius:99px;background:#58cc02}
+.fixb small{display:block;margin-top:6px;font-size:16px;font-weight:700;line-height:1.35;color:var(--okInk)}
+.mg2{margin-top:clamp(22px,4.6vh,40px)}
 .mg{border-radius:18px;background:var(--tile);overflow:hidden}
-.mr{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px;border:0;background:none;color:var(--ink);font-family:inherit;text-align:left}
+.mr{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:7px 14px;border:0;background:none;color:var(--ink);font-family:inherit;text-align:left}
 button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 .mr+.mr::before{content:"";position:absolute;top:0;left:48px;right:0;height:1px;background:var(--line)}
 .mr>svg{flex:none;width:22px;height:22px;color:var(--mute)}.mr>svg:last-child{width:16px;height:16px;margin-left:-4px}
 .mr>span{flex:1}.mr b{display:block;font-size:16px;font-weight:800;line-height:1.25}.mr small{display:block;font-size:13px;font-weight:700;line-height:1.3;color:var(--mute)}
 .mr em{flex:none;font-style:normal;font-size:14px;font-weight:700;color:var(--mute)}
+.mth3.thw{border-radius:16px;padding:4px}.mth3.thw button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border-radius:12px;font-size:15px}
 .mchk{flex-wrap:wrap;row-gap:9px;padding-top:13px;padding-bottom:13px}.mchk .mth3{flex:0 0 100%;box-sizing:border-box}.mchk .mth3 button{flex:1;min-height:40px}
 .mth3{flex:none;display:flex;padding:3px;border-radius:12px;background:var(--chip)}
 .mth3 button{display:grid;place-items:center;min-width:42px;height:36px;padding:0 8px;border:0;border-radius:9px;background:none;color:var(--mute);font:800 14px Nunito,sans-serif;cursor:pointer}
@@ -907,6 +909,7 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 .fx,.fbar button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}
 .fx{position:absolute;top:calc(8px + env(safe-area-inset-top));right:10px;background:rgba(8,28,22,.5)}.fx svg{width:20px;height:20px}
 .fbar{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;max-width:520px;margin:0 auto;padding:0 12px;box-sizing:border-box}.fbar svg{width:24px;height:24px}
+.fbar .fsp{width:auto;min-width:50px;height:32px;padding:0 10px;border:2px solid rgba(255,255,255,.65);border-radius:16px;font:900 14px/1 Nunito,sans-serif}.fbar .fsp[aria-pressed=true]{background:#fff;border-color:#fff;color:#10352b}
 .fbar input{flex:1;min-width:0;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none}
 .fbar input::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(90deg,#7be02a var(--p,0%),rgba(255,255,255,.3) 0)}.fbar input::-moz-range-track{height:5px;border-radius:9px;background:linear-gradient(90deg,#7be02a var(--p,0%),rgba(255,255,255,.3) 0)}
 .fbar input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5.500px;border-radius:50%;background:#fff}.fbar input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff}
@@ -993,7 +996,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b98';
+const BUILD='b99';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1148,7 +1151,7 @@ const tidy=o=>String(o).replace(/[\s,.;]+$/,''),cap=s=>s.charAt(0).toUpperCase()
 const stem=q=>q[2]||'What does this sign, marking or signal mean?';
 const ans=q=>tidy(q[3][q[1]-1]);
 /* a changed picture gets a new name, otherwise phones go on showing their saved copy */
-const bfile=p=>`bao-${p=='no'?'no2':p}.webp`;
+const bfile=p=>`baov-${p=='no'?'no2':p}.webp`;
 const b3=(p,c)=>`<img class="b3i ${c||''}" src="${bfile(p)}" alt="" draggable="false">`;
 
 /* ---------- what is passed, open, due ---------- */
@@ -1397,13 +1400,14 @@ function menuHTML(){
   const g=goalN(),row=(ic,t,sub,end,at)=>`<button class="mr" ${at}>${ic}<span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${end}</button>`,sw=on=>`<i class="sw ${on?'on':''}"></i>`;
   return `<div class="dim" data-act="menu"></div><aside class="drawer mn" role="dialog" aria-label="Menu"><div class="dh"><b>Motorcycle Test</b><button class="x" data-act="menu" aria-label="Close menu">${IC.cross}</button></div>
   <div class="mpg"><p><b>${np} of ${L.length}</b> lessons passed<em>${pc}%</em></p><span class="bar"><i style="width:${pc}%"></i></span></div>
+  <div class="mth3 thw" role="group" aria-label="Theme">${[['auto',MI.look,'Auto'],['light',MI.sun,'Light'],['dark',MI.moon,'Dark']].map(([k,ic,l])=>`<button class="${THEME==k?'on':''}" data-act="theme" data-v="${k}" aria-pressed="${THEME==k}">${ic}${l}</button>`).join('')}</div>
   <div class="mg">${row(MI.exam,'About the exam','',`<em>1 min</em>${IC.next}`,'data-act="film" data-v="exam"')}${row(MI.film,'How the app works','',`<em>1 min</em>${IC.next}`,'data-act="film" data-v="app"')}</div>
-  <div class="mg">${row(MI.goal,'Daily goal','',`<em>${dayDone()?'Done today':`${Math.min(units(),g)} of ${g} today`}</em>${IC.next}`,'data-act="goal"')}
+  <div class="mg mg2">${row(MI.goal,'Daily goal','',`<em>${dayDone()?'Done today':`${Math.min(units(),g)} of ${g} today`}</em>${IC.next}`,'data-act="goal"')}
   ${row(MI.snd,'Sound','',sw(SNDON),`role="switch" aria-checked="${SNDON}" data-act="set" data-v="snd"`)}
-  <div class="mr mchk">${MI.chk}<span><b>When I tap an answer</b></span><div class="mth3" role="radiogroup" aria-label="When I tap an answer">${[[0,'Check first'],[1,'Show result']].map(([v,l])=>`<button class="${+TAP1==v?'on':''}" role="radio" aria-checked="${+TAP1==v}" data-act="tapm" data-v="${v}">${l}</button>`).join('')}</div></div>
-  <div class="mr">${MI.look}<span><b>Theme</b></span><div class="mth3">${[['auto','Auto'],['light',MI.sun,'Light'],['dark',MI.moon,'Dark']].map(([k,l,n])=>`<button class="${THEME==k?'on':''}" data-act="theme" data-v="${k}" aria-label="${n||l}" aria-pressed="${THEME==k}">${l}</button>`).join('')}</div></div></div>
+  <div class="mr mchk">${MI.chk}<span><b>When I tap an answer</b></span><div class="mth3" role="radiogroup" aria-label="When I tap an answer">${[[0,'Check first'],[1,'Show result']].map(([v,l])=>`<button class="${+TAP1==v?'on':''}" role="radio" aria-checked="${+TAP1==v}" data-act="tapm" data-v="${v}">${l}</button>`).join('')}</div></div></div>
+  <div style="flex:1"></div>
   <div class="mg">${row(IC.share,'Share the app','',IC.next,'data-act="share"')}${isAdmin()?row(MI.ppl,'Who uses the app','',IC.next,'data-act="admin"'):''}</div>
-  <div style="flex:1"></div>${me}</aside>`}
+  ${me}</aside>`}
 function menuShow(){const d=$('#drw'),had=d.innerHTML;d.innerHTML=MN.open?menuHTML():'';d.classList.toggle('still',!!had&&MN.open)}
 function menuToggle(){MN.open=!MN.open;menuShow()}
 async function share(){const url=PREV?'https://mir-majaid.github.io/scooter-test/':HOME_URL(),d={title:'Motorcycle Test',text:'Learn the Taiwan motorcycle licence test in English',url};
@@ -1417,7 +1421,7 @@ function openFilm(part){if(FM)return;MN.open=false;menuShow();noToast();hush();
   let audio=null;try{const C=window.AudioContext||window.webkitAudioContext;audio=C?new C():null;const p=audio&&audio.resume();p&&p.catch&&p.catch(()=>{})}catch(e){}
   const host=document.createElement('div');host.id='film';host.setAttribute('role','dialog');host.setAttribute('aria-label',part=='app'?'How the app works, a short film':'About the exam, a short film');host.innerHTML=`<div class="fwait">${b3('ride')}</div>`;document.body.appendChild(host);
   const me=FM={close(){try{audio&&audio.close()}catch(e){}}};guard();
-  const go=()=>{if(FM!==me)return;FM=window.BaoFilm({part,host,audio,sound:SNDON,calm:calm(),qs:[['Sign',710],['Rule',1],['Safety',579]].map(([tag,n])=>{const q=data.by.get(n);return {tag,text:q[2]?tidy(q[2]).replace(/:$/,''):'What does this sign mean?',o:q[3].map(x=>cap(tidy(x))),a:q[1],pic:q[4]&&data.pics&&data.pics[q[4]]}}),pics:FSIGN.map(n=>{const q=data.by.get(n);return q&&data.pics&&data.pics[q[4]]}).filter(Boolean),
+  const go=()=>{if(FM!==me)return;FM=window.BaoFilm({part,host,audio,sound:SNDON,fast:LS.get('scFast')==='1',onFast:v=>LS.set('scFast',v?'1':'0'),calm:calm(),qs:[['Sign',710],['Rule',1],['Safety',579]].map(([tag,n])=>{const q=data.by.get(n);return {tag,text:q[2]?tidy(q[2]).replace(/:$/,''):'What does this sign mean?',o:q[3].map(x=>cap(tidy(x))),a:q[1],pic:q[4]&&data.pics&&data.pics[q[4]]}}),pics:FSIGN.map(n=>{const q=data.by.get(n);return q&&data.pics&&data.pics[q[4]]}).filter(Boolean),
     n:{all:MOCK.n,min:MOCK.min,haz:MOCK.haz,sit:MOCK.sit,q:MOCK.n-MOCK.haz-MOCK.sit,need:need(MOCK.n),les:NG(),nh:data.ne-NG(),ns:lessons().length-data.ne,tn:need(PER)},onClose:f=>{closeFilm();if(f=='start')goMap();else if(f=='next')openFilm('app')}})};
   if(window.BaoFilm)return go();
   const s=document.createElement('script');s.src='film.js'+(PREV?'':'?'+BUILD);s.onload=go;s.onerror=()=>{s.remove();if(FM===me){closeFilm();toast('The film needs internet. Please try again.')}};document.head.appendChild(s)}
@@ -1522,7 +1526,7 @@ function lessonView(){
   const ex=[];if(wr)ex.push(['wrong','miss',wr,'Mistakes','#ff5a5a']);if(ns)ex.push(['starred','star',ns,'Starred','#f5b400']);ex.push(['cards','cards',l.length,'Flashcards','#a560f0']);
   const pose=dn?'win':n>0?'go':'ride';
   return `<div class="lp" style="--a:${a};--c:${c}"><div class="lbar"><button class="lback" data-act="map">${IC.back}Lessons</button></div>
-  <section class="lh p-${pose}"><span class="lh-bg"><i></i></span><div class="lh-t"><small>${['Questions','Videos','Pictures'][grp(i)]} ${qnum(l[0])}–${qnum(l[l.length-1])}</small><h1>${lname(i)}</h1><div class="lh-p" role="img" aria-label="${Math.max(0,n)} of ${NST} steps done">${P.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div><b>${dn?'Lesson passed':op?(n?`${n} of ${NST} steps done`:`${NST} short steps`):'Locked'}</b></div><img src="bao-${pose}.webp" alt="" draggable="false"></section>
+  <section class="lh p-${pose}"><span class="lh-bg"><i></i></span><div class="lh-t"><small>${['Questions','Videos','Pictures'][grp(i)]} ${qnum(l[0])}–${qnum(l[l.length-1])}</small><h1>${lname(i)}</h1><div class="lh-p" role="img" aria-label="${Math.max(0,n)} of ${NST} steps done">${P.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div><b>${dn?'Lesson passed':op?(n?`${n} of ${NST} steps done`:`${NST} short steps`):'Locked'}</b></div><img src="baov-${pose}.webp" alt="" draggable="false"></section>
   <section class="ls">`+P.map((st,k)=>{const done=k<n,open=k<=n,on=k==n&&!dn,test=k==NST-1,r=open?resOf(i,k):null,m=r?Object.keys(r.f).length:0;
     const sub=on&&r?`${m} of ${r.n} done`:test?(done&&sc!=null?`Last score ${sc} of ${l.length}`:`${l.length} questions, pass with ${need(l.length)}`):`${st.qs.length} questions · ${st.s}`;
     const row=`<span class="nd">${done?IC.check:!open?IC.lock:test?IC.trophy:k+1}</span><span class="tx"><b>${st.t}</b><small>${sub}</small></span>`;
@@ -1711,19 +1715,20 @@ const between=(body,skip)=>paint(`<div class="ses" data-act="cheergo"><div class
 function goOn(ms){clearTimeout(CHT);const me=X;CHT=setTimeout(()=>{if(X===me&&$('[data-act=cheergo]'))showQ(false,'')},ms)}
 function showCheer(c){
   if(c.k!='cheer'){between(`<div class="fixv"><div class="fixb">${c.t}</div><div class="fixm">${b3('ok')}</div><p class="skip">Tap to go on</p></div>`);return goOn(2600)}
-  between(`<div class="fixv stk"><div class="fixb">${c.t}</div><div class="funw"></div><p class="skip">Tap to go on</p></div>`);play('cheer');
-  const el=$('.funw'),three=bao3d(el);if(!three)el.outerHTML=`<div class="fixm hopb">${b3('yes')}</div>`;goOn(three?4300:2600)}
+  between(`<div class="fixv stk"><div class="fixb">${c.t.replace(/!.*/,'!')}<small>${rule3()[1]}</small></div><div class="funw"></div><p class="skip">Tap to go on</p></div>`);play('cheer');
+  const el=$('.funw'),three=bao3d(el);if(!three)el.outerHTML=`<div class="fixm hopb">${b3('yes')}</div>`;goOn(three?4500:3000)}
 function showFix(){const n=X.queue.length;between(`<div class="fixv"><div class="fixb">Let’s fix the ${n==1?'one you':n+' you'} missed!</div><div class="fixm">${b3('fix')}</div><p class="skip">Tap to go on</p></div>`);goOn(2400)}
-/* real 3D Bao on his scooter (bao3d-4.js, three.js inside): brake stand, wheelie, big jump, one after the other. He lives in his own thread (a worker):
+/* real 3D Bao on his scooter (bao3d-6.js, three.js inside). No stunts: each time he shows another rule of the road. He lives in his own thread (a worker):
    building him is a lot of work for a phone, and there it can never hold up a tap or a sound. No worker drawing on this phone, or not ready yet: the picture of Bao */
-let B3=0,BW=null,BC=null,B3N=0;const STUNTS=['brake','wheelie','jump'],B3OK=!!(window.Worker&&window.OffscreenCanvas&&HTMLCanvasElement.prototype.transferControlToOffscreen);   /* B3: 0 not started, 1 getting ready, 2 ready */
+let B3=0,BW=null,BC=null,B3N=0;document.addEventListener('pointerdown',()=>{if(B3==1&&BW)BW.postMessage({tap:1})},{passive:true,capture:true});   /* while he is being built, every tap goes first */
+const RULE3=[['light','Red light? Stop behind the line.'],['helmet','Helmet on, strap closed, shield down.'],['slow','Too fast? Slow down!'],['load','Too much load is dangerous. Keep it small.']],rule3=()=>RULE3[(+LS.get('scStunt')||0)%RULE3.length],B3OK=!!(window.Worker&&window.OffscreenCanvas&&HTMLCanvasElement.prototype.transferControlToOffscreen);   /* B3: 0 not started, 1 getting ready, 2 ready */
 function load3d(){if(B3||calm()||!B3OK||B3N>2)return;B3=1;B3N++;setTimeout(()=>{try{
-  const w=BW=new Worker('bao3d-4.js'),c=BC=document.createElement('canvas');c.className='bao3d';c.setAttribute('aria-hidden','true');c.style.aspectRatio='1/.86';
+  const w=BW=new Worker('bao3d-6.js'),c=BC=document.createElement('canvas');c.className='bao3d';c.setAttribute('aria-hidden','true');c.style.aspectRatio='1/.86';
   w.onmessage=e=>{if(w!==BW)return;if(e.data=='ready')B3=2;else if(e.data=='go')c.style.visibility='';else drop3d()};w.onerror=()=>{if(w===BW)drop3d()};
   const o=c.transferControlToOffscreen();w.postMessage({cv:o,dpr:window.devicePixelRatio||1},[o])}catch(e){drop3d()}},900)}
 function drop3d(){try{BW&&BW.terminate()}catch(e){}const c=BC;BW=BC=null;B3=0;if(c&&c.isConnected)c.parentNode.outerHTML=`<div class="fixm hopb">${b3('yes')}</div>`}
 const stop3d=()=>{if(BW&&BC&&BC.isConnected)BW.postMessage({stop:1})};
-function bao3d(el){if(B3!=2||calm())return false;const n=(+LS.get('scStunt')||0)%3;try{el.classList.add('g3');BC.style.visibility='hidden';el.appendChild(BC);BW.postMessage({play:STUNTS[n],w:el.clientWidth||320});LS.set('scStunt',n+1);return true}catch(e){drop3d();return false}}
+function bao3d(el){if(B3!=2||calm())return false;const n=(+LS.get('scStunt')||0)%RULE3.length;try{el.classList.add('g3');BC.style.visibility='hidden';el.appendChild(BC);BW.postMessage({play:RULE3[n][0],w:el.clientWidth||320});LS.set('scStunt',n+1);return true}catch(e){drop3d();return false}}
 let WRM=0;function warm(){if(WRM)return;WRM=1;setTimeout(()=>['ok','no','yes','fix','cup'].forEach(p=>{new Image().src=bfile(p)}),400)}   /* have the pictures ready before they are needed */
 
 /* ---------- end of a quiz ---------- */

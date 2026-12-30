@@ -1,4 +1,4 @@
-import {WebGLRenderer,Scene,PerspectiveCamera,Group,Mesh,SphereGeometry,LatheGeometry,TorusGeometry,CylinderGeometry,CapsuleGeometry,ShapeGeometry,ExtrudeGeometry,PlaneGeometry,BufferGeometry,BufferAttribute,Shape,Path,Vector2,Vector3,Quaternion,Color,MeshPhysicalMaterial,MeshStandardMaterial,MeshBasicMaterial,DirectionalLight,HemisphereLight,PMREMGenerator,CanvasTexture,SRGBColorSpace,NeutralToneMapping,PCFShadowMap,DoubleSide,BackSide,BoxGeometry,ShadowMaterial,ShaderChunk} from 'three';
+import {WebGLRenderer,Scene,PerspectiveCamera,Group,Mesh,SphereGeometry,LatheGeometry,TorusGeometry,CylinderGeometry,CapsuleGeometry,ShapeGeometry,ExtrudeGeometry,PlaneGeometry,BufferGeometry,BufferAttribute,Shape,Path,Vector2,Vector3,Quaternion,Color,MeshPhysicalMaterial,MeshStandardMaterial,MeshBasicMaterial,DirectionalLight,HemisphereLight,PMREMGenerator,CanvasTexture,SRGBColorSpace,NeutralToneMapping,PCFShadowMap,DoubleSide,BackSide,BoxGeometry,ShadowMaterial,ShaderChunk,TubeGeometry,CatmullRomCurve3} from 'three';
 
 const ASP=.86,SC=.7;
 const V=(x=0,y=0,z=0)=>new Vector3(x,y,z),PI=Math.PI,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t;
@@ -25,7 +25,7 @@ class Bao{
     r.setPixelRatio(Math.min(2.5,Math.max(2,dpr||self.devicePixelRatio||1)));r.setClearColor(0,0);r.toneMapping=NeutralToneMapping;r.toneMappingExposure=1.02;r.shadowMap.enabled=true;r.shadowMap.type=PCFShadowMap;
     this.cv=r.domElement;if(!cv){this.cv.className='bao3d';this.cv.setAttribute('aria-hidden','true')}this.cv.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(this.raf);if(one===this)one=null});
     this.scene=new Scene();this.cam=new PerspectiveCamera(24,1,.1,60);
-    this.v='brake';if(slow)return;this.lights();this.build();this.hairNow();this.size(320,350);
+    this.v='light';if(slow)return;this.lights();this.build();this.hairNow();this.size(320,350);
   }
   size(w,h){if(this.w===w&&this.h===h)return;this.w=w;this.h=h;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.position.set(0,2.95,12.6);this.cam.lookAt(0,1.98,0);this.cam.updateProjectionMatrix()}
   lights(){
@@ -33,7 +33,9 @@ class Bao{
     const s=new Scene(),box=(c,i,x,y,z,w,h)=>{const m=new Mesh(new PlaneGeometry(w,h),new MeshBasicMaterial({color:new Color(c).multiplyScalar(i),side:DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
     s.add(new Mesh(new SphereGeometry(20,24,16),new MeshBasicMaterial({color:new Color('#cfd9e2').multiplyScalar(.62),side:BackSide})));
     box('#ffffff',6.5,-5,7,6,5,3.4);box('#fff1dc',3,7,3,4,2.4,6);box('#dbeeff',3.4,-8,1,-3,3,7);box('#ffffff',2.6,3,8,-6,8,2);box('#f3e3cf',.9,0,-8,2,14,10);
-    const p=new PMREMGenerator(this.r);this.scene.environment=p.fromScene(s,.025).texture;this.scene.environmentIntensity=.78;p.dispose();
+    /* three.js makes these reflections 256 wide with 256 samples a dot, which holds the graphics chip for a second or two on a slow phone, and then no tap shows. 64 wide with 24 samples looks the same here */
+    const gl=this.r.getContext(),ss=gl.shaderSource;gl.shaderSource=function(o,t){return ss.call(gl,o,t.replace('#define GGX_SAMPLES 256u','#define GGX_SAMPLES 24u').replace('log2( d ) + lodBias','log2( d ) + lodBias + 1.7'))};
+    const p=new PMREMGenerator(this.r);p._setSize=()=>{p._cubeSize=64};this.scene.environment=p.fromScene(s,.025).texture;this.scene.environmentIntensity=.78;p.dispose();delete gl.shaderSource;
     const k=new DirectionalLight('#fff6e8',2.5);k.position.set(-3.4,7.2,5.6);k.castShadow=true;k.shadow.mapSize.set(1024,1024);Object.assign(k.shadow.camera,{left:-3.6,right:3.6,top:4,bottom:-3.6,near:1,far:22});k.shadow.radius=5;k.shadow.bias=-.0006;k.shadow.normalBias=.03;k.target.position.set(0,1.2,0);this.scene.add(k,k.target);
     const rim=new DirectionalLight('#cfe8ff',1.5);rim.position.set(4.5,4,-5);this.scene.add(rim);
     this.scene.add(new HemisphereLight('#ffffff','#ffcf98',.5));
@@ -80,11 +82,11 @@ class Bao{
     this.feet=[-1,1].map(s=>{const f=add(T,new SphereGeometry(.25,32,24),this.bunMat);f.scale.set(1,.62,1.2);f.position.set(.36*s,.14,.16);return f});
     /* arms: soft bending tubes with a round hand */
     this.arms=[-1,1].map(s=>this.arm(s));
-    this.hairNow=()=>this.buildHair(add);this.buildHelmet(add);this.buildScooter(add);
+    this.hairNow=()=>this.buildHair(add);this.buildHelmet(add);this.buildScooter(add);this.buildRules(add);this.hair0=0;
     /* soft contact shadow */
     this.shadowMat=new MeshBasicMaterial({map:radial([[0,'rgba(30,38,48,.42)'],[.3,'rgba(30,38,48,.27)'],[.6,'rgba(30,38,48,.08)'],[.85,'rgba(30,38,48,.015)'],[1,'rgba(30,38,48,0)']],256),transparent:true,depthWrite:false});
     this.sh=new Mesh(new PlaneGeometry(2.3,4.3),this.shadowMat);this.sh.rotation.x=-PI/2;this.shG=new Group();this.shG.add(this.sh);this.scene.add(this.shG);
-    const fl=new Mesh(new PlaneGeometry(40,60),new ShadowMaterial({color:'#2a3440',opacity:.13,depthWrite:false}));fl.rotation.x=-PI/2;fl.position.y=-.012;fl.receiveShadow=true;this.scene.add(fl);
+    const fl=this.floor=new Mesh(new PlaneGeometry(40,60),new ShadowMaterial({color:'#2a3440',opacity:.13,depthWrite:false}));fl.rotation.x=-PI/2;fl.position.y=-.012;fl.receiveShadow=true;this.scene.add(fl);
     const pfT=radial([[0,'rgba(158,170,182,.75)'],[.45,'rgba(158,170,182,.42)'],[.8,'rgba(158,170,182,.07)'],[1,'rgba(158,170,182,0)']]);this.puffs=[...Array(22)].map(()=>{const m=new Mesh(new PlaneGeometry(.62,.62),new MeshBasicMaterial({map:pfT,transparent:true,opacity:0,depthWrite:false,toneMapped:false}));m.visible=false;this.scene.add(m);return{m,a:9,v:V()}});
   }
   ribbon(n,w,seg){const M=(n-1)*5+1,g=new BufferGeometry(),C=8;g.setAttribute('position',new BufferAttribute(new Float32Array(M*C*3),3));const ix=[];for(let i=0;i<M-1;i++)for(let j=0;j<C;j++){const a=i*C+j,b=i*C+(j+1)%C;ix.push(a,b,a+C,a+C,b,b+C)}const e=(M-1)*C;for(let j=1;j<C-1;j++)ix.push(e,e+j,e+j+1);g.setIndex(ix);
@@ -145,14 +147,25 @@ class Bao{
     const inn=new Mesh(new LatheGeometry(pts.map(v=>new Vector2(v.x*.955,v.y*.955)),64),phys('#2c3238',{roughness:.95,side:BackSide}));H.add(inn);inn.scale.z=.97;
     const pad=add(H,new TorusGeometry(1.06,.065,18,90),phys('#23282d',{roughness:.8}));pad.rotation.x=PI/2;pad.position.y=-.1;pad.scale.set(1,.97,1);
     const rim=add(H,new TorusGeometry(1.135,.062,20,110),phys('#2c8f04',{roughness:.25,clearcoat:1,clearcoatRoughness:.08}));rim.rotation.x=PI/2;rim.position.y=-.06;rim.scale.set(1,.97,1);
-    /* goggles, strap and star */
-    const dk=phys('#1f252b',{roughness:.35,clearcoat:.7}),chrome=phys('#e9eef2',{metalness:1,roughness:.14});
-    const st=[];for(let i=0;i<=12;i++){const y=-.06+i/12*.12;st.push(new Vector2(1.135-Math.abs(y)*.12+(i%12?0:-.03),y))}
-    const GG=this.gog=new Group();H.add(GG);const strap=add(GG,new LatheGeometry(st,96),phys('#2a3138',{roughness:.7,side:DoubleSide}));
-    this.strap=strap;const gl=this.gl=new Group();GG.add(gl);gl.position.set(0,.31,1.02);gl.rotation.x=-.2;
-    [-1,1].forEach(s=>{const q=new Group();q.position.set(.262*s,0,0);q.rotation.y=.2*s;gl.add(q);const cup=add(q,new CylinderGeometry(.232,.262,.17,48),dk);cup.rotation.x=PI/2;cup.position.z=.03;add(q,new TorusGeometry(.222,.034,18,56),chrome).position.z=.118;
-      const l=add(q,new SphereGeometry(.21,40,28),this.lens=this.lens||phys('#0a86e0',{roughness:.06,metalness:.35,clearcoat:1,clearcoatRoughness:0,envMapIntensity:1.5,emissive:new Color('#0a66b0'),emissiveIntensity:.25}));l.scale.z=.36;l.position.z=.112});
-    const br=add(gl,new CapsuleGeometry(.036,.09,8,16),chrome);br.rotation.z=PI/2;br.position.set(0,.02,.09);
+    /* clear face shield: turns on two side screws. Rider C of question 2001 wears one like it */
+    const chrome=phys('#e9eef2',{metalness:1,roughness:.14}),dk=phys('#1f252b',{roughness:.35,clearcoat:.7});
+    const VS=this.vis=new Group();H.add(VS);const TH=1.36,yT=u=>.17-.1*Math.pow(Math.abs(u),4),yB=u=>-.6+.5*Math.pow(Math.abs(u),2.6),rad=y=>y>-.02?mix(1.228,1.15,E.s(cl((y+.02)/.17))):mix(1.228,1.13,E.s(cl((-.12-y)/.5)));
+    const vp=(u,v,o=0)=>{const y=mix(yT(u),yB(u),v),R=rad(y)+o,a=u*TH;return V(Math.sin(a)*R,y,Math.cos(a)*R*.97)};
+    const sheet=(u0,u1,v0,v1,o,nu=64,nv=22)=>{const pos=[],uv=[],ix=[];for(let a=0;a<=nv;a++)for(let b=0;b<=nu;b++){const q=vp(mix(u0,u1,b/nu),mix(v0,v1,a/nv),o);pos.push(q.x,q.y,q.z);uv.push(b/nu,1-a/nv)}for(let a=0;a<nv;a++)for(let b=0;b<nu;b++){const i=a*(nu+1)+b,j=i+nu+1;ix.push(i,j,i+1,i+1,j,j+1)}
+      const g=new BufferGeometry();g.setAttribute('position',new BufferAttribute(new Float32Array(pos),3));g.setAttribute('uv',new BufferAttribute(new Float32Array(uv),2));g.setIndex(ix);g.computeVertexNormals();return g};
+    const glass=add(VS,sheet(-1,1,0,1,0),phys('#bfe6fb',{roughness:.03,clearcoat:1,clearcoatRoughness:0,transparent:true,opacity:.13,depthWrite:false,side:DoubleSide,envMapIntensity:1.8}),false);glass.renderOrder=5;
+    /* two soft light streaks, so that the glass can be seen */
+    const gc=document.createElement('canvas');gc.width=256;gc.height=128;const gx=gc.getContext('2d');for(const [x0,w,a] of[[58,46,.62],[118,16,.42]]){const q=gx.createLinearGradient(0,0,0,128);q.addColorStop(0,'rgba(255,255,255,0)');q.addColorStop(.22,`rgba(255,255,255,${a})`);q.addColorStop(.7,`rgba(255,255,255,${a*.55})`);q.addColorStop(1,'rgba(255,255,255,0)');gx.fillStyle=q;gx.beginPath();gx.moveTo(x0+26,0);gx.lineTo(x0+26+w,0);gx.lineTo(x0-26+w,128);gx.lineTo(x0-26,128);gx.closePath();gx.fill()}
+    const gt=new CanvasTexture(gc);gt.colorSpace=SRGBColorSpace;const shine=add(VS,sheet(-.86,.3,.2,.96,.006),new MeshBasicMaterial({map:gt,transparent:true,depthWrite:false}),false);shine.renderOrder=6;
+    /* its edge, the dark seal at the top and the screws */
+    const loop=[];for(let i=0;i<=40;i++)loop.push(vp(-1+i/20,1));for(let i=1;i<8;i++)loop.push(vp(1,1-i/8));for(let i=0;i<=40;i++)loop.push(vp(1-i/20,0));for(let i=1;i<8;i++)loop.push(vp(-1,i/8));
+    const edge=add(VS,new TubeGeometry(new CatmullRomCurve3(loop,true),220,.0165,8,true),phys('#cfe3ee',{roughness:.15,clearcoat:1}),false);edge.renderOrder=7;
+    const seal=[];for(let i=0;i<=40;i++)seal.push(vp(-1+i/20,.015,.004));add(VS,new TubeGeometry(new CatmullRomCurve3(seal),90,.022,10,false),dk);
+    [-1,1].forEach(k=>{const q=new Group(),a=1.36*k;q.position.set(Math.sin(a)*1.185,.03,Math.cos(a)*1.185*.97);q.rotation.y=a;VS.add(q);const d=add(q,new CylinderGeometry(.105,.118,.075,40),dk);d.rotation.x=PI/2;d.position.z=.03;const c=add(q,new CylinderGeometry(.05,.05,.045,28),chrome);c.rotation.x=PI/2;c.position.z=.075});
+    /* chin strap: from the helmet down both cheeks and closed under the scarf. It belongs to the helmet, so it goes along when he lifts it (then it is not drawn: it would cut through his hair) */
+    const web=phys('#262d34',{roughness:.75,side:DoubleSide}),SG=this.web=new Group();H.add(SG);[-1,1].forEach(k=>{const P=[],N=26,W=.042;for(let i=0;i<=N;i++){const u=i/N,x=mix(.80,.60,E.s(u))*k,y=mix(.27,-.5,u),c=front(x,y,.03),n=V(x/(A*A),y/(BY*BY),c.z/(C*C)).normalize(),t=V(-.2*k,-.77,0).normalize(),b=V().crossVectors(t,n).normalize();P.push(c.clone().addScaledVector(b,W),c.clone().addScaledVector(n,.012),c.clone().addScaledVector(b,-W))}
+      const pos=[],ix=[];P.forEach(q=>pos.push(q.x,q.y-.29,q.z));for(let i=0;i<N;i++)for(let j=0;j<2;j++){const a=i*3+j,b=a+3;ix.push(a,b,a+1,a+1,b,b+1)}const g=new BufferGeometry();g.setAttribute('position',new BufferAttribute(new Float32Array(pos),3));g.setIndex(ix);g.computeVertexNormals();add(SG,g,web);
+      if(k<0){const c=front(.715*k,-.1,.05),q=new Group();q.position.set(c.x,c.y-.29,c.z);q.lookAt(c.clone().multiplyScalar(2).setY(c.y*2-.29));q.rotation.z+=-.12;SG.add(q);add(q,new BoxGeometry(.135,.1,.03),chrome);const m=add(q,new BoxGeometry(.075,.045,.036),dk);m.position.z=.002}});
     const ss=new Shape();for(let i=0;i<10;i++){const a=PI/2+i*PI/5,q=i%2?.09:.2;ss[i?'lineTo':'moveTo'](Math.cos(a)*q,Math.sin(a)*q)}ss.closePath();
     const star=add(H,new ExtrudeGeometry(ss,{depth:.03,bevelEnabled:true,bevelSize:.02,bevelThickness:.022,bevelSegments:4}),phys('#ffc21a',{metalness:.55,roughness:.22,clearcoat:.8}));const sd=V(.76,.62,.62).normalize(),sv=V(sd.x*1.12,sd.y*1.05,sd.z*1.09);star.position.copy(sv);star.lookAt(sv.clone().multiplyScalar(2));star.scale.setScalar(.92);
   }
@@ -188,10 +201,9 @@ class Bao{
   }
   spring(n,target,k,c,dt){const s=this.sp[n]||(this.sp[n]={x:0,v:0});s.v+=(k*(target-s.x)-c*s.v)*dt;s.x+=s.v*dt;return s.x}
   hit(n,v){(this.sp[n]||(this.sp[n]={x:0,v:0})).v+=v}
-  reset(v){this.v=v;this.t={brake:.2,wheelie:.22,jump:.04}[v];this.sp={};this.pv=null;this.roll=0;this.seed=7;this.fired=0;this.puffs.forEach(p=>{p.a=9;p.m.visible=false});this.pose(this.t,0);this.scene.updateMatrixWorld(true);const a=this.anchor.getWorldPosition(V());this.tails.forEach((r,k)=>r.p.forEach((p,i)=>{p.copy(a).add(V(-.08*i-.03*k,-.03*i,-.02));r.q[i].copy(p)}));for(let i=0;i<30;i++)this.cloth(1/120);this.skin()}
-  goggles(g){if(this.gg===g)return;this.gg=g;const dom=y=>y>-.0?1.13*Math.sqrt(Math.max(0,1-y*y/1.13)):1.13,rad=y=>{const rim=Math.exp(-Math.pow((y+.07)/.11,4));return mix(mix(1.02,dom(y),E.s(cl((y+.3)/.26))),1.215,rim)+.014};
-    const at=c=>.3-.6*g*Math.pow(cl((c+1)/2),1.5)+.05*g*(1-c)/2,p=this.strap.geometry.attributes.position,N=13;for(let i=0;i<=96;i++){const a=i/96*2*PI,x=Math.sin(a),z=Math.cos(a),y0=at(z);for(let j=0;j<N;j++){const e=(j/(N-1)-.5)*.13,y=y0+e,r=rad(y)+(j&&j<N-1?.012:-.03);p.setXYZ(i*N+j,x*r,y,z*r*.97)}}p.needsUpdate=true;this.strap.geometry.computeVertexNormals();
-    const y=at(1)+.01;this.gl.position.set(0,y,(rad(y)-.014)*.97-.04+.02*g);this.gl.rotation.x=-.2+.16*g}
+  reset(v){this.v=v;this.t=.02;if(!this.other){this.boxes.forEach(b=>b.userData.drop=1);this.sign.userData.drop=this.thumb.userData.drop=this.hair.userData.drop=1;this.v='light';this.sp={};this.pv=null;this.roll=0;this.seed=7;this.fired=0;this.pose(1.7,0);this.makeOther();this.v=v}this.props();this.sp={};this.pv=null;this.roll=0;this.seed=7;this.fired=0;this.puffs.forEach(p=>{p.a=9;p.m.visible=false});this.pose(this.t,0);this.scene.updateMatrixWorld(true);const a=this.anchor.getWorldPosition(V());this.tails.forEach((r,k)=>r.p.forEach((p,i)=>{p.copy(a).add(V(-.08*i-.03*k,-.03*i,-.02));r.q[i].copy(p)}));for(let i=0;i<30;i++)this.cloth(1/120);this.skin()}
+  /* the face shield: 1 = closed, 0 = up on the helmet */
+  shield(g){this.vis.rotation.x=-1.02*(1-g)}
   eye(blinkL,blinkR,wide=1){[blinkL,blinkR].forEach((b,i)=>{const e=this.eyes[i];e.open.visible=b<.6;e.arc.visible=b>=.6;e.open.scale.set(wide,wide*(1-cl(b/.6)*.85),1)})}
   rnd(){this.seed=(this.seed*16807)%2147483647;return this.seed/2147483647}
   puff(p,dir){const q=this.puffs.reduce((a,b)=>b.a>a.a?b:a);q.a=0;q.m.visible=true;q.m.position.copy(p);q.v.set(dir.x+(this.rnd()-.5)*.8,.45+this.rnd()*.6,dir.z+(this.rnd()-.5)*.8);q.s=.55+this.rnd()*.7}
@@ -206,13 +218,16 @@ class Bao{
     /* rider */
     this.root.position.set(0,1.0,-.56);this.jump.position.set(0,hop/SC,0);this.jump.scale.set(1+sq*.5,1-sq,1+sq*.5);this.jump.rotation.set(lean,0,sway);this.turn.rotation.y=f.by||0;
     const hh=E.s(cl(hop/.28));this.feet.forEach((o,i)=>{const k=i?1:-1;o.position.set(mix(.36,.34,hh)*k,mix(-.42,.02,hh),mix(.86,.22,hh));o.rotation.x=mix(-.05,.5,hh)});
-    this.helmet.position.set(0+(f.hx||0),1.29+(f.hy||0)-sq*.05,(f.hz||0));this.helmet.rotation.set(nod*.35+(f.hrx||0),0,f.hrz||0);this.goggles(f.gog||0);
-    this.hair.visible=this.warming||(f.hy||0)>.003;   /* under the helmet it need not be drawn */
-    this.setTuft(Math.max(0,this.spring('tuft',cl((f.hy||0)/.34),260,11,h)));
+    this.helmet.position.set(0+(f.hx||0),1.29+(f.hy||0)-sq*.05,(f.hz||0));this.helmet.rotation.set(nod*.35+(f.hrx||0),0,f.hrz||0);this.shield(f.gog??1);const off=Math.max(Math.abs(f.hx||0),Math.abs(f.hy||0));this.web.visible=off<.1;
+    this.hair.visible=this.warming||off>.003;   /* under the helmet it need not be drawn */
+    this.setTuft(Math.max(0,this.spring('tuft',cl(off/.34),260,11,h)));
     this.body.rotation.set(nod*.12,0,0);this.mouth.scale.set(f.mw||1,f.mh||1,1);this.eye(f.eL??0,f.eR??0,f.wide||1.04);
     this.scene.updateMatrixWorld(true);
     /* hands: on the grips, or free (mix 0..1) */
     this.grip.forEach((g,i)=>{const q=this.turn.worldToLocal(this.bar.localToWorld(g.clone()));const k=i?f.R:f.L;let hd=q;if(k){let to=V(...k[1]);if(k[2])to=this.helmet.localToWorld(V(...k[2])),to=this.turn.worldToLocal(to);hd=q.lerp(to,E.s(cl(k[0])))}this.setArm(this.arms[i],hd,.34)});
+    this.thumb.visible=f.th!=null;if(f.th!=null){const h=this.arms[f.th].hand;this.thumb.position.set(h.x,h.y+.2,h.z);this.thumb.rotation.set(0,0,-.06)}
+    this.sign.visible=!!f.sign;if(f.sign){const h=this.arms[0].hand;this.sign.position.copy(h);this.sign.rotation.set(0,.12,.08)}
+    if(dt&&f.puffAt){this.sm=(this.sm||0)+dt;if(this.sm>.03){this.sm=0;this.puff(V(...f.puffAt),V(.6,0,0))}}
     const lt=f.lamp||0;this.lampM.emissiveIntensity=.5+2.2*lt;this.tail.emissiveIntensity=.35+(ac<-4?1.6:0);const lw=this.bar.localToWorld(V(0,.01,.34)),face=cl(fw.z*1.3+.15);this.halo.visible=lt*face>.02;this.halo.position.copy(lw);this.halo.quaternion.copy(this.cam.quaternion);this.halo.scale.setScalar(.7+.5*lt);this.halo.material.opacity=lt*face;
     const up=cl((f.y||0)/1.4);this.shG.position.set(pos.x,-.008,pos.z+.02);this.shG.rotation.y=f.yaw;this.sh.scale.setScalar(1-.28*up);this.shadowMat.opacity=(1-.6*up)*.95;
     /* camera: small push-in and a bump on landings */
@@ -221,42 +236,43 @@ class Bao{
     if(dt)this.puffs.forEach(q=>{if(!q.m.visible)return;q.a+=dt;const u=q.a/.75;if(u>=1){q.m.visible=false;return}q.v.multiplyScalar(1-2.6*dt);q.m.position.addScaledVector(q.v,dt);q.m.quaternion.copy(this.cam.quaternion);q.m.scale.setScalar(q.s*(.45+1.5*E.o(u)));q.m.material.opacity=.7*(1-u)*(1-u)*cl(u*8)});
     const ev=f.ev||[];while(this.fired<ev.length&&t>=ev[this.fired][0]){const e=ev[this.fired++][1];for(const n in e)this.hit(n,e[n])}
   }
-  /* 3 in a row: rides in fast, brakes so hard that the back wheel lifts, drops, then tips his helmet */
-  ride_brake(t){
-    const v=8.6,tb=.46,d=.62,xe=0,q=cl((t-tb)/d),x=t<tb?xe-v*d/2-v*(tb-t):xe-v*d/2+v*d*(q-q*q/2);
-    const tip=E.s(cl((t-2.12)/.2))*(1-E.s(cl((t-3.02)/.2))),reach=E.s(cl((t-1.9)/.2))*(1-E.s(cl((t-3.2)/.22)));
-    const li=K(t,[[2.12,0],[2.4,1,'back'],[2.98,1],[3.2,0,'i']]),nd=t>2.45&&t<2.95?Math.sin((t-2.45)/.5*PI):0;
-    const air=t>.7&&t<1.68;
-    return{x,yaw:K(t,[[.5,1.3],[1.08,1.08,'s'],[1.68,1.05],[2.1,.72,'s']]),pitch:K(t,[[.56,0],[1.06,.6,'o'],[1.2,.67,'s'],[1.36,.63,'s'],[1.66,0,'i']]),steer:K(t,[[1.7,0],[2.1,-.32,'s']]),
-      by:K(t,[[.6,-.5],[1.3,-.62,'s'],[1.75,-.6],[2.15,-.7,'s']]),lean:K(t,[[.3,.14],[.6,-.08,'s'],[1.1,-.34,'s'],[1.66,-.05,'i'],[1.9,0,'s']])+nd*.1,sway:K(t,[[2.1,0],[2.4,-.07,'s'],[3,-.07],[3.25,.02,'s']]),
-      L:[reach,[0,0,0],[-1.02,-.12,.42]],hx:-.44*li,hy:.84*li,hz:.05*li,hrz:.42*li,hrx:-.1*li+.22*nd*li,
-      eL:t<.62?0:t<1.68?0:t<2.2?(t<1.82?1:0):t<3.22?1:0,eR:t<1.68?0:t<1.82?1:t<2.2?0:t<3.02?1:t>3.24?1:0,wide:air?1.2:1.04,mw:air?.8:1.05,mh:air?1.35:1+.25*tip,
-      lamp:t<1.05?.55:Math.max(0,.55-(t-1.05)*3)+(t>3.28&&t<3.4||t>3.5&&t<3.64?1:0),smoke:t>tb+.02&&t<1.02?[1.0]:0,cam:E.s(cl((t-1.0)/1.4)),
-      ev:[[1.66,{sus:-3.4,sq:5.4,hop:3.6,nod:5,cam:-1.5}],[3.2,{sq:2.6,sus:-.8}]]}
-  }
-  /* 5 in a row: long wheelie with one hand in the air, drops it, then slides his goggles down */
-  ride_wheelie(t){
-    const x=K(t,[[0,-5.3],[.68,-1.55,'l'],[1.7,.05,'o']]),wob=t<1.5?Math.sin(t*9)*.035:0;
-    const pitch=-(K(t,[[0,.55],[.45,.74,'s'],[1.0,.66,'s'],[1.32,.76,'s'],[1.62,0,'i']])+wob*cl((1.45-t)*5))-(t>1.98&&t<2.32?.24*Math.sin((t-1.98)/.34*PI):0);
-    const wave=1-E.s(cl((t-1.36)/.24)),g=E.s(cl((t-2.4)/.2))*(1-E.s(cl((t-2.98)/.2))),pt=E.s(cl((t-3.0)/.24)),down=K(t,[[2.62,0],[2.86,1.08,'io'],[2.98,1,'s']]);
-    const L=t<2.2?[wave,[-1.45,1.75+Math.sin(t*15)*.16,.4+Math.cos(t*15)*.1]]:t<3.0?[g,[0,0,0],[-.6,.31-.6*down,1.12]]:[1,[mix(-.75,-1.5,pt),mix(.95,1.62,pt)+.1*Math.sin(pt*PI),mix(1.0,.55,pt)]];
-    return{x,yaw:K(t,[[0,1.22],[1.6,1.1,'s'],[2.3,.66,'s']]),pitch,steer:K(t,[[1.7,0],[2.2,-.3,'s']]),by:K(t,[[0,-1.0],[1.35,-1.0],[1.75,-.75,'s'],[2.3,-.62,'s']]),lean:K(t,[[0,.3],[1.35,.34],[1.62,0,'i']]),sway:K(t,[[2.5,0],[2.8,.05,'s'],[3.05,.03],[3.3,-.09,'back']]),nod:K(t,[[2.55,0],[2.85,.32,'s'],[3.05,-.1,'s'],[3.3,0,'s']]),
-      L,gog:down,eL:t<1.5?1:0,eR:t<1.5?1:0,wide:t<1.9?1.1:1.02,mw:1.12,mh:t<1.6?1.35:1.1+.2*pt,
-      lamp:t>2.02&&t<2.14||t>2.22&&t<2.36?1:0,cam:E.s(cl((t-1.4)/1.4)),smoke:t<.5?[-.88]:0,
-      ev:[[1.62,{sus:-3.8,sq:5.8,hop:3.2,nod:5.5,cam:-1.6}],[2.32,{sus:-1.7,sq:2.6,nod:2}],[3.0,{sq:-1.6}]]}
-  }
-  /* 8 and more: comes from far away, big jump at the camera, drift stop, then stands up and cheers */
-  ride_jump(t){
-    const t0=.62,t1=1.38,u=cl((t-t0)/(t1-t0)),y=1.42*4*u*(1-u);
-    const z=K(t,[[0,-19],[t0,-7.4,'l'],[t1,-.75,'l'],[1.98,0,'o']]),x=K(t,[[0,-.5],[t0,-.45,'l'],[t1,-.55,'l'],[2.0,.05,'o']]);
-    const fly=E.s(cl((t-t0-.04)/.2))*(1-E.s(cl((t-1.16)/.2))),win=E.s(cl((t-2.16)/.22)),b=t>2.3?Math.abs(Math.sin((t-2.3)*7.2))*Math.exp(-(t-2.3)*.9):0;
-    const arms=k=>{const w=Math.sin(t*14+k)*.1*win;return[Math.max(fly,win),[k*(1.42+w),1.78+.12*b+.14*(1-win)*fly,.3]]};
-    return{x,y,z,yaw:K(t,[[t0,.12],[1.05,.5,'s'],[t1,.18,'s'],[1.86,1.34,'o'],[2.2,1.0,'s']]),pitch:K(t,[[t0-.06,0],[t0+.1,-.42,'o'],[1.05,-.1,'s'],[t1,.0,'s']]),rollz:K(t,[[t0,0],[1.0,.26,'s'],[t1,-.02,'s'],[1.6,-.3,'o'],[1.9,-.2,'s'],[2.1,.06,'s'],[2.28,0,'s']]),steer:K(t,[[t1,0],[1.55,-.62,'o'],[1.95,-.5],[2.25,-.22,'s']]),
-      by:K(t,[[t1,-.05],[1.86,-.75,'s'],[2.2,-.86,'s']]),up:.52*fly+win*(.3+.26*b),lean:K(t,[[t0,.05],[.9,-.2,'s'],[t1,.12,'s'],[1.9,.05,'s'],[2.3,0]]),sway:K(t,[[t1,0],[1.6,.2,'s'],[2.05,-.1,'s'],[2.3,0,'s']])+win*.05*Math.sin((t-2.3)*7.2),
-      L:arms(-1),R:[arms(1)[0],[1.42+Math.sin(t*14)*.1*win,arms(1)[1][1],.3]],eL:t<t0?0:fly>.4?0:t<1.6?1:t<2.16?0:1,eR:t<t0?0:fly>.4?0:t<1.6?1:t<2.16?0:t>3.25?0:1,wide:fly>.4?1.24:1.05,mw:1.1,mh:1.1+.45*fly+.3*win,
-      lamp:t<t1?.9:Math.max(0,.9-(t-t1)*4)+(t>2.5&&t<2.62||t>2.74&&t<2.88?1:0),smoke:t>t1&&t<1.86?[-.88,1.0]:0,sd:[-1.2,0,.3],cam:E.s(cl((t-1.5)/1.3)),
-      ev:[[t0,{sus:2.2}],[t1,{sus:-5,sq:7.4,nod:7,cam:-3}],[2.1,{sus:-1.4}]]}
-  }
+  /* ---------- four short scenes, each shows one rule ---------- */
+  /* red light: stops behind the line, waits for green, then goes */
+  ride_light(t){
+    const go=E.s(cl((t-2.75)/.3)),ok=t>2.55&&t<3.05;this.lamps.forEach((m,i)=>{m.emissiveIntensity=(t<2.45?i==0:i==2)?1.05:.0});
+    return{x:K(t,[[0,-6.6],[.2,-5.5,'l'],[1.4,-.58,'o'],[2.8,-.58],[4.5,7.2,'i']]),yaw:K(t,[[0,1.36],[1.3,1.08,'s'],[2.75,1.08],[3.2,1.36,'s']]),by:K(t,[[.7,-.35],[1.5,-.62,'s'],[1.75,-.2,'s'],[2.4,-.2],[2.6,-.62,'s'],[3,-.4,'s']]),nod:ok?.16*Math.sin((t-2.55)/.5*PI):0,
+      eL:ok||t>1.95&&t<2.05?1:0,eR:ok||t>1.95&&t<2.05?1:0,mh:ok||go?1.25:.75,mw:ok||go?1.12:.8,lamp:.5}}
+  /* helmet: takes it, puts it on, the strap is closed, then the shield. Thumb up */
+  ride_helmet(t){
+    const on=t>1.72,th=E.s(cl((t-2.95)/.22)),sh=E.s(cl((t-2.05)/.18))*(1-E.s(cl((t-2.62)/.2))),hold=1-E.s(cl((t-1.85)/.18)),cl2=K(t,[[2.25,0],[2.55,1,'io']]);
+    const L=t<2.03?[hold,[0,0,0],[-1.0,-.1,.5]]:t<2.85?[sh,[0,0,0],[-.62,mix(.75,-.1,cl2),1.12]]:[th,[-1.32,1.28,.75]];
+    return{x:.05,yaw:.78,by:-.7,hx:K(t,[[.35,-1.5],[1.15,-.75,'s'],[1.7,0,'s']]),hy:K(t,[[.35,-.62],[1.15,.86,'s'],[1.38,.8,'s'],[1.72,0,'i']]),hz:K(t,[[.35,.5],[1.15,.2,'s'],[1.6,0,'s']]),hrz:K(t,[[.35,.5],[1.15,.36,'s'],[1.66,0,'s']]),gog:on?cl2:0,L,th:th>.6?0:null,
+      nod:sh>0&&t>2.3?.12*Math.sin(cl((t-2.3)/.4)*PI):0,eL:t>2.95?1:t>1.7&&t<1.84?1:0,eR:t>1.7&&t<1.84?1:0,mh:1.05+.25*th,mw:1.1,wide:1.05,ev:[[1.72,{sq:3.4,sus:-1.2}],[2.98,{sq:-1.4}]]}}
+  /* too fast: another rider comes racing, Bao shows him the sign and he slows down */
+  ride_slow(t){
+    const up=E.s(cl((t-.45)/.24)),o=this.other,x=K(t,[[0,-10],[.95,-2.7,'l'],[2.0,.95,'o'],[4.6,2.0,'l']]),br=t>.95&&t<1.8;
+    o.position.set(x,0,-1.5);o.rotation.y=1.36;o.children[0].rotation.x=K(t,[[.9,0],[1.2,.05,'s'],[1.9,.04,'s'],[2.15,0,'back']]);
+    return{x:-.95,z:.75,yaw:.7,by:-.62+.12*Math.sin(cl((t-.9)/1)*PI),L:[up,[-1.28,1.62+.05*Math.sin(t*9)*(t>.7&&t<1.9),.72]],sign:up>.02,mh:t>.6&&t<1.9?1.45:1.15,mw:t>.6&&t<1.9?.95:1.12,eL:t>2.5?1:0,eR:t>2.5?1:0,nod:t>2.3&&t<2.9?.16*Math.sin((t-2.3)/.6*PI):0,puffAt:br?[x-1.2,.1,-1.5]:0,wide:t<1.6?1.14:1.04}}
+  /* too much on the scooter: the tower wobbles, he takes it down until only a small box is left */
+  ride_load(t){
+    const n=[1.45,1.75,2.05],B=this.boxes,wob=(t<1.4?.06:.02)*Math.sin(t*6.5)*(t<2.4),dn=[[.05,.29,-2.5],[.05,.82,-2.5],[.75,.24,-2.7]];
+    B.forEach((b,i)=>{const base=b.userData.y,q=i?E.s(cl((t-n[3-i])/.42)):0,to=dn[3-i];if(i&&q>0){b.position.set(mix(wob*(base-1.1),to[0],q),mix(base,to[1],q)+.7*Math.sin(PI*q),mix(-1.42,to[2],q));b.rotation.set(0,0,wob*(1-q))}else{b.position.set(-wob*(base-1.1)*1.0,base,-1.42);b.rotation.set(0,0,wob)}});
+    const no=t>.55&&t<1.35?Math.sin((t-.55)*15)*.22*Math.sin((t-.55)/.8*PI):0,th=E.s(cl((t-2.75)/.22));
+    return{x:.75,yaw:1.16,by:-.98+no,sway:-wob*.5,L:[th,[-1.32,1.28,.75]],th:th>.6?0:null,eL:t>2.75?1:0,eR:0,mh:t<1.4?.7:1.05+.25*th,mw:t<1.4?.7:1.1,wide:t<1.4?1.16:1.04,lean:t<1.4?-.05:0,ev:[[1.5,{sus:1.3}],[1.8,{sus:1.3}],[2.1,{sus:1.3}],[2.78,{sq:-1.4}]]}}
+  /* traffic light with its line, the sign, the boxes and a thumb */
+  buildRules(add){
+    const D=phys('#23282e',{roughness:.5,clearcoat:.4}),P=phys('#c9d1d7',{metalness:.6,roughness:.35}),G=this.lightG=new Group();this.scene.add(G);G.position.set(1.95,0,-1.1);const pole=add(G,new CylinderGeometry(.05,.05,3.1,20),P);pole.position.y=1.55;const box=add(G,new CapsuleGeometry(.3,.92,10,28),D);box.position.set(0,2.95,.02);box.scale.z=.62;
+    this.lamps=['#ff2a1c','#ffc21a','#22d35e'].map((c,i)=>{const m=phys(c,{roughness:.2,clearcoat:1,emissive:new Color(c),emissiveIntensity:.03});const q=add(G,new SphereGeometry(.17,28,20),m,false);q.position.set(0,3.36-.41*i,.17);q.scale.z=.45;m.color.multiplyScalar(.2);const v=add(G,new CylinderGeometry(.2,.2,.16,28,1,true,PI/2,PI),D);v.rotation.x=PI/2;v.rotation.y=0;v.position.set(0,3.37-.41*i,.24);v.material.side=DoubleSide;return m});
+    const ln=new Mesh(new PlaneGeometry(.2,3),new MeshBasicMaterial({color:'#ffffff'}));ln.rotation.x=-PI/2;ln.position.set(-.82,.004,1.0);G.add(ln);const le=new Mesh(new PlaneGeometry(.26,3.06),new MeshBasicMaterial({color:'#b9c4cb'}));le.rotation.x=-PI/2;le.position.set(-.82,.002,1.0);G.add(le);
+    const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#e5180f';x.beginPath();x.arc(128,128,126,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(128,128,98,0,7);x.fill();x.fillStyle='#14181c';x.font='900 62px Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('SLOW',128,132);const tx=new CanvasTexture(c);tx.colorSpace=SRGBColorSpace;
+    const S=this.sign=new Group();this.turn.add(S);const st=add(S,new CylinderGeometry(.03,.03,.5,14),P);st.position.y=.2;const ds=add(S,new CylinderGeometry(.48,.48,.05,48),phys('#e5180f',{roughness:.3}));ds.rotation.x=PI/2;ds.position.y=.86;const fc=new Mesh(new PlaneGeometry(.95,.95),new MeshStandardMaterial({map:tx,transparent:true,roughness:.4}));fc.position.set(0,.86,.032);S.add(fc);
+    const card=phys('#d9a066',{roughness:.8}),tape=phys('#f3e2c0',{roughness:.6});let y=1.2;this.boxes=[[.62,.34],[.78,.56],[.7,.52],[.6,.46]].map(([w,h])=>{const b=new Group();this.chas.add(b);add(b,new BoxGeometry(w,h,w*.86),card);add(b,new BoxGeometry(.12,h+.012,w*.86+.012),tape);b.userData.y=y+h/2;y+=h+.012;return b});
+    this.thumb=add(this.turn,new CapsuleGeometry(.07,.16,10,20),this.bunMat);this.props()}
+  props(){const v=this.v;this.lightG.visible=v=='light';if(this.other)this.other.visible=v=='slow';this.boxes.forEach(b=>b.visible=v=='load')}
+  /* the fast rider: a copy of Bao and his scooter in other colours. It shares the shapes, so it costs almost nothing */
+  makeOther(){const o=this.other=new Group(),q=this.tilt.clone(true),mt=new Map(),sw=[['#ffc814','#2f7df6'],['#35b002','#ff7a1a'],['#2c8f04','#d95f00'],['#f0382f','#7c4dff']].map(([a,b])=>[new Color(a).getHexString(),b]),out=[];
+    q.traverse(m=>{if(m.userData.drop)out.push(m);if(!m.isMesh)return;if(m.geometry===this.arms[0].g||m.geometry===this.arms[1].g)m.geometry=m.geometry.clone();m.frustumCulled=true;const h=m.material.color&&m.material.color.getHexString(),k=sw.find(e=>e[0]===h);if(k){if(!mt.has(m.material))mt.set(m.material,phys(k[1],{roughness:m.material.roughness,clearcoat:m.material.clearcoat||0}));m.material=mt.get(m.material)}});
+    out.forEach(m=>m.parent&&m.parent.remove(m));o.add(q);this.scene.add(o);o.visible=false}
   cloth(dt){const a=this.anchor.getWorldPosition(V()),B=this.body.getWorldPosition(V()),s=SC;
     this.tails.forEach((r,k)=>{const seg=r.seg*s;for(let i=1;i<r.n;i++){const p=r.p[i],q=r.q[i],v=p.clone().sub(q).multiplyScalar(.972);if(v.length()>.3)v.setLength(.3);q.copy(p);p.add(v);p.y-=5.4*dt*dt;p.y+=Math.sin(this.t*23+i*1.1+k)*cl(v.length()*22)*.0022;p.x-=(.5+.3*k)*dt*dt}
       r.p[0].copy(a);for(let it=0;it<9;it++){for(let i=1;i<r.n;i++){const d=r.p[i].clone().sub(r.p[i-1]),l=d.length()||1e-6,e=(l-seg)/l;if(i==1)r.p[i].addScaledVector(d,-e);else{r.p[i].addScaledVector(d,-e*.5);r.p[i-1].addScaledVector(d,e*.5)}}
@@ -279,13 +295,14 @@ let one=null;
 /* get him ready in small pieces with pauses between them, so that taps on the page always work. `free()` says when a piece may run */
 const parts=function*(b){
   b.lights();yield;b.size(320,350);yield;b.build();yield;b.hairNow();yield;
-  b.warming=true;b.reset('brake');b.cv.width=b.cv.height=64;yield;
+  b.warming=true;b.reset('light');b.cv.width=b.cv.height=64;yield;
   const seen=new Set(),A=[];b.scene.traverse(o=>{if(o.isMesh&&!seen.has(o.material)){seen.add(o.material);A.push(o)}});
-  for(const o of A){try{b.r.compile(o,b.cam,b.scene)}catch(e){}yield}
-  /* first drawing: a few objects more each time */
-  const M=[];b.scene.traverse(o=>{if(o.isMesh)M.push(o)});const vis=M.map(o=>o.visible);M.forEach(o=>{o.visible=false});
-  for(let k=0;k<M.length;k+=9){for(let q=k;q<Math.min(M.length,k+9);q++)M[q].visible=vis[q];b.draw();yield}
-  for(const v of['wheelie','jump']){b.reset(v);b.draw();yield}
+  for(const o of A){try{b.r.compile(o,b.cam,b.scene)}catch(e){}yield 1}
+  /* first drawing: two objects more each time, also those that are hidden in this scene */
+  const W=[],M=[];b.scene.traverse(o=>{W.push([o,o.visible]);if(o.isMesh){M.push(o);o.visible=false}else o.visible=true});
+  for(let k=0;k<M.length;k+=2){for(const o of[M[k],M[k+1]])if(o)o.visible=true;b.draw();for(const o of[M[k],M[k+1]])if(o)o.visible=false;yield}
+  W.forEach(([o,v])=>{o.visible=v});b.draw();yield;
+  for(const v of['helmet','slow','load']){b.reset(v);b.draw();yield}
   b.warming=false;b.w=0};
 let job=null;
 export function prep(free){if(one)return Promise.resolve(one);if(job)return job;

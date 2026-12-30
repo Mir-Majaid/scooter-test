@@ -9,8 +9,8 @@ window.BaoFilm = o => {
   const pop = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2);
   const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const T = exam ? { sign: [6.9, 9.3], pts: 11.2, ptsEnd: 19.6, kind: [21, 37, 49.7], q: [25, 28.4, 31.8, 35.2], zoom: 38.6, vid: 39.8, stop: 43.8, pick: 46, out: 47.6, sit: 52.4, ring: 55.4, sum: 57.8, office: 63, end: 68 }
-    : { way: [2.500, 3.100, 3.700], phone: 5.2, away: 49.8, jump: 50.4, home: 53, end: 58.5 };
-  const RATE = 1.15;
+    : { way: [2.500, 3.100, 3.700], phone: 5.2, away: 49.8, home: 53, end: 58.5 };
+  let fast = !!o.fast, RATE = 1.15 * (fast ? 1.5 : 1);   /* the 1.5x button in the bar */
   const COL = ['#46a302', '#1489cf', '#e07f00'], DOT = ['#7be02a', '#4cc4ff', '#ffb84d'], KIND = [[n.q, 'Signs, rules', 'and safety'], [n.haz, 'Hazard', 'real videos'], [n.sit, 'Situation', 'pictures']];
   /* the app film: from which second, which screen, how it comes in, where the finger taps and when, the part to look at (x, y, zoom),
      and the note on the screen: text, y of its middle, x it points at, 1 = points down */
@@ -38,9 +38,9 @@ window.BaoFilm = o => {
   host.classList.toggle('app', !exam);
   host.innerHTML = `<canvas></canvas><div class="fshade"></div><p class="fcap" aria-live="polite"></p>
    <button class="fx" data-f="close" aria-label="Close the film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-   <div class="fbar"><button data-f="play" aria-label="Pause"></button><input type="range" min="${T0}" max="${T.end}" step="0.05" value="${T0}" aria-label="Position in the film"><button data-f="snd" aria-label="Sound"></button></div>
+   <div class="fbar"><button data-f="play" aria-label="Pause"></button><input type="range" min="${T0}" max="${T.end}" step="0.05" value="${T0}" aria-label="Position in the film"><button class="fsp" data-f="speed" aria-label="Play 1.5 times as fast">1.5×</button><button data-f="snd" aria-label="Sound"></button></div>
    <div class="fend">${exam ? '<button class="go" data-f="next">See how the app works</button>' : '<button class="go" data-f="start">Start learning</button>'}<button class="fagain" data-f="again">Watch again</button></div>`;
-  const cv = host.querySelector('canvas'), c = cv.getContext('2d'), cap = host.querySelector('.fcap'), rng = host.querySelector('input'), bPlay = host.querySelector('[data-f=play]'), bSnd = host.querySelector('[data-f=snd]');
+  const cv = host.querySelector('canvas'), c = cv.getContext('2d'), cap = host.querySelector('.fcap'), rng = host.querySelector('input'), bPlay = host.querySelector('[data-f=play]'), bSnd = host.querySelector('[data-f=snd]'), bSp = host.querySelector('[data-f=speed]');
   const I = { play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.800a1 1 0 0 0 1.500.900l12-7.400a1 1 0 0 0 0-1.800l-12-7.400A1 1 0 0 0 7 4.600z"/></svg>', pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.500" height="16" rx="1.500"/><rect x="13.500" y="4" width="4.500" height="16" rx="1.500"/></svg>',
     on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg>', off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M16 9.500l5 5M21 9.500l-5 5"/></svg>' };
   let U = 1, vw = 390, vh = 760, cx = 195, gy = 500, bx = 150, sat = 0, F, B, dpr = 1, dead = false;
@@ -59,7 +59,7 @@ window.BaoFilm = o => {
   /* ---------- pictures ---------- */
   const P = {}, wait = [];
   const load = (k, src) => { if (!src) return; const im = new Image(); wait.push(new Promise(r => { im.onload = () => { P[k] = im; r(); }; im.onerror = r; })); im.src = src; };
-  for (const k of exam ? ['ride', 'hi'] : ['ride', 'go', 'cup']) load(k, `bao-${k}.webp`);
+  for (const k of exam ? ['ride', 'hi'] : ['ride', 'cup']) load(k, `baov-${k}.webp`);
   if (exam) { load('q', 'st/2001.webp'); o.qs.forEach((q, i) => q.pic && load('c' + i, q.pic)); load('poster', 'hv/4244.webp'); pics.forEach((s, i) => load('s' + i, s)); } else SC.forEach(s => load(s[1], `film/${s[1]}.webp`));
   const vid = document.createElement('video'); vid.muted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); if (exam) { vid.preload = 'auto'; vid.src = 'hv/4244.mp4'; try { vid.load(); } catch (e) {} }
 
@@ -181,9 +181,9 @@ window.BaoFilm = o => {
   }
   /* the picture on the frame: the real video, or its first picture while it loads */
   const shot = (x, y, w, h) => { const im = vid.readyState >= 2 && vid.videoWidth ? vid : P.poster; c.fillStyle = '#10231e'; c.fillRect(x, y, w, h); if (im) try { cover(im, x, y, w, h); } catch (e) {} };
-  const zoomK = t => S(t, T.zoom + .1, T.zoom + 1.7) * (1 - S(t, T.out + .1, T.out + 1.500));   /* 0 = on the street, 1 = through the goggles */
+  const zoomK = t => S(t, T.zoom + .1, T.zoom + 1.7) * (1 - S(t, T.out + .1, T.out + 1.500));   /* 0 = on the street, 1 = through his shield */
   function video(t, eye) {
-    /* into the goggles: the round glass grows until we look through it, then it becomes a frame with the whole video */
+    /* through the face shield: a round glass grows until we look through it, then it becomes a frame with the whole video */
     const z = zoomK(t), f = S(t, T.zoom + 1.9, T.zoom + 2.7) * (1 - S(t, T.out - .3, T.out + .4)), r = calm ? z * vh : 11 * Math.pow(vh * .75 / 11, z), X0 = mix(eye.x, cx, z), Y0 = mix(eye.y, F.y + F.h / 2, z), gone = 1 - S(t, T.out - .5, T.out - .1);
     c.save(); if (f < 1) { c.beginPath(); c.arc(X0, Y0, r, 0, 7); c.clip(); }
     c.fillStyle = '#0c1f1a'; c.fillRect(0, 0, vw, vh); c.globalAlpha = .28; shot(-20, -20, vw + 40, vh + 40); c.globalAlpha = 1; c.fillStyle = `rgba(8,26,21,${.35 + .4 * f})`; c.fillRect(0, 0, vw, vh);
@@ -218,7 +218,7 @@ window.BaoFilm = o => {
   function part3(t) {
     const X = street(t, S(t, 46, 51) * .9);
     office(X(OW));
-    if (t < T.jump) rider(t); else if (t < T.home - .5) { const k = lin(t, T.jump, T.home - .6), y = gy + 34 - 4 * k * (1 - k) * 150; bao('go', bx, y, 172, mix(-.12, .2, k)); } else { const k = t - T.home + .5; bao('cup', cx, gy + 40 - Math.abs(Math.sin(k * 4.200)) * 26 * Math.max(.25, 1 - k / 4), 176); }
+    if (t < T.home - .5) rider(t); else { const k = t - T.home + .5; bao('cup', cx, gy + 40 - Math.abs(Math.sin(k * 4.200)) * 26 * Math.max(.25, 1 - k / 4), 176); }
     front(t, .9 * S(t, 46, 51));
     /* fireworks */ [[.9, .24, .17], [1.500, .78, .13], [2, .5, .1], [2.800, .16, .13], [3.200, .84, .2], [4, .42, .16]].forEach(([a, x, y], q) => { const k = (t - T.home - a) / 1.500; if (k <= 0 || k >= 1) return; const e = 1 - Math.pow(1 - k, 3), col = ['#ffd43b', '#ff7eb6', '#7be0ff'][q % 3]; for (let i = 0; i < 30; i++) { const an = i / 30 * 6.283, rr2 = (i % 2 ? 92 : 58) * e; c.globalAlpha = 1 - k; disc(vw * x + Math.cos(an) * rr2, vh * y + Math.sin(an) * rr2 + 26 * k * k, 3.300 * (1 - k * .5), col); } c.globalAlpha = 1; });
 bigWords(t, T.home + .5, 'You are ready');
@@ -227,7 +227,7 @@ bigWords(t, T.home + .5, 'You are ready');
   function draw(t) {
     c.setTransform(U * dpr, 0, 0, U * dpr, 0, 0);
     if (exam) {
-      const ex = bx - 5.700, ey = gy + 34 - 122.300, k = zoomK(t);
+      const ex = bx - 21.500, ey = gy + 34 - 94, k = zoomK(t);
       if (k < .995) { c.save(); if (k > 0 && !calm) { const z = Math.pow(11, k); c.translate(mix(ex, cx, k), mix(ey, F.y + F.h / 2, k)); c.scale(z, z); c.translate(-ex, -ey); } part1(t); c.restore(); }
       if (k > 0) video(t, { x: ex, y: ey });
       title(t, 1.2, 5, ['The written', 'test']); points(t); cards(t); situation(t); head(t, 61.700, T.office + .8, 'You take the test here', gy - 300, 25); bigWords(t, T.office + .9, 'Good luck!'); dots(t); together(t);
@@ -256,7 +256,7 @@ bigWords(t, T.home + .5, 'You are ready');
     if (!exam) return; const want = 2.900 + (t - T.vid) * 1.12, live = t >= T.vid - 1 && t < T.stop;
     if (live && run) { if (vid.paused) { try { vid.currentTime = Math.max(0, want); vid.playbackRate = 1.12 * RATE; } catch (e) {} const r = vid.play(); r && r.catch(() => {}); } } else { if (!vid.paused) vid.pause(); if (t >= T.stop && t < T.out + 2 && Math.abs(vid.currentTime - 7.400) > .5 && vid.readyState > 0 && !vid.seeking) try { vid.currentTime = 7.400; } catch (e) {} }
   }
-  const ui = () => { bPlay.innerHTML = run ? I.pause : I.play; bPlay.setAttribute('aria-label', run ? 'Pause' : 'Play'); bSnd.innerHTML = on ? I.on : I.off; bSnd.setAttribute('aria-pressed', on); host.classList.toggle('paused', !run && !ended); host.classList.toggle('ended', ended); };
+  const ui = () => { bPlay.innerHTML = run ? I.pause : I.play; bPlay.setAttribute('aria-label', run ? 'Pause' : 'Play'); bSnd.innerHTML = on ? I.on : I.off; bSnd.setAttribute('aria-pressed', on); bSp.setAttribute('aria-pressed', fast); host.classList.toggle('paused', !run && !ended); host.classList.toggle('ended', ended); };
   function show() { draw(t); caption(); rng.value = t; rng.style.setProperty('--p', (t - T0) / (T.end - T0) * 100 + '%'); }
   function loop(now) { if (dead) return; raf = requestAnimationFrame(loop); if (!run) return; const dt = Math.min(.08, (now - last) / 1000); last = now; const p = t; t = Math.min(T.end, t + dt * RATE);
     film(); show();
@@ -266,7 +266,7 @@ bigWords(t, T.home + .5, 'You are ready');
   function stop() { run = false; film(); if (engG) engG.gain.setTargetAtTime(0, A.currentTime, .05); ui(); }
   function seek(x) { t = clamp(+x, T0, T.end); ended = false; nb = Math.ceil(t / (exam ? BEAT : .4)); if (!vid.paused) vid.pause(); film(); show(); ui(); }
   let held = false; rng.addEventListener('pointerdown', () => { held = run; stop(); }); rng.addEventListener('input', () => seek(rng.value)); rng.addEventListener('change', () => { if (held) start(); held = false; }); vid.addEventListener('seeked', () => { if (!run && !dead) draw(t); });
-  host.addEventListener('click', e => { const b = e.target.closest('[data-f]'), f = b ? b.dataset.f : e.target === cv ? 'play' : ''; e.stopPropagation(); if (f == 'close' || f == 'start' || f == 'next') onClose(f); else if (f == 'again') { seek(T0); start(); } else if (f == 'play') run ? stop() : start(); else if (f == 'snd') { on = !on; if (out) out.gain.setTargetAtTime(on ? .5 : 0, A.currentTime, .03); nb = Math.ceil(t / (exam ? BEAT : .4)); onSound && onSound(on); ui(); } });
+  host.addEventListener('click', e => { const b = e.target.closest('[data-f]'), f = b ? b.dataset.f : e.target === cv ? 'play' : ''; e.stopPropagation(); if (f == 'close' || f == 'start' || f == 'next') onClose(f); else if (f == 'again') { seek(T0); start(); } else if (f == 'play') run ? stop() : start(); else if (f == 'speed') { fast = !fast; RATE = 1.15 * (fast ? 1.5 : 1); try { vid.playbackRate = 1.12 * RATE; } catch (e) {} o.onFast && o.onFast(fast); ui(); } else if (f == 'snd') { on = !on; if (out) out.gain.setTargetAtTime(on ? .5 : 0, A.currentTime, .03); nb = Math.ceil(t / (exam ? BEAT : .4)); onSound && onSound(on); ui(); } });
   const key = e => { if (e.key == ' ' && e.target.tagName != 'BUTTON') { e.preventDefault(); run ? stop() : start(); } else if ((e.key == 'ArrowRight' || e.key == 'ArrowLeft') && e.target !== rng) { e.preventDefault(); seek(t + (e.key == 'ArrowRight' ? 5 : -5)); } };
   const hid = () => { if (document.visibilityState == 'hidden' && run) stop(); }, rs = () => { size(); draw(t); };
   document.addEventListener('keydown', key); document.addEventListener('visibilitychange', hid); addEventListener('resize', rs);
