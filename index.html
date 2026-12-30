@@ -405,6 +405,9 @@ img{-webkit-touch-callout:none}
 .go.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
 .go.ghost:active{background:var(--soft)}
 .fb.ok .go{box-shadow:0 4px 0 var(--gD)}
+.go.auto{position:relative;overflow:hidden;isolation:isolate}
+.go.auto::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.17);transform-origin:0 50%;animation:autof var(--auto,2s) linear both}
+@keyframes autof{from{transform:scaleX(0)}to{transform:none}}
 .fb.bad .go{background:#e5484d;box-shadow:0 4px 0 #b9343a}
 .fb .go:active{box-shadow:none}
 .b3i{display:block;width:auto;-webkit-user-drag:none;pointer-events:auto}
@@ -996,7 +999,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b99';
+const BUILD='b100';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1404,7 +1407,7 @@ function menuHTML(){
   <div class="mg">${row(MI.exam,'About the exam','',`<em>1 min</em>${IC.next}`,'data-act="film" data-v="exam"')}${row(MI.film,'How the app works','',`<em>1 min</em>${IC.next}`,'data-act="film" data-v="app"')}</div>
   <div class="mg mg2">${row(MI.goal,'Daily goal','',`<em>${dayDone()?'Done today':`${Math.min(units(),g)} of ${g} today`}</em>${IC.next}`,'data-act="goal"')}
   ${row(MI.snd,'Sound','',sw(SNDON),`role="switch" aria-checked="${SNDON}" data-act="set" data-v="snd"`)}
-  <div class="mr mchk">${MI.chk}<span><b>When I tap an answer</b></span><div class="mth3" role="radiogroup" aria-label="When I tap an answer">${[[0,'Check first'],[1,'Show result']].map(([v,l])=>`<button class="${+TAP1==v?'on':''}" role="radio" aria-checked="${+TAP1==v}" data-act="tapm" data-v="${v}">${l}</button>`).join('')}</div></div></div>
+  <div class="mr mchk">${MI.chk}<span><b>When I tap an answer</b>${TAP1?'<small>After a right answer, the next question comes by itself.</small>':''}</span><div class="mth3" role="radiogroup" aria-label="When I tap an answer">${[[0,'Check first'],[1,'Show result']].map(([v,l])=>`<button class="${+TAP1==v?'on':''}" role="radio" aria-checked="${+TAP1==v}" data-act="tapm" data-v="${v}">${l}</button>`).join('')}</div></div></div>
   <div style="flex:1"></div>
   <div class="mg">${row(IC.share,'Share the app','',IC.next,'data-act="share"')}${isAdmin()?row(MI.ppl,'Who uses the app','',IC.next,'data-act="admin"'):''}</div>
   ${me}</aside>`}
@@ -1691,12 +1694,18 @@ function check(){
   const f=$('#ses .foot');f?f.outerHTML=fbHTML(q):$('#ses .ses').insertAdjacentHTML('beforeend',fbHTML(q));
   setBar(sbar(),barCls()+(ok?'up':'bad'));const bk=$('#ses .x[data-act=qback]');if(bk)bk.disabled=false;const bl=$('.bulb');if(!ok&&bl&&AIDOPEN==null)bl.classList.add('hint');
   /* saving, sound and vibration come after the picture and can never stop it */
-  [()=>was==null&&record(q[0],ok),()=>{if(ok&&X.queue.length==1)stepWork();keepPlace();save()},()=>play(ok?okSnd(X.combo):'bad'),()=>hap(ok?'':'bad'),seeAnswer].forEach(f=>{try{f()}catch(e){}})}
+  [()=>was==null&&record(q[0],ok),()=>{if(ok&&X.queue.length==1)stepWork();keepPlace();save()},()=>play(ok?okSnd(X.combo):'bad'),()=>hap(ok?'':'bad'),seeAnswer,()=>ok&&TAP1&&autoNext()].forEach(f=>{try{f()}catch(e){}})}
+/* "Show result": after a right answer the next question comes by itself. Continue fills up meanwhile; a touch anywhere else, a key or leaving the app stops it */
+const AUTO=2000;let ATM=0;
+function autoStop(){if(!ATM)return;clearTimeout(ATM);ATM=0;const b=$('#ses .go.auto');b&&b.classList.remove('auto')}
+function autoNext(){autoStop();const b=$('#ses .fb.ok .go'),me=X,k=X.hist.length;if(!b)return;b.style.setProperty('--auto',AUTO+'ms');b.classList.add('auto');
+  ATM=setTimeout(()=>{const go=ATM&&X===me&&X.fb=='ok'&&X.back==null&&!X.end&&X.hist.length===k&&!document.hidden&&!$('.mkc,.zoom')&&!MN.open&&!FM;autoStop();if(go)cont()},AUTO)}
+['pointerdown','keydown','wheel'].forEach(n=>document.addEventListener(n,autoStop,{capture:true,passive:true}));document.addEventListener('visibilitychange',()=>{if(document.hidden)autoStop()});
 /* scroll so that the right answer (and the wrong one that was chosen, if there is room) can be read */
 function seeAnswer(){const s=$('#ses .sbody'),o=$('#ses .opt.ok');if(!s||!o)return;const r0=s.getBoundingClientRect(),vw=$('#ses .sbody .vw'),r={top:r0.top+(vw?vw.offsetHeight+4:0),bottom:r0.bottom},a=o.getBoundingClientRect(),w=$('#ses .opt.bad'),b=w&&w.getBoundingClientRect(),room=r.bottom-r.top-56;
   let t=a.top,e=a.bottom;if(b&&Math.max(e,b.bottom)-Math.min(t,b.top)<=room){t=Math.min(t,b.top);e=Math.max(e,b.bottom)}
   let d=0;if(e>r.bottom-46)d=e-r.bottom+46;if(t-d<r.top+6)d=t-r.top-6;if(Math.abs(d)>1)s.scrollBy({top:d,behavior:calm()?'auto':'smooth'})}
-function cont(){
+function cont(){autoStop();
   if(!X||!X.fb||X.end||Date.now()<X.hold)return;const qi=X.queue.shift();if(X.fb=='bad')X.queue.push(qi);X.sel=null;X.fb=null;X.hold=Date.now()+(TAP1?250:0);
   if(!X.queue.length)return finish();
   if(!X.fixShown&&X.first[X.queue[0]]!=null){X.fixShown=true;X.cheer=null;return showFix()}
