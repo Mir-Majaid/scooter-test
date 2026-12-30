@@ -938,7 +938,7 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 .mkc-b:not(:has(.go1)) .no1[data-act=shx]{display:block;width:100%;min-height:50px;margin:10px 0 2px;border-radius:16px;background:light-dark(#e4eaec,#2f5449);color:var(--ink);font-size:17px;font-weight:900}
 .mkc-b:not(:has(.go1)) .no1[data-act=shx]:active{background:light-dark(#d5dde0,#3a6558)}
 @media(prefers-reduced-motion:reduce){.lkb.gone{display:none}}
-.mkc-b.gsh:not(:has(.go1))>.no1[data-act=shx]{box-shadow:0 0 0 14px light-dark(#fff,#1a352e)}
+.mkc-b.gsh:not(:has(.go1))>.no1[data-act=shx]{margin:16px 0 0;min-height:68px;padding:0;border-bottom:18px solid light-dark(#fff,#1a352e);border-radius:16px/16px 16px 34px 34px;background-clip:padding-box;box-shadow:0 0 0 12px light-dark(#fff,#1a352e)}
 @media(max-width:374px){[data-act=film] em{display:none}}
 .drawer,.mkc-b{overscroll-behavior:contain}
 /* streak calendar */
@@ -963,7 +963,7 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 .call .m u{background:none;border:2px solid light-dark(#e58a8a,#a85454)}
 /* long boxes: Close is always in sight */
 .mkc-b.gsh{padding-bottom:0}
-.mkc-b.gsh>.no1{position:sticky;bottom:0;flex:none;z-index:1;margin-top:4px;padding-bottom:4px;min-height:52px;background:light-dark(#fff,#1a352e)}
+.mkc-b.gsh>.no1{position:sticky;bottom:0;flex:none;z-index:1;margin-top:4px;padding:0 0 8px;min-height:58px;background:light-dark(#fff,#1a352e)}
 /* the back button stays under the top bar when you scroll */
 .lbar{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:4;margin:-16px -16px 4px;padding:4px 16px 2px;background:light-dark(rgba(255,255,255,.93),rgba(15,36,32,.93));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .lp .lbar{margin-bottom:34px}
@@ -1013,7 +1013,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b102';
+const BUILD='b103';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
