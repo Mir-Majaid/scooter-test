@@ -914,6 +914,38 @@ html.lock #app,html.lock .tabs,html.lock .top{visibility:hidden;transition:visib
 /* the shine on the orange bar runs twice and rests: endless, it would redraw the bar all the time while you read */
 .pbar.hot i::before{animation-iteration-count:2;animation-fill-mode:both}
 .stat.r small{font-size:14px;font-weight:800;margin-left:-1px}
+/* menu or box open: the page behind it stays still */
+html:has(#drw>*),html:has(>body>.mkc){overflow:hidden}
+.drawer,.mkc-b{overscroll-behavior:contain}
+/* streak calendar */
+.cal{margin:12px 0 0;padding:8px 10px 10px;border-radius:20px;background:light-dark(#f5f7f8,#14291f)}
+.calh{display:flex;align-items:center;justify-content:space-between}
+.calh b{font-size:16px;font-weight:900}
+.calh button{width:44px;height:40px;display:grid;place-items:center;border:0;background:none;color:var(--ink);cursor:pointer}
+.calh button svg{width:20px;height:20px}
+.calh button:disabled{opacity:.22}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);row-gap:3px;justify-items:center}
+.calg em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--mute);padding-bottom:3px}
+.calg span{position:relative;width:100%;height:32px;display:grid;place-items:center;isolation:isolate}
+.calg span b{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:14px;font-weight:800;color:var(--mute)}
+.calg .y b{background:#ff9600;color:#2b1600}
+.calg .n::before{content:"";position:absolute;z-index:-1;left:50%;top:3px;width:100%;height:26px;background:light-dark(#ffdca8,#6b4308)}
+.calg .m b{border:2px solid light-dark(#e58a8a,#a85454);color:light-dark(#b83232,#ff9d9d)}
+.calg .t b{box-shadow:0 0 0 2px var(--ink)}
+.calg .t:not(.y) b{color:var(--ink)}
+.call{display:flex;justify-content:center;gap:18px;margin-top:8px;font-size:13px;font-weight:800;color:var(--ink)}
+.call span{display:flex;align-items:center;gap:6px}
+.call u{width:13px;height:13px;border-radius:50%;background:#ff9600}
+.call .m u{background:none;border:2px solid light-dark(#e58a8a,#a85454)}
+/* long boxes: Close is always in sight */
+.mkc-b.gsh{padding-bottom:0}
+.mkc-b.gsh>.no1{position:sticky;bottom:0;flex:none;z-index:1;margin-top:4px;padding-bottom:4px;min-height:52px;background:light-dark(#fff,#1a352e)}
+/* the back button stays under the top bar when you scroll */
+.lbar{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:4;margin:-16px -16px 4px;padding:4px 16px 2px;background:light-dark(rgba(255,255,255,.93),rgba(15,36,32,.93));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.lp .lbar{margin-bottom:34px}
+.lbar .lback{margin:0 0 0 -4px;color:var(--ink)}
+@media(min-width:410px){.lp .lbar{margin-bottom:48px}}
+@media(max-width:360px){.lp .lbar{margin-bottom:10px}}
 </style>
 </head>
 <body>
@@ -953,7 +985,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b93';
+const BUILD='b95';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1258,7 +1290,13 @@ function toast(m,undo){let d=$('.toast');if(!d){d=document.createElement('div');
 const noToast=()=>{const d=$('.toast');d&&d.remove()};
 function closeSheet(){const c=$('.mkc');if(c)c.remove()}
 /* sheet from the bottom; html may start with a Bao picture that stands on its edge */
-function sheet(html,cls){closeSheet();noToast();const d=document.createElement('div');d.className='mkc';d.dataset.act='shx';d.innerHTML=`<div class="mkc-b ${cls||''}" role="dialog" aria-modal="true" data-act="mkbox">${html}</div>`;document.body.appendChild(d);const f=d.querySelector('.go1');f&&f.focus({preventScroll:true,focusVisible:false});guard();return d}
+/* menu or box open: the page behind it stays still. Only a list inside it that is longer than the screen may move, and it stops at its ends */
+function holdPage(el){let y=0,box=null;
+  el.addEventListener('touchstart',e=>{y=e.touches[0].clientY;box=null;for(let n=e.target;n&&n!==el.parentNode&&n.nodeType==1;n=n.parentNode)if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)){box=n;break}},{passive:true});
+  el.addEventListener('touchmove',e=>{if(!e.cancelable||e.touches.length>1)return;const n=e.touches[0].clientY,d=n-y;y=n;
+    if(!box||(d>0&&box.scrollTop<=0)||(d<0&&box.scrollTop+box.clientHeight>=box.scrollHeight-1))e.preventDefault()},{passive:false})}
+holdPage($('#drw'));
+function sheet(html,cls){closeSheet();noToast();const d=document.createElement('div');d.className='mkc';d.dataset.act='shx';d.innerHTML=`<div class="mkc-b ${cls||''}" role="dialog" aria-modal="true" data-act="mkbox">${html}</div>`;document.body.appendChild(d);holdPage(d);const f=d.querySelector('.go1');f&&f.focus({preventScroll:true,focusVisible:false});guard();return d}
 function zoom(src){const d=document.createElement('div');d.className='zoom';d.dataset.act='unzoom';d.innerHTML=`<img src="${src}" class="${ph(src)?'ph':''}" alt="Picture, large"><p>Tap to close</p>`;document.body.appendChild(d);guard()}
 
 /* Bao gives a giggle when tapped */
@@ -1298,10 +1336,19 @@ const goalNow=()=>dayDone()?'done today':goalN()==1?'not done today':`${Math.min
 /* "ready" comes from the mock tests: 3 passes in a row */
 const RDY=3,mockRow=()=>{const m=B().mock;let k=0;while(k<m.length&&m[m.length-1-k].s>=need(m[m.length-1-k].n))k++;return k};
 const readyCard=()=>{const R=readyOn(goalN());return `<div class="rdc">${R.left?`<small>Ready for the test</small><b>${R.d}</b><span>${nd(R.n,'study day')} left</span>`:mockRow()>=RDY?`<small>All lessons done</small><b>You are ready!</b><span>You passed your last ${RDY} mock tests.</span>`:`<small>All lessons done. Last step:</small><b>${RDY} mock tests</b><span>Pass ${RDY} in a row and you are ready. ${mockRow()?`Now: ${mockRow()} of ${RDY}.`:''}</span>`}</div>`};
+/* the month in the streak box: orange = studied, empty red ring = missed (only after the first study day), dark ring = today */
+let CALM=0;
+function calHTML(){const t=new Date(),a=new Date(t.getFullYear(),t.getMonth()+CALM,1),y=a.getFullYear(),m=a.getMonth(),n=new Date(y,m+1,0).getDate(),s=new Set(ST.days),D=[...s].sort(),st=D[0]||today(),T=today();let Y=0,M=0,h='';
+  for(let i=0;i<a.getDay();i++)h+='<i></i>';
+  for(let i=1;i<=n;i++){const k=ds(new Date(y,m,i)),y1=s.has(k),ms=!y1&&k>st&&k<T,nx=y1&&i<n&&(a.getDay()+i)%7&&s.has(ds(new Date(y,m,i+1)));y1&&Y++;ms&&M++;
+    h+=`<span class="${y1?'y':ms?'m':''} ${nx?'n':''} ${k===T?'t':''}" role="img" aria-label="${i} ${MON[m]}${y1?', studied':ms?', missed':k===T?', today':''}"><b>${i}</b></span>`}
+  return `<div class="cal"><div class="calh"><button data-act="calm" data-v="-1" aria-label="Month before" ${ds(a)<=st?'disabled':''}>${IC.back}</button><b>${MON[m]} ${y}</b><button data-act="calm" data-v="1" aria-label="Next month" ${CALM>=0?'disabled':''}>${IC.next}</button></div>
+  <div class="calg"><em>Sun</em><em>Mon</em><em>Tue</em><em>Wed</em><em>Thu</em><em>Fri</em><em>Sat</em>${h}</div><div class="call"><span class="y"><u></u>${Y} studied</span><span class="m"><u></u>${M} missed</span></div></div>`}
+function calMove(v){CALM=Math.min(0,CALM+v);const c=$('.cal');if(c)c.outerHTML=calHTML()}
 /* tap on the flame: only to look at, nothing to change here */
 const bestLine=(m,w)=>m?`<p class="bst">${w||'Best'}: ${nd(m)}</p>`:'';
-function streakSheet(){const n=streak(),m=best(),g=goalN(),left=stepsLeft();
-  sheet(`<h2 class="gh2 ${dayDone()?'':'off'}">${IC.fire}${m?`${n} day streak`:'No streak yet'}</h2>${bestLine(m)}<p>${dayDone()?'Today is done. Come back tomorrow!':g==1?'Finish 1 part today, right or wrong.':`${units()} of ${g} parts done today`}</p>
+function streakSheet(){CALM=0;const n=streak(),m=best(),g=goalN(),left=stepsLeft();
+  sheet(`<h2 class="gh2 ${dayDone()?'':'off'}">${IC.fire}${m?`${n} day streak`:'No streak yet'}</h2>${bestLine(m)}<p>${dayDone()?'Today is done. Come back tomorrow!':g==1?'Finish 1 part today, right or wrong.':`${units()} of ${g} parts done today`}</p>${calHTML()}
   ${readyCard()}<ul class="gn">${left?`<li><b>${nd(left,'part')} left.</b> Do extra parts and the date comes closer.</li>`:'<li>10 practice questions count as 1 part.</li>'}<li>Your goal: <b>${GOALS[g][0]} a day</b>. You can change it in the menu.</li></ul><button class="no1" data-act="shx">Close</button>`,'flat grn gsh')}
 /* menu > Daily goal: choose the goal; an easier one cuts the streak in half, after a warning */
 function goalSheet(still){const g0=goalN(),left=stepsLeft();
@@ -1436,7 +1483,7 @@ function lessonView(){
   const [a,c]=LCOL[i%LCOL.length],dn=passed(i),op=lessonOpen(i),n=op?stepN(i):-1,P=lsteps(i),sc=b.last[K]??b.best[K],nx=L[i+1]&&grp(i+1)==grp(i)&&lessonOpen(i+1);
   const ex=[];if(wr)ex.push(['wrong','miss',wr,'Mistakes','#ff5a5a']);if(ns)ex.push(['starred','star',ns,'Starred','#f5b400']);ex.push(['cards','cards',l.length,'Flashcards','#a560f0']);
   const pose=dn?'win':n>0?'go':'ride';
-  return `<div class="lp" style="--a:${a};--c:${c}"><button class="lback" data-act="map">${IC.back}Lessons</button>
+  return `<div class="lp" style="--a:${a};--c:${c}"><div class="lbar"><button class="lback" data-act="map">${IC.back}Lessons</button></div>
   <section class="lh p-${pose}"><span class="lh-bg"><i></i></span><div class="lh-t"><small>${['Questions','Videos','Pictures'][grp(i)]} ${qnum(l[0])}–${qnum(l[l.length-1])}</small><h1>${lname(i)}</h1><div class="lh-p" role="img" aria-label="${Math.max(0,n)} of ${NST} steps done">${P.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div><b>${dn?'Lesson passed':op?(n?`${n} of ${NST} steps done`:`${NST} short steps`):'Locked'}</b></div><img src="bao-${pose}.webp" alt="" draggable="false"></section>
   <section class="ls">`+P.map((st,k)=>{const done=k<n,open=k<=n,on=k==n&&!dn,test=k==NST-1,r=open?resOf(i,k):null,m=r?Object.keys(r.f).length:0;
     const sub=on&&r?`${m} of ${r.n} done`:test?(done&&sc!=null?`Last score ${sc} of ${l.length}`:`${l.length} questions, pass with ${need(l.length)}`):`${st.qs.length} questions · ${st.s}`;
@@ -1464,7 +1511,7 @@ function practiceView(){
 const qrow=(q,o)=>`<div class="qr" data-no="${q[0]}">${q[4]?img(q[4],'','zoom'):''}<div class="m"><small>${qname(q)}${upd(q)}</small><p>${esc(stem(q))}</p>${o&&'you' in o?`<span class="u">${o.you?'You chose: '+esc(tidy(q[3][o.you-1])):'No answer'}</span>`:''}<span class="a">${esc(cap(ans(q)))}</span>${o&&o.rm?`<button class="rmb" data-act="${o.rm}" data-v="${q[0]}">${o.rm=='unstar'?'Remove star':'I know it, remove'}</button>`:''}</div></div>`;
 function listView(){
   const w=S.list=='wrong',b=B(),ids=w?b.wrong:b.star,s=new Set(ids),qs=ALL().filter(q=>s.has(q[0])),n=qs.length,shown=qs.slice(0,S.listN);
-  const head=`<button class="lback" data-act="listback">${IC.back}${S.from=='learn'?'Lessons':'Practice'}</button><h1 class="pg">${w?'Mistakes':'Starred'}</h1>`;
+  const head=`<div class="lbar"><button class="lback" data-act="listback">${IC.back}${S.from=='learn'?'Lessons':'Practice'}</button></div><h1 class="pg">${w?'Mistakes':'Starred'}</h1>`;
   if(!n)return head+`<div class="empty">${b3(w?'yes':'think')}<h2>${w?'No saved mistakes':'Nothing starred yet'}</h2><p>${w?'When you get a question wrong, it is saved here so you can practise it again.':'Tap the star next to any question to keep it here.'}</p></div>`;
   return head+`<p class="sub">${w?`${n} saved. They stay here until you remove them.`:`${n} question${n==1?'':'s'} you starred.`}</p><div class="stk2"><button class="go" data-act="pr" data-v="${S.list}10">Practise ${n>10?10:n==1?'this question':`all ${n}`}</button>${n>10?`<button class="go ghost" data-act="pr" data-v="${S.list}">Practise all ${n}</button>`:''}</div><div class="wrl">${shown.map(q=>qrow(q,{rm:w?'rm':'unstar'})).join('')}</div>${n>S.listN?`<button class="go ghost" data-act="more">Show more</button>`:''}`;
 }
@@ -1481,10 +1528,10 @@ function admInfo(r){const mine=ST;try{ST=JSON.parse(JSON.stringify(r.data||{}));
   catch(e){return null}finally{ST=mine}}
 const dLong=k=>{const [y,m,d]=String(k).split('-');return `${+d} ${MON[m-1]} ${y}`};
 function adminView(){
-  if(!isAdmin())return `<button class="lback" data-act="listback">${IC.back}Lessons</button>`;
+  if(!isAdmin())return `<div class="lbar"><button class="lback" data-act="listback">${IC.back}Lessons</button></div>`;
   if(!ADM.rows&&!ADM.busy&&!ADM.err)setTimeout(admLoad,0);
   const A=ADM.rows||[],day=t=>dayN(today())-dayN(ds(new Date(t))),tod=A.filter(r=>day(r.updated_at)<=0).length,wk=A.filter(r=>day(r.updated_at)<7).length;
-  return `<button class="lback" data-act="listback">${IC.back}Lessons</button><h1 class="pg">Who uses the app</h1><p class="sub">${PREV?'Example people. The real list is on the website, only for you.':'Only you can see this page.'}</p>
+  return `<div class="lbar"><button class="lback" data-act="listback">${IC.back}Lessons</button></div><h1 class="pg">Who uses the app</h1><p class="sub">${PREV?'Example people. The real list is on the website, only for you.':'Only you can see this page.'}</p>
   ${ADM.rows?`<div class="recs"><div><b>${A.length}</b><small>People</small></div><div><b>${tod}</b><small>Active today</small></div><div><b>${wk}</b><small>Last 7 days</small></div></div>`:''}
   <button class="go ghost adr" data-act="admload" ${ADM.busy?'disabled':''}>${ADM.busy?'Loading…':'Refresh'}</button>${ADM.err?`<p class="gerr">${ADM.err}</p>`:''}
   ${A.map(r=>{const o=admInfo(r),me=r.user_id===SY.uid;return `<section class="adc"><div class="adh"><span class="av">${esc((r.email||'?')[0])}</span><div><b>${esc(r.email||'No email')}</b><small>${me?'You · ':''}Active ${ago(r.updated_at)}</small></div></div>${o?`<div class="adb"><i style="width:${o.n?Math.round(100*o.pas/o.n):0}%"></i></div><div class="adg"><span><b>${o.pas}/${o.n}</b>Lessons</span><span><b>${o.st}</b>Day streak</span><span><b>${o.sn}</b>Answered</span><span><b>${o.sn?o.ok+'%':'–'}</b>Correct</span></div><dl><dt>Last mock test</dt><dd class="${o.mp?'y':''}">${o.m}</dd><dt>Daily goal</dt><dd>${o.g} (${o.u} done today)</dd><dt>Started</dt><dd>${o.from?dLong(o.from):'–'}</dd><dt>Ready for the test</dt><dd>${o.rd||'All lessons done'}</dd></dl>`:'<p>This person’s progress could not be read.</p>'}</section>`}).join('')}`}
@@ -1818,7 +1865,7 @@ const ACT={
   more:()=>{const y=scrollY;S.listN+=40;render();scrollTo(0,y)},
   rm:v=>dropQ(+v,'rm'),unstar:v=>dropQ(+v,'unstar'),undo:()=>{const f=TFN;const d=$('.toast');d&&d.remove();TFN=null;f&&f()},
   star:v=>{const b=B(),no=+v,i=b.star.indexOf(no),on=i<0;on?b.star.push(no):b.star.splice(i,1);save();$$(`.star[data-v="${no}"]`).forEach(e=>{e.classList.toggle('on',on);e.setAttribute('aria-pressed',on);e.setAttribute('aria-label',on?'Remove star':'Star this question')})},
-  streak:()=>streakSheet(),
+  streak:()=>streakSheet(),calm:v=>calMove(+v),
   goal:()=>{MN.open=false;menuShow();goalSheet()},goalset:v=>goalPick(+v),goalyes:v=>goalDo(+v),
   /* quiz */
   pick:v=>pick(+v),check,cont,quit:leave,close:closeSes,
