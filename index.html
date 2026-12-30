@@ -866,7 +866,7 @@ p.bst+p{margin-top:10px}
 .ln.lk .num{color:light-dark(#8b949c,#6f8a81)!important}
 .ln.lk .lb{background:light-dark(#fff,#34544a)}
 .lkb{background:light-dark(#fff,#3a5b51);color:light-dark(#8b949c,#a9c2b9)}
-/* the 9 practice boxes: the last one takes the whole row */
+/* practice boxes: with an odd number, the last one takes the whole row */
 .gt+.lt3>.tl:last-child:nth-child(odd){grid-column:1/-1}
 .tabs button{opacity:.78}
 .mres.two2{flex-wrap:wrap;gap:8px}
@@ -1033,7 +1033,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b106';
+const BUILD='b107';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1560,7 +1560,7 @@ function drive(){
 function lessonView(){
   const L=lessons(),i=S.lesson,l=L[i],b=B(),K=key(i),wr=l.filter(q=>b.wrong.includes(q[0])).length,ns=l.filter(q=>b.star.includes(q[0])).length;
   const [a,c]=LCOL[i%LCOL.length],dn=passed(i),op=lessonOpen(i),n=op?stepN(i):-1,P=lsteps(i),sc=b.last[K]??b.best[K],nx=L[i+1]&&grp(i+1)==grp(i)&&lessonOpen(i+1);
-  const ex=[];if(wr)ex.push(['wrong','miss',wr,'Mistakes','#ff5a5a']);if(ns)ex.push(['starred','star',ns,'Starred','#f5b400']);ex.push(['cards','cards',l.length,'Flashcards','#a560f0']);
+  const ex=[];if(wr)ex.push(['wrong','miss',wr,'Mistakes','#ff5a5a']);if(ns)ex.push(['starred','star',ns,'Starred','#f5b400']);
   const pose=dn?'win':n>0?'go':'ride';
   return `<div class="lp" style="--a:${a};--c:${c}"><div class="lbar"><button class="lback" data-act="map">${IC.back}Lessons</button></div>
   <section class="lh p-${pose}"><span class="lh-bg"><i></i></span><div class="lh-t"><small>${['Questions','Videos','Pictures'][grp(i)]} ${qnum(l[0])}–${qnum(l[l.length-1])}</small><h1>${lname(i)}</h1><div class="lh-p" role="img" aria-label="${Math.max(0,n)} of ${NST} steps done">${P.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div><b>${dn?'Lesson passed':op?(n?`${n} of ${NST} steps done`:`${NST} short steps`):'Locked'}</b></div><img src="baov-${pose}.webp" alt="" draggable="false"></section>
@@ -1570,17 +1570,15 @@ function lessonView(){
     return on?`<div class="st cur"><div class="rw">${row}</div><button class="lgo" data-act="stp" data-v="${k}">${r?'Continue':test?'Start the test':`Start ${st.t}`}</button>${r?`<button class="lre" data-act="stpnew" data-v="${k}">Start again from question 1</button>`:''}</div>`
       :`<button class="st ${done?'done':'lock'}" data-act="stp" data-v="${k}" ${open?'':'disabled'}><span class="rw">${row}${done?`<span class="ag">${r?'Continue':test?'Retake':'Redo'}</span>`:''}</span></button>`}).join('')+`</section>
   ${op?(dn&&nx?`<button class="lgo wide" data-act="lesson" data-v="${i+1}">Go to ${lname(i+1)}</button>`:''):`<p class="lmsg">Pass ${lname(i-1)} to open this lesson.</p>`}
-  <h2 class="lsub">Practice</h2><section class="lt3 n${ex.length}">`+ex.map(([v,ic,em,t,cl])=>`<button class="tl" style="--t:${cl}" data-act="lsn" data-v="${v}"><span class="ic">${IC[ic]}</span><b>${em}</b><small>${t}</small></button>`).join('')+`</section></div>`}
+  `+(ex.length?`<h2 class="lsub">Practice</h2><section class="lt3 n${ex.length}">`+ex.map(([v,ic,em,t,cl])=>`<button class="tl" style="--t:${cl}" data-act="lsn" data-v="${v}"><span class="ic">${IC[ic]}</span><b>${em}</b><small>${t}</small></button>`).join('')+`</section>`:'')+`</div>`}
 /* ---------- practice page ---------- */
 const mockSaved=()=>{try{const m=JSON.parse(LS.get(MRUN)||'null');return m&&m.q&&m.q.length&&m.q.every(n=>data.by.has(n))?m:null}catch(e){return null}},MRUN='scMockRun';
 const mmss=t=>{t=Math.ceil(t/1000);return `${t/60|0}:${String(t%60).padStart(2,'0')}`};
 function practiceView(){
   const b=B(),all=ALL(),seen=all.filter(q=>b.seen[q[0]]!=null),right=seen.filter(q=>b.seen[q[0]]===1).length,L=lessons(),pas=L.filter((_,i)=>passed(i)).length;
-  const nw=b.wrong.length,ns=b.star.length,due=dueToday(),un=all.length-seen.length,ms=mockSaved(),last=b.mock.slice(-5);
-  const T=[['list-wrong','miss','Mistakes',nw?`${nw} saved`:'None saved','#ff5a5a',1],['list-starred','star','Starred',ns?`${ns} saved`:'None yet','#f5b400',1],
-    ['pr-review','review','Daily review',setRes('dr')?`Stopped, ${due} left`:due?`${due} due today`:b.dr===today()?'Done for today':'Nothing due today','#ff9600',due],['pr-unseen','fresh','Unanswered',un?`${un} left`:'All answered','#2fbf8a',un],
-    ['pr-signs','sign','Signs quiz','20 pictures','#e0383e',1],HZ().length?['pr-haz','eye','Hazard quiz',`${MOCK.haz} with videos`,'#1899d6',1]:null,SIT().length?['pr-sit','scene','Situations','10 pictures','#0fa3a3',1]:null,
-    ['pr-rand','dice','Random 20','Any topic','#58a700',1],['pr-cards','cards','Flashcards','20 cards','#a560f0',1]].filter(Boolean);
+  const ns=b.star.length,ms=mockSaved(),last=b.mock.slice(-5);
+  const T=[['list-starred','star','Starred',ns?`${ns} saved`:'None yet','#f5b400',1],
+    ['pr-signs','sign','Signs quiz','20 pictures','#e0383e',1],HZ().length?['pr-haz','eye','Hazard quiz',`${MOCK.haz} with videos`,'#1899d6',1]:null,SIT().length?['pr-sit','scene','Situations','10 pictures','#0fa3a3',1]:null].filter(Boolean);
   return `<h1 class="pg">Practice</h1><section class="mock">${b3('think')}<h2>Mock test</h2><p>${ms?`You stopped at question ${ms.at+1}. ${mmss(MOCK.min*60000-ms.el)} minutes left.`:`${MOCK.n} questions in ${MOCK.min} minutes, like the real test. ${need(MOCK.n)} right is a pass.`}</p>${last.length&&!ms?`<div class="mres" aria-label="Last mock tests">${last.map(m=>`<span class="${m.s>=need(m.n)?'y':'n'}">${m.s}/${m.n}</span>`).join('')}</div>`:''}<button class="go" data-act="pr" data-v="mock">${ms?'Continue the test':'Start the test'}</button>${ms?`<button class="lre" data-act="pr" data-v="mocknew">Start a new test</button>`:''}</section>
   <h2 class="gt">Quick practice</h2><div class="lt3">${T.map(([v,ic,t,s,c,ok])=>`<button class="tl" style="--t:${c}" data-act="${v.split('-')[0]}" data-v="${v.split('-')[1]}" ${ok?'':'disabled'}><span class="ic">${IC[ic]}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>
   <h2 class="gt">Your progress</h2><div class="recs"><div><b>${pas}/${L.length}</b><small>Lessons</small></div><div><b>${seen.length}</b><small>Answered</small></div><div><b>${seen.length?Math.round(right/seen.length*100):0}%</b><small>Correct</small></div><div><b>${streak()}</b><small>Day streak</small></div></div>${bestLine(best(),'Best streak')}`;
@@ -1900,7 +1898,7 @@ const aid=no=>{const a=AIDOPEN===no&&AID[AIDQ[no]];return `<div class="aidw">${a
 function aidToggle(no){AIDOPEN=AIDOPEN===no?null:no;const w=$('.aidw');if(!w)return;w.outerHTML=aid(no);$$('.bulb').forEach(e=>{e.classList.toggle('on',AIDOPEN===no);e.setAttribute('aria-expanded',AIDOPEN===no)});
   if(AIDOPEN===no){const go=()=>{const e=$('.aid');e&&e.scrollIntoView({behavior:calm()?'auto':'smooth',block:'nearest'})},im=$('.aidimg');im&&!im.complete?im.onload=go:go()}}
 
-/* ---------- flashcards ---------- */
+/* ---------- flashcards (no button opens them now: the test is multiple choice) ---------- */
 let F=null;
 function cards(qs,title){if(!qs.length)return;F={qs,i:0,flip:false,title};showCard(true)}
 function showCard(enter,dir){
