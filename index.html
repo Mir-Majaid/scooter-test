@@ -592,6 +592,8 @@ html.lock{overflow:hidden}
 .x:disabled{opacity:.25}
 .lre{display:block;margin:10px auto 0;min-height:40px;padding:0 14px;border:0;background:none;color:var(--mute);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .mock .lre{position:relative}
+.mkl{position:relative;height:10px;margin:0 0 12px;border-radius:5px;background:light-dark(#c9dfee,#0f2630);overflow:hidden}.mkl i{display:block;height:100%;border-radius:5px;background:#1786d0}
+.mock .go.lkd{display:flex;align-items:center;justify-content:center;gap:8px;background:light-dark(#d3dee6,#2a4551);color:light-dark(#43565f,#c5d6de);box-shadow:0 4px 0 light-dark(#b4c4cf,#1b313b)}.mock .go.lkd svg{width:20px;height:20px}
 .btns{display:grid;gap:12px}
 .stk2{display:grid;gap:12px}
 .new{position:absolute;right:-3px;top:-10px;padding:1px 7px;border-radius:99px;background:#ff5a5a;color:#fff;font-style:normal;font-size:10.5px;font-weight:900;line-height:1.5}
@@ -1036,7 +1038,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b110';
+const BUILD='b111';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1475,7 +1477,7 @@ function openFilm(part){if(FM)return;MN.open=false;menuShow();noToast();hush();
   const host=document.createElement('div');host.id='film';host.setAttribute('role','dialog');host.setAttribute('aria-label',part=='app'?'How the app works, a short film':'About the exam, a short film');host.innerHTML=`<div class="fwait">${b3('ride')}</div>`;document.body.appendChild(host);
   const me=FM={close(){try{audio&&audio.close()}catch(e){}}};guard();
   const go=()=>{if(FM!==me)return;FM=window.BaoFilm({part,host,audio,sound:SNDON,fast:LS.get('scFast')==='1',onFast:v=>LS.set('scFast',v?'1':'0'),calm:calm(),qs:[['Sign',710],['Rule',1],['Safety',579]].map(([tag,n])=>{const q=data.by.get(n);return {tag,text:q[2]?tidy(q[2]).replace(/:$/,''):'What does this sign mean?',o:q[3].map(x=>cap(tidy(x))),a:q[1],pic:q[4]&&data.pics&&data.pics[q[4]]}}),pics:FSIGN.map(n=>{const q=data.by.get(n);return q&&data.pics&&data.pics[q[4]]}).filter(Boolean),
-    n:{all:MOCK.n,min:MOCK.min,haz:MOCK.haz,sit:MOCK.sit,q:MOCK.n-MOCK.haz-MOCK.sit,need:need(MOCK.n),les:NG(),nh:data.ne-NG(),ns:lessons().length-data.ne,tn:need(PER)},onClose:f=>{closeFilm();if(f=='start')goMap();else if(f=='next')openFilm('app')}})};
+    n:{all:MOCK.n,min:MOCK.min,haz:MOCK.haz,sit:MOCK.sit,q:MOCK.n-MOCK.haz-MOCK.sit,need:need(MOCK.n),mk:mkNeed(),les:NG(),nh:data.ne-NG(),ns:lessons().length-data.ne,tn:need(PER)},onClose:f=>{closeFilm();if(f=='start')goMap();else if(f=='next')openFilm('app')}})};
   if(window.BaoFilm)return go();
   const s=document.createElement('script');s.src='film.js'+(PREV?'':'?'+BUILD);s.onload=go;s.onerror=()=>{s.remove();if(FM===me){closeFilm();toast('The film needs internet. Please try again.')}};document.head.appendChild(s)}
 function closeFilm(){if(!FM)return;const f=FM;FM=null;try{f.close()}catch(e){}const h=$('#film');h&&h.remove();guard()}
@@ -1589,10 +1591,14 @@ function lessonView(){
 /* ---------- practice page ---------- */
 const mockSaved=()=>{try{const m=JSON.parse(LS.get(MRUN)||'null');return m&&m.q&&m.q.length&&m.q.every(n=>data.by.has(n))?m:null}catch(e){return null}},MRUN='scMockRun';
 const mmss=t=>{t=Math.ceil(t/1000);return `${t/60|0}:${String(t%60).padStart(2,'0')}`};
+/* the mock test opens after about 80% of the lessons (43 of 54). A test that was already started, with at least one answer, can still be finished */
+const MOPEN=.8,mkNeed=()=>Math.round(lessons().length*MOPEN),nPassed=()=>lessons().filter((_,i)=>passed(i)).length,mkLeft=()=>Math.max(0,mkNeed()-nPassed());
+const mkRun=()=>{const m=mockSaved();return m&&Object.keys(m.a||{}).length?m:null};
+const mkMsg=()=>`Pass ${nd(mkLeft(),'more lesson')} to open the mock test`;
 function practiceView(){
-  const b=B(),ns=b.star.length,nf=focus().length,ms=mockSaved(),last=b.mock.slice(-5);
+  const b=B(),ns=b.star.length,nf=focus().length,lk=mkLeft(),ms=lk?mkRun():mockSaved(),last=b.mock.slice(-5);
   const T=[['list-focus','brain','Hardest',nf?`${nf} question${nf==1?'':'s'}`:'Wrong 3 times','#e056a0',1],['list-starred','star','Starred',ns?`${ns} saved`:'None yet','#f5b400',1]];
-  return `<h1 class="pg">Practice</h1><section class="mock">${b3('think')}<h2>Mock test</h2><p>${ms?`You stopped at question ${ms.at+1}. ${mmss(MOCK.min*60000-ms.el)} minutes left.`:`${MOCK.n} questions in ${MOCK.min} minutes, like the real test. ${need(MOCK.n)} right is a pass.`}</p>${last.length&&!ms?`<div class="mres" aria-label="Last mock tests">${last.map(m=>`<span class="${m.s>=need(m.n)?'y':'n'}">${m.s}/${m.n}</span>`).join('')}</div>`:''}<button class="go" data-act="pr" data-v="mock">${ms?'Continue the test':'Start the test'}</button>${ms?`<button class="lre" data-act="pr" data-v="mocknew">Start a new test</button>`:''}</section>
+  return `<h1 class="pg">Practice</h1><section class="mock">${b3('think')}<h2>Mock test</h2><p>${ms?`You stopped at question ${ms.at+1}. ${mmss(MOCK.min*60000-ms.el)} minutes left.`:lk?`Opens when you pass ${mkNeed()} of the ${lessons().length} lessons. You have ${nPassed()}.`:`${MOCK.n} questions in ${MOCK.min} minutes, like the real test. ${need(MOCK.n)} right is a pass.`}</p>${last.length&&!ms?`<div class="mres" aria-label="Last mock tests">${last.map(m=>`<span class="${m.s>=need(m.n)?'y':'n'}">${m.s}/${m.n}</span>`).join('')}</div>`:''}${lk&&!ms?`<div class="mkl"><i style="width:${Math.max(3,Math.round(100*nPassed()/mkNeed()))}%"></i></div><button class="go lkd" data-act="mklock" aria-label="${mkMsg()}">${IC.lock}${nd(lk,'more lesson')}</button>`:`<button class="go" data-act="pr" data-v="mock">${ms?'Continue the test':'Start the test'}</button>`}${ms&&!lk?`<button class="lre" data-act="pr" data-v="mocknew">Start a new test</button>`:''}</section>
   <h2 class="gt">Quick practice</h2><div class="lt3">${T.map(([v,ic,t,s,c,ok])=>`<button class="tl" style="--t:${c}" data-act="${v.split('-')[0]}" data-v="${v.split('-')[1]}" ${ok?'':'disabled'}><span class="ic">${IC[ic]}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>`;
 }
 
@@ -1803,10 +1809,11 @@ function endPart(sc,n){const {i,k}=X.step,nx=lsteps(i)[k+1];stepWork();stepDone(
 function endTest(sc,n){const {i}=X.step,b=B(),K=key(i),nd=need(n),ok=sc>=nd,was=passed(i);stepWork();b.best[K]=Math.max(b.best[K]||0,sc);b.last[K]=sc;save();
   if(!ok){fin('pop');const near=sc/n>=.7;return endScreen({pose:'think',h:near?'Almost there!':'Not passed yet',p:`You need ${nd} of ${n} to pass. ${near?'Look at the ones you missed, then try again.':'Do Part 1 and Part 2 again first, then try the test.'}`,ring:ringHTML(sc,n,'#ff9600',`pass ${nd}`),rows:missRows(),btn:`<button class="go" data-act="redo">Try the test again</button><button class="go ghost" data-act="close">Back to the lesson</button>`})}
   fin('done');setTimeout(confetti,250);CEN=true;S.mapY=null;if(!was)S.just=i;
+  const mkNow=!was&&nPassed()==mkNeed()?' The mock test is open now, in Practice.':'';
   const L=lessons(),nx=L[i+1]&&grp(i+1)==grp(i)?i+1:-1,road=`<button class="go ghost" data-act="road" data-v="${nx>=0?nx:i}">Back to the road</button>`,ring=ringHTML(sc,n,'#58cc02','passed');
-  if(!was&&curOf(grp(i))<0){S.just=i;const N=nextRoad(grp(i));return endScreen({pose:'cup',h:N.h,p:N.p,ring,rows:missRows(),
+  if(!was&&curOf(grp(i))<0){S.just=i;const N=nextRoad(grp(i));return endScreen({pose:'cup',h:N.h,p:N.p+mkNow,ring,rows:missRows(),
     btn:(N.g<0?`<button class="go" data-act="pr" data-v="mock">Take a mock test</button>`:`<button class="go" data-act="golesson" data-v="${N.i}">${N.b}</button>`)+road})}
-  endScreen({pose:sc==n?'cup':'yes',h:`${lname(i)} passed!`,p:sc==n?'Perfect. Every answer right the first time.':`You needed ${nd}. The ${n-sc==1?'one':n-sc} you missed ${n-sc==1?'is':'are'} saved in Mistakes.`,ring,rows:missRows(),
+  endScreen({pose:sc==n?'cup':'yes',h:`${lname(i)} passed!`,p:(sc==n?'Perfect. Every answer right the first time.':`You needed ${nd}. The ${n-sc==1?'one':n-sc} you missed ${n-sc==1?'is':'are'} saved in Mistakes.`)+mkNow,ring,rows:missRows(),
     btn:(nx>=0&&lessonOpen(nx)?`<button class="go" data-act="golesson" data-v="${nx}">Go to ${lname(nx)}</button>`:'')+road})}
 function endSet(sc,n){const b=B(),k=X.kind,all=sc==n;if(k=='review')b.dr=today();if(k=='check')b.rev[X.rev]=today();save();fin(sc/n>=PASS?'done':'pop');if(all&&n>=5)setTimeout(confetti,250);
   let p=all?(n==1?'You got it right.':`All ${n} right the first time.`):`You got ${sc} of ${n} right the first time.`,rows=missRows();
@@ -1942,7 +1949,7 @@ async function mkCard(){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')mkCard()});
 /* ---------- taps ---------- */
 function practice(v){const b=B(),q=ALL();
-  if(v=='mock'||v=='mocknew')mockStart(v=='mocknew');
+  if(v=='mock'||v=='mocknew'){if(mkLeft()&&(v=='mocknew'||!mkRun()))return toast(mkMsg());mockStart(v=='mocknew')}
   else if(v=='wrong'||v=='wrong10'){const A=bySaved(b.wrong);start(v=='wrong10'?A.slice(0,10):A,'Mistakes',{kind:'wrong'})}
   else if(v=='starred'||v=='starred10'){const A=bySaved(b.star);start(v=='starred10'?A.slice(0,10):A,'Starred',{kind:'starred'})}
   else if(v=='focus'||v=='focus10'){const A=focus();start(v=='focus10'?A.slice(0,10):A,'Hardest',{kind:'focus'})}
@@ -1963,7 +1970,7 @@ const ACT={
   review:v=>{const i=+v,b=B();startSet('rv'+i,()=>{const qs=lessons().slice(i,i+5).flat(),w=shuf(qs.filter(q=>b.wrong.includes(q[0]))).slice(0,20),o=shuf(qs.filter(q=>!b.wrong.includes(q[0]))),t=o.filter(tricky).slice(0,6);   /* missed ones first, then up to 6 tricky ones mixed with the others */
     return w.concat(shuf(t.concat(o.filter(q=>!t.includes(q))).slice(0,20-w.length)))},`Review ${i+1}–${i+5}`,{kind:'check',rev:i})},
   revlock:(v,t)=>nope(t,`Pass Lessons ${+v+1}–${+v+5} to open this review`),
-  pr:v=>practice(v),list:v=>openList(v,'practice'),hearts:()=>openList('wrong',S.tab=='learn'?'learn':'practice'),
+  pr:v=>practice(v),mklock:(v,t)=>nope(t,mkMsg()),list:v=>openList(v,'practice'),hearts:()=>openList('wrong',S.tab=='learn'?'learn':'practice'),
   more:()=>{const y=scrollY;S.listN+=40;render();scrollTo(0,y)},
   rm:v=>dropQ(+v,'rm'),unstar:v=>dropQ(+v,'unstar'),undo:()=>{const f=TFN;const d=$('.toast');d&&d.remove();TFN=null;f&&f()},
   star:v=>{const b=B(),no=+v,i=b.star.indexOf(no),on=i<0;on?b.star.push(no):b.star.splice(i,1);save();$$(`.star[data-v="${no}"]`).forEach(e=>{e.classList.toggle('on',on);e.setAttribute('aria-pressed',on);e.setAttribute('aria-label',on?'Remove star':'Star this question')})},

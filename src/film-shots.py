@@ -52,6 +52,9 @@ with sync_playwright() as p:
     # ten days in a row for the flame
     g.evaluate("()=>{const s=JSON.parse(localStorage.scooterTW),d=[];for(let i=9;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);d.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'))}s.days=d;s.sc=d[0];s.ts=Date.now();localStorage.scooterTW=JSON.stringify(s)}")
     g.reload(wait_until='domcontentloaded'); g.wait_for_timeout(2500); close(); shot('home3', '.stat.f'); J('.stat.f', 900); shot('streak'); close(); g.wait_for_timeout(300)
+    # the mock test opens after 43 lessons: 41 with questions and 2 with videos
+    g.evaluate("()=>{const s=JSON.parse(localStorage.scooterTW);for(let i=0;i<41;i++)s.bank2026.best[i]=20;s.bank2026.best.h0=s.bank2026.best.h1=18;s.ts=Date.now()+2e3;localStorage.scooterTW=JSON.stringify(s)}")
+    g.reload(wait_until='domcontentloaded'); g.wait_for_timeout(2500); close()
     J('[data-act=tab][data-v=practice]', 600); g.evaluate('scrollTo(0,0)'); shot('practice', '[data-act=pr][data-v=mock]')
     # a whole mock test with 47 of 50 right
     every = [q for f in ('bank2026', 'hazard2026', 'situ2026') for q in json.load(open(R + f + '.json'))['q']]; clean = lambda s: ''.join(ch for ch in s if ch.isalnum()).lower()
