@@ -35,6 +35,8 @@ with sync_playwright() as p:
             q = first if g.locator('.tag.again').count() else cur(); k += 1; bad = wrong_first and k == 1
             if k == 1: first = q
             a = bank[q][1]; pick = (a % 3) + 1 if bad else a; again = g.locator('.tag.again').count()
+            # the star: a tap on it, while the question is open
+            if shots and k == 4 and not again: shot('star-q', '#ses .star'); J('#ses .star', 300); shot('star-on')
             if shots and (bad or again): shot('q-again' if again else 'q1', f'.opt[data-v="{pick}"]')
             J(f'.opt[data-v="{pick}"]', 120)
             if shots and (bad or again): shot('q-again-sel' if again else 'q1-sel', '.foot .go')
@@ -74,8 +76,6 @@ with sync_playwright() as p:
     # three passed in a row
     g.evaluate("()=>{const s=JSON.parse(localStorage.scooterTW),m=s.bank2026.mock,l=m[m.length-1];m.push({...l},{...l});s.ts=Date.now()+5e3;localStorage.scooterTW=JSON.stringify(s)}")
     g.reload(wait_until='domcontentloaded'); g.wait_for_timeout(2500); close(); J('[data-act=tab][data-v=practice]', 600); g.evaluate('scrollTo(0,0)'); shot('practice3')
-    # Hardest and Starred: a question with its star, then both boxes with something in them
-    J('[data-act=tab][data-v=learn]', 600); J('[data-act=sec][data-v="0"]', 600); J('.lb[data-v="3"]', 600); J('#app .ls button', 800); shot('star-q', '#ses .star'); J('#ses .star', 300); shot('star-on'); J('#ses .x', 500)
-    if g.locator('.mkc .no1').count(): J('.mkc .no1', 500)
+    # Hardest and Starred: both boxes with something in them
     g.evaluate("()=>{const s=JSON.parse(localStorage.scooterTW),b=s.bank2026;for(const n of [24,57,133])b.w3[n]=[3,0];s.ts=Date.now()+9e3;localStorage.scooterTW=JSON.stringify(s)}")
     g.reload(wait_until='domcontentloaded'); g.wait_for_timeout(2500); close(); J('[data-act=tab][data-v=practice]', 600); g.evaluate('scrollTo(0,0)'); shot('practice4', '[data-act=list][data-v=focus]', '[data-act=list][data-v=starred]'); print(json.dumps(taps))
