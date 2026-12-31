@@ -1055,7 +1055,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b117';
+const BUILD='b118';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1639,8 +1639,8 @@ function lessonView(){
 /* ---------- practice page ---------- */
 const mockSaved=()=>{try{const m=JSON.parse(LS.get(MRUN)||'null');return m&&m.q&&m.q.length&&m.q.every(n=>data.by.has(n))?m:null}catch(e){return null}},MRUN='scMockRun';
 const mmss=t=>{t=Math.ceil(t/1000);return `${t/60|0}:${String(t%60).padStart(2,'0')}`};
-/* the mock test opens after about 80% of the lessons (43 of 54). A test that was already started, with at least one answer, can still be finished */
-const MOPEN=.8,mkNeed=()=>Math.round(lessons().length*MOPEN),nPassed=()=>lessons().filter((_,i)=>passed(i)).length,mkLeft=()=>Math.max(0,mkNeed()-nPassed());
+/* the mock test opens after about 70% of the lessons (38 of 54). A test that was already started, with at least one answer, can still be finished */
+const MOPEN=.7,mkNeed=()=>Math.round(lessons().length*MOPEN),nPassed=()=>lessons().filter((_,i)=>passed(i)).length,mkLeft=()=>Math.max(0,mkNeed()-nPassed());
 const mkRun=()=>{const m=mockSaved();return m&&Object.keys(m.a||{}).length?m:null};
 const mkMsg=()=>`Pass ${nd(mkLeft(),'more lesson')} to open the mock test`;
 function practiceView(){
