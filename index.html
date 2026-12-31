@@ -90,10 +90,6 @@ svg.pr{position:absolute;inset:-5px;width:82px;height:82px;transform:rotate(-90d
 .sb{position:absolute;z-index:3;top:-44px;background:#fff;color:#58cc02;font-weight:900;font-size:14px;padding:6px 14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.15);white-space:nowrap;animation:bob 1.6s ease-in-out infinite;z-index:2}
 .sb::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg)}
 @keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.05)}}
-.ex2{position:absolute;transform:translateX(-50%);z-index:1;white-space:nowrap;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:800;color:light-dark(#4f6b62,#8fb3a6);border:0;background:none;cursor:pointer}
-.ex2 span{width:54px;height:54px;border-radius:16px;background:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.12));display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.1)}
-.ex2 svg{width:30px;height:30px;color:#c9a227}
-.ex2.lkx{opacity:.45;filter:grayscale(1)}
 .deco{position:absolute;width:54px;height:58px;margin:-29px 0 0 -27px;z-index:0;pointer-events:none}
 .deco svg{width:100%;height:100%;display:block}
 .deco{opacity:.28;filter:grayscale(.5)}
@@ -422,8 +418,6 @@ img{-webkit-touch-callout:none}
 .fab{background:light-dark(#fff,#25463d);color:var(--tintD)}
 .fab svg{transition:transform .25s}
 .fabs.up .fab svg{transform:rotate(180deg)}
-.ex2 span{position:relative}
-.ex2 .dnb{right:-5px;bottom:-5px}
 /* a lesson you just passed: the tick lands, the next lock opens */
 .ln.just .dnb{animation:tkin .55s .35s cubic-bezier(.3,1.9,.5,1) both}
 .ln.just .lb::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:5px solid #58cc02;animation:burst .8s .4s ease-out both;pointer-events:none}
@@ -604,11 +598,6 @@ html.lock{overflow:hidden}
 .new{position:absolute;right:-3px;top:-10px;padding:1px 7px;border-radius:99px;background:#ff5a5a;color:#fff;font-style:normal;font-size:10.5px;font-weight:900;line-height:1.5}
 .secs button{position:relative}
 .secs small.ok{color:light-dark(#3f8a00,#8ee53f)}
-.ex2 span svg{color:light-dark(#9aa7a2,#7f9d93)}
-.ex2.rdy span{background:light-dark(#fff4d0,#4a3f17);box-shadow:0 0 0 2px #ffc94a,0 4px 10px rgba(0,0,0,.1)}
-.ex2.rdy span svg{color:#e0a100}
-.ex2.dn span svg{color:#c9a227}
-.ex2 .dnb{position:absolute;display:grid}
 .tag.again{color:var(--noInk)}
 .tag.ansr{color:var(--okInk)}
 .mov{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-left:-4px;padding:0 14px 0 11px;border:0;border-radius:99px;background:var(--chip);color:var(--ink);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
@@ -827,8 +816,6 @@ body:has(>.mkc) #app *{animation-play-state:paused}
 .adr{min-height:46px}
 .dg small{display:block;line-height:1.3;margin-top:2px}
 /* finished review: small white tick in the top corner, away from the text below */
-.ex2.dn .dnb{top:-5px;bottom:auto}
-.ex2.dn span .dnb svg{width:10px;height:10px;color:#fff}
 /* finished lessons: very pale, so the lesson to do now is the only strong colour on the road */
 .ln.done .in{filter:none;background:light-dark(color-mix(in srgb,var(--c) 17%,#fff),color-mix(in srgb,var(--c) 20%,#17302a))!important;box-shadow:none}
 .ln.done .in .num{color:light-dark(color-mix(in srgb,var(--c) 62%,#6d7a76),color-mix(in srgb,var(--c) 55%,#9db5ad));text-shadow:none}
@@ -842,9 +829,6 @@ body:has(>.mkc) #app *{animation-play-state:paused}
 .ln.done .in .num{color:light-dark(#a3abaa,#7f958d)}
 .ln.done .nl{opacity:1}
 .ln.done .nl,.ln.done .nl *{color:light-dark(#7f8987,#8ba098)}
-.ex2.dn{color:light-dark(#7f8987,#8ba098)}
-.ex2.dn span svg{color:light-dark(#b9c0be,#6d847c)}
-.ex2.dn .dnb{background:light-dark(#8edb52,#4f9a2a)}
 /* best streak: small line below the current streak, in the pop-up and on the practice page */
 p.bst{max-width:none!important;margin:0 auto!important;font-size:13px!important;font-weight:700;line-height:1.3;text-align:center;color:var(--mute)}
 p.bst+p{margin-top:10px}
@@ -867,7 +851,25 @@ p.bst+p{margin-top:10px}
 @media(max-width:374px){.secs.s4 .sr{font-size:12.5px}}
 /* Daily review button: its number and its name */
 /* a review that was stopped half way */
-.ex2 .sv{display:block;font-style:normal;font-size:11px;font-weight:900;color:light-dark(#a86500,#ffc94a)}
+/* a review stop: a square on the road between two lessons. Ready = gold with a Start bubble, locked = grey with a lock, done = a green tick (like the lessons) */
+.ex2{position:absolute;z-index:2;width:58px;height:58px;margin:-29px 0 0 -29px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
+.ex2 i{font-style:normal}
+.ex2 span{position:relative;display:grid;place-items:center;width:58px;height:58px;box-sizing:border-box;border:4px solid light-dark(#fff,#24443b);border-radius:19px;background:linear-gradient(160deg,#ffd34d,#ffb300);box-shadow:0 5px 14px rgba(190,130,0,.45);transition:transform .12s}
+.ex2 svg{width:30px;height:30px;color:#fff}
+.ex2:active span{transform:scale(.94)}
+.ex2 b{position:absolute;left:50%;top:62px;transform:translateX(calc(-50% + var(--nx,0px)));white-space:nowrap;font-size:12.5px;font-weight:900;line-height:16px}
+.ex2 .rb{position:absolute;right:-9px;bottom:-9px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:light-dark(#fff,#3a5b51);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.ex2 .rb:empty{display:none}
+.ex2 .rb svg{width:13px;height:13px;color:light-dark(#8b949c,#a9c2b9)}
+.ex2.lkx span{background:light-dark(linear-gradient(160deg,#eef1f3,#d3d9dd),linear-gradient(160deg,#33524a,#27443c));box-shadow:0 5px 12px rgba(0,0,0,.14)}
+.ex2.lkx span>svg{color:light-dark(#8d979d,#8fa8a0)}
+.ex2.dn span{background:light-dark(#fff,#1d3a32);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.ex2.dn span>svg{color:light-dark(#a9b2b0,#6d847c)}
+.ex2.dn b{color:light-dark(#7f8987,#8ba098)}
+.ex2.dn .rb{background:light-dark(#8edb52,#4f9a2a);box-shadow:0 0 0 2px light-dark(#fff,#24443b)}
+.ex2.dn .rb svg{color:#fff;width:12px;height:12px}
+.ex2 .gob{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);z-index:3;padding:5px 11px 6px;border-radius:11px;background:#fff;color:#a86500;font-size:14px;font-weight:900;line-height:17px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.16)}
+.ex2 .gob:after{content:'';position:absolute;left:50%;top:100%;margin:-1px 0 0 -6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
 /* locked lessons in dark mode: darker than the lesson to do now, and not brighter than the finished ones */
 .ln.lk .in{background:linear-gradient(160deg,light-dark(#eef0f2,#28493f),light-dark(#cfd5da,#203d34))!important}
 .ln.lk .num{color:light-dark(#8b949c,#6f8a81)!important}
@@ -1046,7 +1048,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b114';
+const BUILD='b115';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1531,11 +1533,11 @@ const seenRoad=i=>{const g=grp(i);g&&LS.set(g==1?'scHz':'scSt','1')};
 function mapView(){
   const L=lessons(),b=B(),R=secs();if(S.sec==null||S.sec>=R.length)S.sec=homeSec();
   const [r0,r1]=R[S.sec],G=grp(r0),hz=G>0,n=r1-r0,cur=curOf(G),curIn=cur>=r0&&cur<r1,more=!hz&&!!R[S.sec+1]&&!grp(R[S.sec+1][0]);
-  const step=190,top0=22+(curIn&&cur===r0?44:0),H=top0+(n-1)*step+(more?228:130),MW=Math.min(940,document.documentElement.clientWidth)||400,CX=50,
+  const step=190,top0=22+(curIn&&cur===r0?44:0),RX=hz?0:88,H=top0+(n-1)*step+(Math.floor((r1-1)/5)-Math.floor(r0/5)+(more&&r1%5==0?1:0))*RX+(more?228:130),MW=Math.min(940,document.documentElement.clientWidth)||400,CX=50,
     /* every step is the same curve: middle, left, middle, right. The road uses the free width of the screen */
-    AP=Math.max(60,Math.min(250,MW/2-84)),AMP=AP/MW*100,WV=[0,-1,0,1],xs=i=>CX+AMP*WV[(i-r0)%4],px=v=>CX+v/MW*100,ys=i=>top0+(i-r0)*step;
+    AP=Math.max(60,Math.min(250,MW/2-84)),AMP=AP/MW*100,WV=[0,-1,0,1],xs=i=>CX+AMP*WV[(i-r0)%4],px=v=>CX+v/MW*100,ys=i=>top0+(i-r0)*step+(Math.floor(i/5)-Math.floor(r0/5))*RX;   /* RX: a longer road where a review stop stands */
   /* road like the Chinese app: straight down, a rounded corner, across, a rounded corner, straight down (x in %, y in px) */
-  const pts=[];for(let i=r0;i<r1;i++)pts.push([xs(i),ys(i)+36]);if(more)pts.push([CX,ys(r1-1)+36+step*.7]); /* the road stops at the very last lesson */
+  const pts=[];for(let i=r0;i<r1;i++)pts.push([xs(i),ys(i)+36]);if(more)pts.push([CX,ys(r1-1)+36+step*.7+(r1%5?0:RX)]); /* the road stops at the very last lesson */
   const L3=(a,b)=>[a,[a[0]+(b[0]-a[0])/3,a[1]+(b[1]-a[1])/3],[a[0]+(b[0]-a[0])*2/3,a[1]+(b[1]-a[1])*2/3],b],K=.552,
     CR=(a,c,b)=>[a,[a[0]+(c[0]-a[0])*K,a[1]+(c[1]-a[1])*K],[b[0]+(c[0]-b[0])*K,b[1]+(c[1]-b[1])*K],b];
   const rsegs=[];for(let k=0;k<pts.length-1;k++){const [x0,y0]=pts[k],[x1,y1]=pts[k+1],dx=x1-x0;
@@ -1554,14 +1556,16 @@ function mapView(){
   /* the empty side next to the step below lesson i: 1 right, -1 left */
   const free=i=>{const v=WV[(i-r0)%4]+(i+1<r1?WV[(i+1-r0)%4]:0);return v>0?-1:1};
   /* a review stop after every five lessons */
-  const chests=[];if(!hz)for(let i=r0;i<r1;i++)if(i%5==4){const ro=[0,1,2,3,4].every(k=>passed(i-k)),dn=ro&&b.rev[i-4],sv=ro&&setRes('rv'+(i-4));chests.push(`<button class="ex2 ${ro?dn?'dn':'rdy':'lkx'}" data-act="${ro?'review':'revlock'}" data-v="${i-4}" style="left:${px(i==r1-1&&more?-MW/2+Math.max(44,MW/2-190):free(i)*Math.min(190,MW*.345))}%;top:${ys(i)+130}px"><span>${IC.trophy}${dn?`<i class="dnb">${IC.check}</i>`:''}</span>Review ${i-3}–${i+1}${sv?`<i class="sv">${Object.keys(sv.f).length} of ${sv.n}</i>`:''}</button>`)}
-  /* one small picture in the middle of the empty side of every step (a review stop stands there every fifth time) */
-  const decos=[];for(let i=r0;i<r1-1;i++){if(!hz&&i%5==4)continue;
+  const chests=[];if(!hz)for(let i=r0;i<r1;i++)if(i%5==4){const ro=[0,1,2,3,4].every(k=>passed(i-k)),dn=ro&&b.rev[i-4],sv=ro&&setRes('rv'+(i-4)),
+    x0=xs(i),x1=i+1<r1?xs(i+1):more?CX:x0,sd=Math.sign(x1-x0),gap=Math.abs(x1-x0)/100*MW/2;   /* it stands on the road, half way to the next lesson; its name moves to the side where the road does not go down */
+    chests.push(`<button class="ex2 ${ro?dn?'dn':'rdy':'lkx'}" data-act="${ro?'review':'revlock'}" data-v="${i-4}" aria-label="Review ${i-3}–${i+1}, ${dn?'done':ro?'open':'locked'}" style="left:${(x0+x1)/2}%;top:${ys(i)+36+(i+1<r1?ys(i+1)-ys(i):step*.7+RX)/2}px;--nx:${-sd*Math.max(0,72-gap)}px">${ro&&(!dn||sv)?`<i class="gob">${sv?'Continue':'Start'}</i>`:''}<span>${IC.trophy}<i class="rb">${dn?IC.check:ro?'':IC.lock}</i></span><b>Review ${i-3}–${i+1}</b></button>`)}
+  /* one small picture in the middle of the empty side of every step */
+  const decos=[];for(let i=r0;i<r1-1;i++){
     decos.push(`<span class="deco" style="left:${px(free(i)*Math.min(190,MW*.345))}%;top:${(ys(i)+ys(i+1))/2+36}px">${DECO[(i-r0)%DECO.length]}</span>`)}
   const segs=R.map((r,k)=>{const h=grp(r[0]),p=L.slice(r[0],r[1]).filter((_,j)=>passed(r[0]+j)).length,t=r[1]-r[0];return `<button class="${S.sec==k?'on':''}" data-act="sec" data-v="${k}" aria-pressed="${S.sec==k}"><span class="sr">${h?GRN[h].trim():`${r[0]+1}${IC.right}${r[1]}`}</span><small class="${p==t?'ok':''}">${p==t?'All<i> passed</i>':`${p}/${t}<i> passed</i>`}</small>${h?`<small class="xq">${h==1?MOCK.haz:MOCK.sit} in exam</small>`:''}${h&&!p&&!LS.get(h==1?'scHz':'scSt')&&S.sec!=k?'<i class="new">New</i>':''}</button>`});
   /* the lesson roads (1-20, 21-41) are one part of the test: they share one white tab */
   const nl=R.filter(r=>!grp(r[0])).length,segH=`<div class="sgl ${G?'':'on'}">${segs.slice(0,nl).join('')}<small class="xq">${MOCK.n-MOCK.haz-MOCK.sit} in exam</small></div>${segs.slice(nl).join('')}`;
-  const nextBtn=more?`<button class="nsec" data-act="sec" data-v="${S.sec+1}" style="left:50%;top:${ys(r1-1)+150}px">Lessons ${R[S.sec+1][0]+1}${IC.right}${R[S.sec+1][1]}</button>`:'';
+  const nextBtn=more?`<button class="nsec" data-act="sec" data-v="${S.sec+1}" style="left:50%;top:${ys(r1-1)+150+(r1%5?0:RX)}px">Lessons ${R[S.sec+1][0]+1}${IC.right}${R[S.sec+1][1]}</button>`:'';
   return `<div class="mhead"><div class="seg secs ${R.length>3?'s4':''}">${segH}</div></div><div class="map" style="height:${H}px;width:${MW}px;margin:0 calc((100% - ${MW}px)/2)"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" fill="none" style="stroke:light-dark(#d4f5b8,#1f4a2c)" stroke-width="62" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#5a6472" stroke-width="40" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-dasharray="16 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${decos.join('')}${nodes}${chests.join('')}${nextBtn}</div>${endCard(G,r1)}
   <div class="fabs"><button class="fab" data-act="go-cur" aria-label="Go to your lesson">${IC.down}</button></div>`;
 }
