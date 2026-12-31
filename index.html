@@ -1048,7 +1048,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b115';
+const BUILD='b116';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1533,7 +1533,7 @@ const seenRoad=i=>{const g=grp(i);g&&LS.set(g==1?'scHz':'scSt','1')};
 function mapView(){
   const L=lessons(),b=B(),R=secs();if(S.sec==null||S.sec>=R.length)S.sec=homeSec();
   const [r0,r1]=R[S.sec],G=grp(r0),hz=G>0,n=r1-r0,cur=curOf(G),curIn=cur>=r0&&cur<r1,more=!hz&&!!R[S.sec+1]&&!grp(R[S.sec+1][0]);
-  const step=190,top0=22+(curIn&&cur===r0?44:0),RX=hz?0:88,H=top0+(n-1)*step+(Math.floor((r1-1)/5)-Math.floor(r0/5)+(more&&r1%5==0?1:0))*RX+(more?228:130),MW=Math.min(940,document.documentElement.clientWidth)||400,CX=50,
+  const MW=Math.min(940,document.documentElement.clientWidth)||400,step=MW<600?232:190,/* a phone is narrow, so the lessons stand further apart from top to bottom */top0=22+(curIn&&cur===r0?44:0),RX=hz?0:MW<600?64:88,H=top0+(n-1)*step+(Math.floor((r1-1)/5)-Math.floor(r0/5)+(more&&r1%5==0?1:0))*RX+(more?95+step*.7:130),CX=50,
     /* every step is the same curve: middle, left, middle, right. The road uses the free width of the screen */
     AP=Math.max(60,Math.min(250,MW/2-84)),AMP=AP/MW*100,WV=[0,-1,0,1],xs=i=>CX+AMP*WV[(i-r0)%4],px=v=>CX+v/MW*100,ys=i=>top0+(i-r0)*step+(Math.floor(i/5)-Math.floor(r0/5))*RX;   /* RX: a longer road where a review stop stands */
   /* road like the Chinese app: straight down, a rounded corner, across, a rounded corner, straight down (x in %, y in px) */
@@ -1565,7 +1565,7 @@ function mapView(){
   const segs=R.map((r,k)=>{const h=grp(r[0]),p=L.slice(r[0],r[1]).filter((_,j)=>passed(r[0]+j)).length,t=r[1]-r[0];return `<button class="${S.sec==k?'on':''}" data-act="sec" data-v="${k}" aria-pressed="${S.sec==k}"><span class="sr">${h?GRN[h].trim():`${r[0]+1}${IC.right}${r[1]}`}</span><small class="${p==t?'ok':''}">${p==t?'All<i> passed</i>':`${p}/${t}<i> passed</i>`}</small>${h?`<small class="xq">${h==1?MOCK.haz:MOCK.sit} in exam</small>`:''}${h&&!p&&!LS.get(h==1?'scHz':'scSt')&&S.sec!=k?'<i class="new">New</i>':''}</button>`});
   /* the lesson roads (1-20, 21-41) are one part of the test: they share one white tab */
   const nl=R.filter(r=>!grp(r[0])).length,segH=`<div class="sgl ${G?'':'on'}">${segs.slice(0,nl).join('')}<small class="xq">${MOCK.n-MOCK.haz-MOCK.sit} in exam</small></div>${segs.slice(nl).join('')}`;
-  const nextBtn=more?`<button class="nsec" data-act="sec" data-v="${S.sec+1}" style="left:50%;top:${ys(r1-1)+150+(r1%5?0:RX)}px">Lessons ${R[S.sec+1][0]+1}${IC.right}${R[S.sec+1][1]}</button>`:'';
+  const nextBtn=more?`<button class="nsec" data-act="sec" data-v="${S.sec+1}" style="left:50%;top:${ys(r1-1)+17+step*.7+(r1%5?0:RX)}px">Lessons ${R[S.sec+1][0]+1}${IC.right}${R[S.sec+1][1]}</button>`:'';
   return `<div class="mhead"><div class="seg secs ${R.length>3?'s4':''}">${segH}</div></div><div class="map" style="height:${H}px;width:${MW}px;margin:0 calc((100% - ${MW}px)/2)"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" fill="none" style="stroke:light-dark(#d4f5b8,#1f4a2c)" stroke-width="62" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#5a6472" stroke-width="40" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-dasharray="16 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${decos.join('')}${nodes}${chests.join('')}${nextBtn}</div>${endCard(G,r1)}
   <div class="fabs"><button class="fab" data-act="go-cur" aria-label="Go to your lesson">${IC.down}</button></div>`;
 }
