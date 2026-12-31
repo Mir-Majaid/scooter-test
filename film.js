@@ -1,6 +1,6 @@
 /* Two short films (menu): part 'exam' = the real written test, part 'app' = how the app works.
    The app film shows real screens of the app (film/*.webp, made by src/film-shots.py).
-   Everything is drawn on one canvas as a function of the time t in seconds (exam: 0 to 68, app: 0 to 58; it plays RATE times as fast), so it can pause, jump and play again.
+   Everything is drawn on one canvas as a function of the time t in seconds (exam: 0 to 68, app: 0 to 67; it plays RATE times as fast), so it can pause, jump and play again.
    openFilm() in index.html loads this file and calls BaoFilm({...}). It returns {close, seek, draw}. */
 window.BaoFilm = o => {
   const { host, pics, sound, onSound, onEnd, onClose, calm, n } = o, exam = o.part != 'app', T0 = 0;
@@ -9,7 +9,7 @@ window.BaoFilm = o => {
   const pop = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2);
   const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const T = exam ? { sign: [6.9, 9.3], pts: 11.2, ptsEnd: 19.6, kind: [21, 37, 49.7], q: [25, 28.4, 31.8, 35.2], zoom: 38.6, vid: 39.8, stop: 43.8, pick: 46, out: 47.6, sit: 52.4, ring: 55.4, sum: 57.8, office: 63, end: 68 }
-    : { way: [2.500, 3.100, 3.700], phone: 5.2, away: 49.8, home: 53, end: 58.5 };
+    : { way: [2.500, 3.100, 3.700], phone: 5.2, away: 58.4, home: 61.6, end: 67.1 };
   let fast = !!o.fast, RATE = 1.15 * (fast ? 1.5 : 1);   /* the 1.5x button in the bar */
   const COL = ['#46a302', '#1489cf', '#e07f00'], DOT = ['#7be02a', '#4cc4ff', '#ffb84d'], KIND = [[n.q, 'Signs, rules', 'and safety'], [n.haz, 'Hazard', 'real videos'], [n.sit, 'Situation', 'pictures']];
   /* the app film: from which second, which screen, how it comes in, where the finger taps and when, the part to look at (x, y, zoom),
@@ -17,9 +17,10 @@ window.BaoFilm = o => {
   const SC = [[5.2, 'home', 'cut', 195, 221, 7.5, [195, 150, 1.12], ['Each circle is one lesson', 308, 195]], [7.7, 'lesson', 'right', 195, 438, 10.2, [195, 330, 1.12], ['A lesson has 3 steps', 668, 195]], [10.4, 'q1', 'up', 195, 393, 12.2, [195, 200, 1.1], ['Choose an answer', 482, 195]], [12.3, 'q1-sel', 'cut', 195, 717, 14, [195, 500, 1.06], ['Then tap Check', 628, 195, 1]],
     [14.1, 'q1-bad', 'cut', 195, 717, 16.4, [195, 600, 1.1], ['The right one is green', 482, 195]], [16.6, 'q-ok3', 'right', 195, 717, 17.6, [195, 380, 1], ['Do the other questions', 494, 195]], [17.8, 'q-ok6', 'right', 195, 717, 18.7, [195, 380, 1]], [18.9, 'q-fix', 'fade', 0, 0, 0, [195, 150, 1.12], ['The wrong one comes back', 540, 195]],
     [21.1, 'q-again', 'fade', 195, 321, 22.9, [195, 120, 1.12], ['Now get it right', 482, 195]], [23, 'q-again-sel', 'cut', 195, 717, 23.8, [195, 500, 1.06]], [23.9, 'q-fixed', 'cut', 195, 717, 25.2, [195, 640, 1.12]], [25.4, 'lesson-p1', 'left', 195, 512, 27.3, [195, 330, 1.12], ['Next: Part 2', 655, 195]],
-    [27.5, 'lesson-p2', 'fade', 195, 586, 29.6, [195, 380, 1.12], [`Then the test: ${n.tn} of 20 to pass`, 682, 195]], [29.8, 'home2', 'left', 172, 30, 32, [195, 150, 1.12], ['Lesson 2 is open', 455, 114]], [32.2, 'mistakes', 'right', 0, 0, 0, [195, 150, 1.12], ['Your mistakes are saved here', 500, 195]], [34.4, 'home3', 'left', 90, 30, 36, [120, 20, 1.14], ['Your daily flame', 88, 90]],
+    [27.5, 'lesson-p2', 'fade', 195, 586, 29.6, [195, 380, 1.12], [`Then the test: ${n.tn} of 20 to pass`, 682, 195]], [29.8, 'home2', 'left', 172, 30, 32, [195, 150, 1.12], ['Lesson 2 is open', 455, 84]], [32.2, 'mistakes', 'right', 0, 0, 0, [195, 150, 1.12], ['Your mistakes are saved here', 500, 195]], [34.4, 'home3', 'left', 90, 30, 36, [120, 20, 1.14], ['Your daily flame', 88, 90]],
     [36.2, 'streak', 'cut', 0, 0, 0, [195, 200, 1.1], ['Learn every day: it grows', 484, 195]], [38.6, 'practice', 'fade', 195, 311, 40.8, [195, 150, 1.12], [`Mock test: after ${n.mk} lessons`, 398, 195]], [41, 'mock', 'up', 250, 717, 43.2, [195, 150, 1.12], [`${n.all} questions, ${n.min} minutes`, 96, 352]], [43.4, 'mock-mid', 'right', 250, 717, 44.7, [195, 380, 1.04], ['Just like the real test', 92, 195]],
-    [44.9, 'mock-end', 'fade', 0, 0, 0, [195, 330, 1.1], [`${n.need} right is a pass`, 590, 195]], [47.2, 'practice3', 'left', 0, 0, 0, [195, 200, 1.14], ['Pass it 3 times in a row', 442, 195]]];
+    [44.9, 'mock-end', 'fade', 0, 0, 0, [195, 330, 1.1], [`${n.need} right is a pass`, 590, 195]], [47.2, 'practice3', 'left', 0, 0, 0, [195, 200, 1.14], ['Pass it 3 times in a row', 442, 195]],
+    [49.6, 'practice4', 'cut', 0, 0, 0, [105, 260, 1.1], ['Hardest: wrong 3 times', 566, 103]], [52, 'star-q', 'right', 352, 92, 54.2, [280, 120, 1.16], ['Hard for you? Tap the star', 150, 352]], [54.4, 'star-on', 'cut', 0, 0, 0, [280, 120, 1.16]], [55.4, 'practice4', 'left', 0, 0, 0, [285, 260, 1.1], ['Then find it here: Starred', 566, 288]]];
   /* read out by a screen reader; the same words are in the picture */
   const CAP = exam ? [
     [0.8, 4.8, 'This is the written part of Taiwan’s motorcycle test.'],
@@ -29,7 +30,7 @@ window.BaoFilm = o => {
     [35.8, 39.2, `Next, <b>${n.haz} Hazard</b> questions.`], [39.4, 43.6, 'You watch a short, real video. <b>See the danger early.</b>'], [43.8, 47.4, 'Then choose the safe thing to do.'],
     [49, 52.6, `Last, <b>${n.sit} Situation</b> questions. These are pictures, not videos.`], [52.7, 55.3, 'Who wears the helmet the right way?'], [55.4, 57.6, '<b>C.</b> A motorcycle helmet, with the strap closed.'],
     [57.8, 60.9, `${n.q}, ${n.haz} and ${n.sit}. Together that makes <b>${n.all}</b>.`], [61.1, 64.6, 'You take the test at the <b>Motor Vehicles Office</b>.'], [64.7, 68.1, `<b>${n.need} right answers</b>, and you pass.`]]
-  : [[0.4, 2.3, 'How the app works.'], [2.4, 5, `The app has 3 roads: Lessons, Hazard and Situation.`], ...SC.map((s, i) => [s[0], SC[i + 1] ? SC[i + 1][0] : T.away, s[7] ? s[7][0] + '.' : '']).filter(x => x[2]), [T.home, 59, 'You are ready for the real test.']];
+  : [[0.4, 2.3, 'How the app works.'], [2.4, 5, `The app has 3 roads: Lessons, Hazard and Situation.`], ...SC.map((s, i) => [s[0], SC[i + 1] ? SC[i + 1][0] : T.away, s[7] ? s[7][0] + '.' : '']).filter(x => x[2]), [T.home, T.end, 'You are ready for the real test.']];
   /* c: = one of the sound files of the app (snd/). The right answers go up, like in the app */
   const SFX = exam ? [[2.2, 'whoosh'], [6.4, 'c:pop'], [8.8, 'c:pop'], [T.pts, 'c:pop'], [12.4, 'c:ok'], [16.600, 'c:cheer'], ...T.kind.map(g => [g - .6, 'c:pop']), ...T.q.slice(0, 3).flatMap((g, i) => [[g, 'c:pop'], [g + 1.900, 'c:ok' + (i ? i + 1 : '')]]), [T.zoom + .2, 'whoosh'], [T.stop, 'alert'], [T.pick, 'c:ok4'], [T.out, 'whoosh'], [T.sit, 'c:pop'], [T.ring, 'c:ok5'], [T.sum, 'c:pop'], [T.office + .9, 'c:done']]
   : [...T.way.map(g => [g, 'c:pop']), ...SC.filter(s => s[5]).map(s => [s[5], 'c:pop']), [14.150, 'c:bad'], [16.800, 'c:ok'], [18, 'c:ok2'], [23.950, 'c:ok3'], [29.900, 'c:done'], [36.300, 'c:streak'], [45, 'c:done'], [T.home, 'c:win']];
@@ -51,7 +52,7 @@ window.BaoFilm = o => {
     sat = Math.max(0, parseFloat(getComputedStyle(host.querySelector('.fx')).top) - 8 || 0) / U; B = {}; B.wx = exam ? -9e4 : D(4) + cx - bx; OW = D(exam ? T.office : T.home) + cx - bx + 6;   /* the signpost of the app film: where it stands */
   }
   /* ---------- how fast Bao rides (time, speed) and how far he is ---------- */
-  const V = !exam ? [[0, 230], [1.600, 230], [2.700, 0], [4.900, 0], [6, 60], [49, 60], [50.200, 200], [51.600, 230], [T.home, 0], [99, 0]]
+  const V = !exam ? [[0, 230], [1.600, 230], [2.700, 0], [4.900, 0], [6, 60], [T.away - .8, 60], [T.away + .4, 200], [T.away + 1.8, 230], [T.home, 0], [99, 0]]
     : [[0, 150], [4, 170], [5.4, 110], [10.4, 110], [11.6, 60], [19, 60], [19.8, 120], [24, 130], [25.2, 34], [34.8, 34], [35.6, 125], [38, 110], [39, 30], [40, 20], [47.6, 20], [48.8, 60], [49.3, 165], [51.8, 165], [53, 34], [57, 34], [57.8, 240], [60.6, 240], [61.6, 210], [T.office, 0], [99, 0]];
   function D(t) { let d = 0; for (let i = 1; i < V.length; i++) { const [a, va] = V[i - 1], [b, vb] = V[i]; if (t <= a) break; const k = Math.min(1, (t - a) / (b - a)), v = va + (vb - va) * k; d += (va + v) / 2 * k * (b - a); } return d; }
   const speed = t => { if (t <= T0) return V[0][1]; for (let i = 1; i < V.length; i++) if (t <= V[i][0]) return mix(V[i - 1][1], V[i][1], lin(t, V[i - 1][0], V[i][0])); return 0; };
@@ -59,7 +60,7 @@ window.BaoFilm = o => {
   /* ---------- pictures ---------- */
   const P = {}, wait = [];
   const load = (k, src) => { if (!src) return; const im = new Image(); wait.push(new Promise(r => { im.onload = () => { P[k] = im; r(); }; im.onerror = r; })); im.src = src; };
-  for (const k of exam ? ['ride', 'hi'] : ['ride', 'cup']) load(k, `baov-${k}.webp`);
+  for (const k of ['side0', 'side1', 'side2', exam ? 'hi' : 'cup']) load(k, `baov-${k}.webp`);
   if (exam) { load('q', 'st/2001.webp'); o.qs.forEach((q, i) => q.pic && load('c' + i, q.pic)); load('poster', 'hv/4244.webp'); pics.forEach((s, i) => load('s' + i, s)); } else SC.forEach(s => load(s[1], `film/${s[1]}.webp`));
   const vid = document.createElement('video'); vid.muted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); if (exam) { vid.preload = 'auto'; vid.src = 'hv/4244.mp4'; try { vid.load(); } catch (e) {} }
 
@@ -96,7 +97,7 @@ window.BaoFilm = o => {
   const post = (x, y0) => { c.fillStyle = '#8d98a3'; c.fillRect(x - 3.5, y0, 7, gy - 20 - y0); c.fillStyle = '#6d7883'; c.fillRect(x + 1, y0, 2.5, gy - 20 - y0); };
   /* bushes that pass close to the camera */
   function front(t, dusk) { const d = D(t) * 1.65; for (let i = Math.floor((d - 200) / 330); i * 330 - d < vw + 200; i++) { const x = i * 330 - d + 120 * rnd(i + 3), y = gy + 132 + 26 * rnd(i); c.globalAlpha = .95; for (const [a, b, r] of [[0, 0, 34], [36, -10, 40], [76, 2, 32]]) disc(x + a, y + b, r, blend('#4aa52f', '#273248', dusk)); for (let q = 0; q < 4; q++) disc(x + 12 + q * 20, y - 14 + 12 * rnd(i + q), 4, ['#ffd43b', '#ff8fb4', '#fff', '#ffd43b'][q]); c.globalAlpha = 1; } }
-  function rider(t, x = bx) { const v = speed(t), y = gy + 34 + (v > 5 ? Math.sin(t * 17) * 1.5 + Math.sin(t * 5) * 1.3 : 0), tilt = -.012 - v / 9000; if (v > 90) { c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 3; c.lineCap = 'round'; for (let i = 0; i < 4; i++) { const k = (t * 2.4 + i * .27) % 1; c.globalAlpha = (1 - k) * .8; c.beginPath(); c.moveTo(x - 66 - k * 90, y - 24 - i * 21); c.lineTo(x - 66 - k * 90 - 26, y - 24 - i * 21); c.stroke(); } c.globalAlpha = 1; } if (v > 5) for (let i = 0; i < 3; i++) { const k = (t * 1.7 + i / 3) % 1; c.globalAlpha = .4 * (1 - k); disc(x - 58 - k * 44, y - 24 - k * 13, 4 + k * 10, '#fff'); } c.globalAlpha = 1; bao('ride', x, y, 150, tilt); return { x: x - 66.200 + 60.500, y: y - 150 + 27.700 }; }
+  function rider(t, x = bx) { const v = speed(t), y = gy + 34 + (v > 5 ? Math.sin(t * 17) * .6 : 0), fr = Math.floor((D(t) + x) / 8.7) % 3; if (v > 90) { c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 3; c.lineCap = 'round'; for (let i = 0; i < 4; i++) { const k = (t * 2.4 + i * .27) % 1; c.globalAlpha = (1 - k) * .8; c.beginPath(); c.moveTo(x - 90 - k * 90, y - 24 - i * 21); c.lineTo(x - 90 - k * 90 - 26, y - 24 - i * 21); c.stroke(); } c.globalAlpha = 1; } if (v > 5) for (let i = 0; i < 3; i++) { const k = (t * 1.7 + i / 3) % 1; c.globalAlpha = .4 * (1 - k); disc(x - 74 - k * 44, y - 16 - k * 13, 4 + k * 10, '#fff'); } c.globalAlpha = 1; bao('side' + (fr + 3) % 3, x, y, 142); return { x: x - 2.5, y: y - 91 }; }
 
   /* ---------- 50 dots at the top, with the names of the three kinds: they fill as Bao meets each kind ---------- */
   function dots(t) {

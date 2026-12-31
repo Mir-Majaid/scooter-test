@@ -73,4 +73,9 @@ with sync_playwright() as p:
     shot('mock-end'); print('mock end:', g.inner_text('#ses')[:200].replace('\n', ' | '))
     # three passed in a row
     g.evaluate("()=>{const s=JSON.parse(localStorage.scooterTW),m=s.bank2026.mock,l=m[m.length-1];m.push({...l},{...l});s.ts=Date.now()+5e3;localStorage.scooterTW=JSON.stringify(s)}")
-    g.reload(wait_until='domcontentloaded'); g.wait_for_timeout(2500); close(); J('[data-act=tab][data-v=practice]', 600); g.evaluate('scrollTo(0,0)'); shot('practice3'); print(json.dumps(taps))
+    g.reload(wait_until='domcontentloaded'); g.wait_for_timeout(2500); close(); J('[data-act=tab][data-v=practice]', 600); g.evaluate('scrollTo(0,0)'); shot('practice3')
+    # Hardest and Starred: a question with its star, then both boxes with something in them
+    J('[data-act=tab][data-v=learn]', 600); J('[data-act=sec][data-v="0"]', 600); J('.lb[data-v="3"]', 600); J('#app .ls button', 800); shot('star-q', '#ses .star'); J('#ses .star', 300); shot('star-on'); J('#ses .x', 500)
+    if g.locator('.mkc .no1').count(): J('.mkc .no1', 500)
+    g.evaluate("()=>{const s=JSON.parse(localStorage.scooterTW),b=s.bank2026;for(const n of [24,57,133])b.w3[n]=[3,0];s.ts=Date.now()+9e3;localStorage.scooterTW=JSON.stringify(s)}")
+    g.reload(wait_until='domcontentloaded'); g.wait_for_timeout(2500); close(); J('[data-act=tab][data-v=practice]', 600); g.evaluate('scrollTo(0,0)'); shot('practice4', '[data-act=list][data-v=focus]', '[data-act=list][data-v=starred]'); print(json.dumps(taps))

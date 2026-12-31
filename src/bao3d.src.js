@@ -80,6 +80,8 @@ class Bao{
     this.tails=[this.ribbon(7,.15,.15),this.ribbon(6,.145,.125)];
     /* feet */
     this.feet=[-1,1].map(s=>{const f=add(T,new SphereGeometry(.25,32,24),this.bunMat);f.scale.set(1,.62,1.2);f.position.set(.36*s,.14,.16);return f});
+    /* legs, only while he sits on the scooter: thigh, knee and shin, from his body down to the feet on the floor of the scooter */
+    this.legs=[-1,1].map(()=>({t:add(T,new CylinderGeometry(.165,.18,1,28),this.bunMat),k:add(T,new SphereGeometry(.18,28,20),this.bunMat),c:add(T,new CylinderGeometry(.18,.15,1,28),this.bunMat)}));
     /* arms: soft bending tubes with a round hand */
     this.arms=[-1,1].map(s=>this.arm(s));
     this.hairNow=()=>this.buildHair(add);this.buildHelmet(add);this.buildScooter(add);this.buildRules(add);this.hair0=0;
@@ -218,6 +220,9 @@ class Bao{
     /* rider */
     this.root.position.set(0,1.0,-.56);this.jump.position.set(0,hop/SC,0);this.jump.scale.set(1+sq*.5,1-sq,1+sq*.5);this.jump.rotation.set(lean,0,sway);this.turn.rotation.y=f.by||0;
     const hh=E.s(cl(hop/.28));this.feet.forEach((o,i)=>{const k=i?1:-1;o.position.set(mix(.36,.34,hh)*k,mix(-.42,.02,hh),mix(.86,.22,hh));o.rotation.x=mix(-.05,.5,hh)});
+    this.legs.forEach((g,i)=>{const on=hh<.04&&!this.noLegs;g.t.visible=g.k.visible=g.c.visible=on;if(!on)return;const k=i?1:-1,q=(x,y,z)=>this.turn.worldToLocal(this.chas.localToWorld(V(x*k,y,z))),
+        hip=q(.2,1.12,-.1),kn=q(.26,1.02,.33),ft=q(.2,.585,.3),bone=(m,a,b)=>{const d=b.clone().sub(a),l=d.length();m.position.copy(a).addScaledVector(d,.5);m.scale.set(1,l,1);m.quaternion.setFromUnitVectors(V(0,1,0),d.divideScalar(l))};
+      bone(g.t,kn,hip);g.k.position.copy(kn);bone(g.c,ft,kn);const o=this.feet[i];o.position.copy(ft);o.position.z+=.06;o.rotation.set(0,-this.turn.rotation.y,0)});
     this.helmet.position.set(0+(f.hx||0),1.29+(f.hy||0)-sq*.05,(f.hz||0));this.helmet.rotation.set(nod*.35+(f.hrx||0),0,f.hrz||0);this.shield(f.gog??1);const off=Math.max(Math.abs(f.hx||0),Math.abs(f.hy||0));this.web.visible=off<.1;
     this.hair.visible=this.warming||off>.003;   /* under the helmet it need not be drawn */
     this.setTuft(Math.max(0,this.spring('tuft',cl(off/.34),260,11,h)));

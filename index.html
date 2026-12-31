@@ -97,7 +97,6 @@ svg.pr{position:absolute;inset:-5px;width:82px;height:82px;transform:rotate(-90d
 .deco{position:absolute;width:54px;height:58px;margin:-29px 0 0 -27px;z-index:0;pointer-events:none}
 .deco svg{width:100%;height:100%;display:block}
 .deco{opacity:.28;filter:grayscale(.5)}
-.deco.sm{width:40px;height:43px;margin:-21px 0 0 -20px}
 .scoot{position:absolute;left:0;top:0;z-index:1;width:42px;height:67px;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
 .scoot svg{width:100%;height:100%;display:block}
 .mhead{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:5;display:flex;gap:10px;align-items:center;margin:-16px -16px 0;padding:12px 16px 10px;background:light-dark(rgba(255,255,255,.92),rgba(22,48,42,.92));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
@@ -392,6 +391,7 @@ h1.pg{font-size:34px;margin:6px 0 14px;font-weight:800}
 .drawer .dh b{font-size:24px;font-weight:900}
 /* ===== b68: one consistent look ===== */
 @font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url(nunito.woff2) format('woff2')}
+html,body{overscroll-behavior-x:none}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 button,.map,.tabs,.top,.b3i{-webkit-user-select:none;user-select:none}
 img{-webkit-touch-callout:none}
@@ -527,6 +527,7 @@ img{-webkit-touch-callout:none}
 .sub{margin:-6px 0 14px;font-size:15px;font-weight:700;color:var(--mute);line-height:1.4}
 .empty{text-align:center;padding:24px 0}
 .empty .b3i{height:170px;margin:0 auto 10px}
+.empty .go{margin-top:18px}
 .empty h2{margin:0;font-size:22px;font-weight:900}
 .empty p{margin:6px auto 0;max-width:44ch;text-wrap:balance;font-weight:700;color:var(--mute)}
 /* signs */
@@ -534,6 +535,10 @@ img{-webkit-touch-callout:none}
 .sfl:focus{border-color:var(--selB)}
 .cats{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:2px 16px 10px;scrollbar-width:none;scroll-padding:0 16px}
 .cats::-webkit-scrollbar{display:none}
+.tl b em{font-style:normal;display:inline-block;min-width:20px;margin-left:2px;padding:0 6px;border-radius:10px;background:light-dark(#e1e8eb,#33504a);font-size:13px;line-height:20px;text-align:center}
+.catw{display:flex;align-items:center;gap:6px;margin:12px 0 10px}.catw .cats{flex:1;min-width:0;margin:0;padding:2px;scroll-padding:0}.catw .rb{flex:none;width:40px;height:40px}.catw .rb:disabled{opacity:.3}
+.rule.sqz{display:block;text-align:center;padding:14px 16px 12px}.rule.sqz p{margin:0 0 10px;text-wrap:balance}.rule.sqz .go{display:block;width:100%;margin:0;min-height:48px;font-size:16.5px}.rule.sqz small{display:block;margin-top:10px;font-size:13px;font-weight:700;color:var(--mute)}
+.sqp{display:flex;gap:4px;margin:0 0 12px}.sqp i{flex:1;height:8px;border-radius:4px;background:light-dark(#d9e0e4,#33504a)}.sqp i.on{background:#58cc02}
 .cats button{flex:none;min-height:40px;padding:0 15px;border:0;border-radius:99px;background:var(--chip);color:var(--ink);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .cats button.on{background:var(--ink);color:light-dark(#fff,#0f2420)}
 .rule{display:flex;align-items:center;gap:12px;margin:4px 0 12px;padding:12px 14px;border-radius:18px;background:var(--tile);font-size:15px;font-weight:700;line-height:1.4}
@@ -955,6 +960,9 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 /* light blue, so the bar is not lost on the white page. Green stays for "chosen" and "done" */
 .mhead .secs.s4{background:light-dark(#dcebf6,#17394a);box-shadow:inset 0 0 0 1px light-dark(#c0d9ea,#2b5a72)}
 .secs.s4 .xq{color:light-dark(#0f6399,#7fd2fa)}.secs.s4 button.on .sr{color:light-dark(#3d7600,#aef56a)}.secs.s4 .sgl button.on small:not(.ok){color:light-dark(#4f625c,#dcebe4)}
+@media(max-width:340px){.nsec{font-size:14px;padding:11px 10px}}
+/* wide screens: the road is wider than the page, so the bar above it goes over the full width too */
+@media(min-width:521px){.mhead{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.mhead::before{content:'';position:absolute;z-index:-1;inset:0 -50vw;background:light-dark(rgba(255,255,255,.94),rgba(22,48,42,.94));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
 /* daily review in the bottom bar: the number shows how many wait */
 .rvi{position:relative;display:block;height:30px}.rvi svg{transform:rotate(180deg)}#rvn{position:absolute;top:-5px;left:20px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#d23b3b;color:#fff;font:900 12px/20px Nunito,sans-serif;text-align:center;box-shadow:0 0 0 2px light-dark(#fff,#16302a)}#rvn[hidden]{display:none}
 .tabs button.due1{opacity:1;filter:none}
@@ -1038,7 +1046,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b111';
+const BUILD='b112';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1068,7 +1076,7 @@ function mergeST(a,b){const nw=(a.ts||0)>=(b.ts||0)?a:b,od=nw===a?b:a,r=Object.a
   const each=(k,f)=>{const p=x[k]||{},q=y[k]||{},o={};for(const n of uni(Object.keys(p),Object.keys(q)))o[n]=n in p&&n in q?f(p[n],q[n]):n in p?p[n]:q[n];z[k]=o};
   each('best',top);each('stp',top);each('seen',top);each('last',keep);each('fix',keep);each('rev',keep);
   each('srs',(p,q)=>p[1]===q[1]?(p[0]>=q[0]?p:q):p[1]>q[1]?p:q);
-  if(x.w3||y.w3)each('w3',keep);
+  if(x.w3||y.w3)each('w3',keep);if(x.sq||y.sq)each('sq',top);
   z.wrong=uni(x.wrong,y.wrong).sort((p,q)=>p-q);z.star=uni(x.star,y.star);z.res=x.res||{};
   const t=new Set();z.mock=[...(x.mock||[]),...(y.mock||[])].filter(m=>!t.has(m.t)&&t.add(m.t)).sort((p,q)=>p.t-q.t).slice(-20);
   r[BK]=z;r.days=uni(a.days,b.days).sort();
@@ -1392,11 +1400,30 @@ setTimeout(vcheck,2500);document.addEventListener('visibilitychange',()=>{if(doc
 /* ---------- phone back button and back swipe: close the top screen, do not leave the app ---------- */
 const layer=()=>FM?'film':$('.zoom')?'zoom':$('.mkc')?'sheet':MN.open?'menu':X||F?'ses':$('#gate')?'':S.view=='lesson'?'lesson':S.view=='list'||S.view=='admin'?'list':S.tab!='learn'?'tab':'';
 function guard(){document.documentElement.classList.toggle('lock',!!(X||F||FM||$('#gate')));if(layer()&&!(history.state&&history.state.g))try{history.pushState({g:1},'')}catch(e){}}
-addEventListener('popstate',()=>{const l=layer();if(!l)return;
+function closeTop(){const l=layer();if(!l)return;
   if(l=='film')closeFilm();else if(l=='zoom')$('.zoom').remove();else if(l=='sheet')closeSheet();else if(l=='menu')menuToggle();
   else if(l=='ses'){if(X&&X.back!=null){X.back=null;showQ(false,'')}else leave()}
   else if(l=='lesson')goMap();else if(l=='list')listBack();else setTab('learn');
-  guard()});
+  guard()}
+addEventListener('popstate',closeTop);
+/* Safari's own back swipe covers the page with an old (often white) picture for up to some seconds. So the app does the swipe itself, at once.
+   iPhone and iPad: a finger that starts at the left edge. Computer: two fingers to the right on the touchpad */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1){
+  let E0=null;
+  const box=n=>{for(;n&&n.nodeType==1&&n!==document.body;n=n.parentNode)if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY))return n;return null};
+  document.addEventListener('touchstart',e=>{E0=null;const t=e.touches[0];if(e.touches.length>1||t.clientX>22||!e.cancelable||e.target.closest('input,textarea,video'))return;
+    e.preventDefault();E0={x:t.clientX,y:t.clientY,ly:t.clientY,t:e.target,b:box(e.target),m:''}},{passive:false});
+  document.addEventListener('touchmove',e=>{if(!E0)return;const t=e.touches[0],dx=t.clientX-E0.x,dy=t.clientY-E0.y;
+    if(!E0.m&&Math.hypot(dx,dy)>8)E0.m=Math.abs(dx)>Math.abs(dy)?'x':'y';
+    if(E0.m=='y')(E0.b||window).scrollBy(0,E0.ly-t.clientY);E0.ly=t.clientY},{passive:true});
+  document.addEventListener('touchend',e=>{const s=E0;E0=null;if(!s)return;
+    if(!s.m){const b=s.t.closest('button,a,[data-act]')||s.t;b.isConnected&&b.click&&b.click()}else if(s.m=='x'&&e.changedTouches[0].clientX-s.x>50)closeTop()},{passive:true});
+  document.addEventListener('touchcancel',()=>{E0=null},{passive:true})}
+else if(matchMedia('(pointer:fine)').matches){let WX=0,WT=0,WD=false;
+  addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.5)return;
+    for(let n=e.target;n&&n.nodeType==1&&n!==document.body;n=n.parentNode)if(n.scrollWidth>n.clientWidth+1&&/auto|scroll/.test(getComputedStyle(n).overflowX))return;
+    e.cancelable&&e.preventDefault();clearTimeout(WT);WT=setTimeout(()=>{WX=0;WD=false},180);
+    WX+=e.deltaX;if(!WD&&WX<-90){WD=true;closeTop()}},{passive:false})}
 
 /* ---------- menu ---------- */
 let MN={open:false};
@@ -1483,20 +1510,17 @@ function openFilm(part){if(FM)return;MN.open=false;menuShow();noToast();hush();
 function closeFilm(){if(!FM)return;const f=FM;FM=null;try{f.close()}catch(e){}const h=$('#film');h&&h.remove();guard()}
 /* ---------- the road (home) ---------- */
 const SPK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>';
+/* only things of the road: traffic light, cone, sign */
 const DECO=[
- '<svg viewBox="0 0 60 64"><ellipse cx="30" cy="60" rx="18" ry="3.5" fill="rgba(0,0,0,.12)"/><rect x="27" y="38" width="6" height="22" rx="2" fill="#a0672e"/><circle cx="30" cy="26" r="17" fill="#58cc02"/><circle cx="20" cy="32" r="11" fill="#4cb802"/><circle cx="40" cy="32" r="11" fill="#4cb802"/><circle cx="25" cy="19" r="6" fill="#8ee53f"/></svg>',
- '<svg viewBox="0 0 60 64"><ellipse cx="30" cy="60" rx="16" ry="3.5" fill="rgba(0,0,0,.12)"/><rect x="5" y="22" width="40" height="38" rx="3" fill="#ffd8a8"/><path d="M1 25 25 6l24 19z" fill="#ff5a5a"/><rect x="11" y="32" width="10" height="10" rx="2" fill="#49c0f8"/><rect x="29" y="40" width="10" height="20" rx="2" fill="#a0672e"/><rect x="45" y="30" width="12" height="30" rx="3" fill="#ffe6c4"/><rect x="48" y="34" width="6" height="6" rx="1" fill="#49c0f8"/></svg>',
  '<svg viewBox="0 0 60 64"><ellipse cx="30" cy="60" rx="12" ry="3" fill="rgba(0,0,0,.12)"/><rect x="28" y="24" width="4" height="36" fill="#6b7280"/><rect x="21" y="2" width="18" height="34" rx="5" fill="#2f2f2f"/><circle cx="30" cy="10" r="4.5" fill="#ff4b4b"/><circle cx="30" cy="19" r="4.5" fill="#ffc800"/><circle cx="30" cy="28" r="4.5" fill="#58cc02"/></svg>',
- '<svg viewBox="0 0 60 64"><ellipse cx="30" cy="60" rx="17" ry="3.5" fill="rgba(0,0,0,.12)"/><path d="M30 2 46 30H14z" fill="#2fbf8a"/><path d="M30 14 50 46H10z" fill="#22997a"/><rect x="27" y="46" width="6" height="14" fill="#a0672e"/></svg>',
- '<svg viewBox="0 0 60 64"><ellipse cx="30" cy="60" rx="13" ry="3" fill="rgba(0,0,0,.12)"/><rect x="28" y="28" width="4" height="32" fill="#9aa3ad"/><circle cx="30" cy="20" r="15" fill="#1899f6" stroke="#fff" stroke-width="3"/><path d="M22 20h14M31 14l6 6-6 6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  '<svg viewBox="0 0 60 64"><ellipse cx="30" cy="60" rx="14" ry="3" fill="rgba(0,0,0,.12)"/><path d="M24 14h12l8 44H16z" fill="#ff8a00"/><path d="M22 26h16l2 9H20zM19 42h22l2 9H17z" fill="#fff"/><rect x="12" y="56" width="36" height="5" rx="2" fill="#e57800"/></svg>',
- '<svg viewBox="0 0 60 64"><ellipse cx="30" cy="60" rx="22" ry="3.5" fill="rgba(0,0,0,.1)"/><circle cx="16" cy="48" r="11" fill="#58cc02"/><circle cx="32" cy="44" r="14" fill="#4cb802"/><circle cx="46" cy="49" r="10" fill="#58cc02"/><circle cx="20" cy="42" r="3" fill="#ff6fa3"/><circle cx="35" cy="36" r="3" fill="#ffd43b"/><circle cx="44" cy="45" r="3" fill="#fff"/><circle cx="28" cy="50" r="3" fill="#ff6fa3"/></svg>'];
+ '<svg viewBox="0 0 60 64"><ellipse cx="30" cy="60" rx="13" ry="3" fill="rgba(0,0,0,.12)"/><rect x="28" y="28" width="4" height="32" fill="#9aa3ad"/><circle cx="30" cy="20" r="15" fill="#1899f6" stroke="#fff" stroke-width="3"/><path d="M22 20h14M31 14l6 6-6 6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
 const SCOOT=`<svg viewBox="0 0 40 64" aria-hidden="true"><rect x="16.5" y="1" width="7" height="13" rx="3.5" fill="#2f2f2f"/><rect x="16.5" y="49" width="7" height="14" rx="3.5" fill="#2f2f2f"/>
 <path d="M20 6c6 0 9 4 9 10v26c0 6-3 10-9 10s-9-4-9-10V16c0-6 3-10 9-10z" fill="#ff5a5a"/><path d="M20 6c6 0 9 4 9 10v4H11v-4c0-6 3-10 9-10z" fill="#e03b3b"/><circle cx="20" cy="8.5" r="2.3" fill="#ffe066"/>
 <rect x="5" y="15" width="30" height="3.6" rx="1.8" fill="#2f2f2f"/><rect x="3" y="14" width="6" height="5.6" rx="2.6" fill="#555"/><rect x="31" y="14" width="6" height="5.6" rx="2.6" fill="#555"/>
 <ellipse cx="20" cy="34" rx="12" ry="7" fill="#ffe9c2" stroke="#e8c48c" stroke-width="1.5"/><path d="M9 32 6 20M31 32l3-12" stroke="#f2c98a" stroke-width="4.5" stroke-linecap="round"/>
 <circle cx="20" cy="31" r="8.5" fill="#58cc02"/><path d="M14 27a8 8 0 0 1 10-4" stroke="#b6f07a" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="14.5" y="23" width="11" height="3" rx="1.5" fill="#46a302"/></svg>`;
-const S={tab:'learn',view:'map',lesson:0,sec:null,signG:'all',signF:'',sv:'signs',list:'wrong',listN:40,from:'practice',mapY:null,just:null};
+const S={tab:'learn',view:'map',lesson:0,sec:null,signG:'warn',ruleG:0,sv:'signs',list:'wrong',listN:40,from:'practice',mapY:null,just:null};
 let GEO=null,CEN=true;try{history.scrollRestoration='manual'}catch(e){}
 const LCOL=[['#8ee000','#58cc02'],['#3fc6ff','#1899f6'],['#d78bff','#a855f7'],['#ffb02e','#ff8a00'],['#ff6fa3','#ff3d7f'],['#20e3c2','#00b8a0']];
 const secs=()=>{const n=NG(),a=[[0,Math.min(20,n)]];if(n>20)a.push([20,n]);GRS().forEach(g=>g&&a.push([g0(g),g0(g+1)]));return a};
@@ -1507,9 +1531,11 @@ const seenRoad=i=>{const g=grp(i);g&&LS.set(g==1?'scHz':'scSt','1')};
 function mapView(){
   const L=lessons(),b=B(),R=secs();if(S.sec==null||S.sec>=R.length)S.sec=homeSec();
   const [r0,r1]=R[S.sec],G=grp(r0),hz=G>0,n=r1-r0,cur=curOf(G),curIn=cur>=r0&&cur<r1,more=!hz&&!!R[S.sec+1]&&!grp(R[S.sec+1][0]);
-  const step=190,top0=22+(curIn&&cur===r0?44:0),H=top0+(n-1)*step+(more?228:130),MW=Math.min(520,document.documentElement.clientWidth)||400,CX=50,AMP=Math.max(10,Math.min(24,CX-(70/MW)*100)),xs=i=>CX-AMP*Math.sin((i-r0)*1.05),ys=i=>top0+(i-r0)*step;
+  const step=190,top0=22+(curIn&&cur===r0?44:0),H=top0+(n-1)*step+(more?228:130),MW=Math.min(940,document.documentElement.clientWidth)||400,CX=50,
+    /* every step is the same curve: middle, left, middle, right. The road uses the free width of the screen */
+    AP=Math.max(60,Math.min(250,MW/2-84)),AMP=AP/MW*100,WV=[0,-1,0,1],xs=i=>CX+AMP*WV[(i-r0)%4],px=v=>CX+v/MW*100,ys=i=>top0+(i-r0)*step;
   /* road like the Chinese app: straight down, a rounded corner, across, a rounded corner, straight down (x in %, y in px) */
-  const pts=[];for(let i=r0;i<r1;i++)pts.push([xs(i),ys(i)+36]);if(more)pts.push([xs(r1-1),ys(r1-1)+36+step*.7]); /* the road stops at the very last lesson */
+  const pts=[];for(let i=r0;i<r1;i++)pts.push([xs(i),ys(i)+36]);if(more)pts.push([CX,ys(r1-1)+36+step*.7]); /* the road stops at the very last lesson */
   const L3=(a,b)=>[a,[a[0]+(b[0]-a[0])/3,a[1]+(b[1]-a[1])/3],[a[0]+(b[0]-a[0])*2/3,a[1]+(b[1]-a[1])*2/3],b],K=.552,
     CR=(a,c,b)=>[a,[a[0]+(c[0]-a[0])*K,a[1]+(c[1]-a[1])*K],[b[0]+(c[0]-b[0])*K,b[1]+(c[1]-b[1])*K],b];
   const rsegs=[];for(let k=0;k<pts.length-1;k++){const [x0,y0]=pts[k],[x1,y1]=pts[k+1],dx=x1-x0;
@@ -1520,20 +1546,23 @@ function mapView(){
       const md=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2],cut=([p,c,e,q])=>{const h=md(p,c),j=md(c,e),l=md(e,q),u=md(h,j),w=md(j,l),z=md(u,w);return [[p,h,u,z],[z,w,l,q]]},d=(y1-y0)*.5;
       rsegs.push(cut([[x0,y0],[x0,y0+d],[x1,y1-d],[x1,y1]]).flatMap(cut));continue}
     rsegs.push([L3([x0,y0],P1),CR(P1,[x0,m],P2),L3(P2,P3),CR(P3,[x1,m],P4),L3(P4,[x1,y1])])}
-  GEO={rsegs,cur:curIn?cur:-1,r0,r1};
+  GEO={rsegs,cur:curIn?cur:-1,r0,r1,at:curIn?[xs(cur),ys(cur)+36]:null,sd:curIn&&xs(cur)<=CX?-1:1};
   const road=`M${pts[0][0]} ${pts[0][1]}`+rsegs.flat().map(([a,c1,c2,b])=>` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${b[0]} ${b[1]}`).join('');
   const J=S.just;
   const nodes=L.slice(r0,r1).map((l,k)=>{const i=r0+k,[a,c]=LCOL[i%LCOL.length],dn=passed(i),op=lessonOpen(i),on=i==cur,sc=b.last[key(i)]??b.best[key(i)],fr=on?stepFrac(i):0,C=2*Math.PI*49,unl=on&&J!=null&&J===i-1&&i>g0(G);
     return `<div class="ln ${dn?'done':on?'on':'later'} ${op?'':'lk'} ${xs(i)<=CX?'lr':'ll'} ${J===i?'just':''} ${unl?'unl':''}" style="left:${xs(i)}%;top:${ys(i)}px;--c:${c}">${on?`<span class="sb">${fr?'Continue':'Start'}</span>`:''}<button class="lb" data-act="lesson" data-v="${i}" aria-label="${lname(i)}, ${dn?'passed':op?'open':'locked'}">${fr?`<svg class="pr" viewBox="0 0 106 106"><circle cx="53" cy="53" r="49" fill="none" stroke="rgba(120,130,130,.25)" stroke-width="6"/><circle cx="53" cy="53" r="49" fill="none" stroke="#ffc800" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*fr} ${C}"/></svg>`:''}<span class="in" style="background:linear-gradient(160deg,${a},${c})"><b class="num">${lnum(i)}</b></span>${op?'':`<span class="lkb">${IC.lock}</span>`}${unl?`<span class="lkb gone">${IC.lock}</span>`:''}${dn?`<span class="dnb">${IC.check}</span>`:''}${on?'<span class="spk a">'+SPK+'</span><span class="spk b">'+SPK+'</span><span class="spk c">'+SPK+'</span>':''}</button><span class="nl">${qnum(l[0])}–${qnum(l[l.length-1])}${sc!=null&&(dn||on)?`<br><i>Test ${sc}/${l.length}</i>`:''}</span></div>`}).join('');
+  /* the empty side next to the step below lesson i: 1 right, -1 left */
+  const free=i=>{const v=WV[(i-r0)%4]+(i+1<r1?WV[(i+1-r0)%4]:0);return v>0?-1:1};
   /* a review stop after every five lessons */
-  const chests=[];if(!hz)for(let i=r0;i<r1;i++)if(i%5==4){const ro=[0,1,2,3,4].every(k=>passed(i-k)),dn=ro&&b.rev[i-4],sv=ro&&setRes('rv'+(i-4));chests.push(`<button class="ex2 ${ro?dn?'dn':'rdy':'lkx'}" data-act="${ro?'review':'revlock'}" data-v="${i-4}" style="left:${xs(i)>CX?Math.max(19,xs(i)-AMP-22):Math.min(86,xs(i)+AMP+22)}%;top:${ys(i)+130}px"><span>${IC.trophy}${dn?`<i class="dnb">${IC.check}</i>`:''}</span>Review ${i-3}–${i+1}${sv?`<i class="sv">${Object.keys(sv.f).length} of ${sv.n}</i>`:''}</button>`)}
-  const decos=[];for(let i=r0;i<r1-1;i++){if(!hz&&i%5==4)continue;const y=(ys(i)+ys(i+1))/2+46,rx=(xs(i)+xs(i+1))/2,left=rx>50,x=left?(i%2?9:14):(i%2?91:86),x2=left?x+13:x-13;
-    decos.push(`<span class="deco" style="left:${x}%;top:${y-38}px">${DECO[i%DECO.length]}</span>`,`<span class="deco sm" style="left:${x2}%;top:${y+42}px">${DECO[(i*3+2)%DECO.length]}</span>`)}
+  const chests=[];if(!hz)for(let i=r0;i<r1;i++)if(i%5==4){const ro=[0,1,2,3,4].every(k=>passed(i-k)),dn=ro&&b.rev[i-4],sv=ro&&setRes('rv'+(i-4));chests.push(`<button class="ex2 ${ro?dn?'dn':'rdy':'lkx'}" data-act="${ro?'review':'revlock'}" data-v="${i-4}" style="left:${px(i==r1-1&&more?-MW/2+Math.max(44,MW/2-190):free(i)*Math.min(190,MW*.345))}%;top:${ys(i)+130}px"><span>${IC.trophy}${dn?`<i class="dnb">${IC.check}</i>`:''}</span>Review ${i-3}–${i+1}${sv?`<i class="sv">${Object.keys(sv.f).length} of ${sv.n}</i>`:''}</button>`)}
+  /* one small picture in the middle of the empty side of every step (a review stop stands there every fifth time) */
+  const decos=[];for(let i=r0;i<r1-1;i++){if(!hz&&i%5==4)continue;
+    decos.push(`<span class="deco" style="left:${px(free(i)*Math.min(190,MW*.345))}%;top:${(ys(i)+ys(i+1))/2+36}px">${DECO[(i-r0)%DECO.length]}</span>`)}
   const segs=R.map((r,k)=>{const h=grp(r[0]),p=L.slice(r[0],r[1]).filter((_,j)=>passed(r[0]+j)).length,t=r[1]-r[0];return `<button class="${S.sec==k?'on':''}" data-act="sec" data-v="${k}" aria-pressed="${S.sec==k}"><span class="sr">${h?GRN[h].trim():`${r[0]+1}${IC.right}${r[1]}`}</span><small class="${p==t?'ok':''}">${p==t?'All<i> passed</i>':`${p}/${t}<i> passed</i>`}</small>${h?`<small class="xq">${h==1?MOCK.haz:MOCK.sit} in exam</small>`:''}${h&&!p&&!LS.get(h==1?'scHz':'scSt')&&S.sec!=k?'<i class="new">New</i>':''}</button>`});
   /* the lesson roads (1-20, 21-41) are one part of the test: they share one white tab */
   const nl=R.filter(r=>!grp(r[0])).length,segH=`<div class="sgl ${G?'':'on'}">${segs.slice(0,nl).join('')}<small class="xq">${MOCK.n-MOCK.haz-MOCK.sit} in exam</small></div>${segs.slice(nl).join('')}`;
-  const nextBtn=more?`<button class="nsec" data-act="sec" data-v="${S.sec+1}" style="left:${xs(r1-1)}%;top:${ys(r1-1)+150}px">Lessons ${R[S.sec+1][0]+1}${IC.right}${R[S.sec+1][1]}</button>`:'';
-  return `<div class="mhead"><div class="seg secs ${R.length>3?'s4':''}">${segH}</div></div><div class="map" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" fill="none" style="stroke:light-dark(#d4f5b8,#1f4a2c)" stroke-width="62" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#5a6472" stroke-width="40" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-dasharray="16 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${decos.join('')}${nodes}${chests.join('')}${nextBtn}</div>${endCard(G,r1)}
+  const nextBtn=more?`<button class="nsec" data-act="sec" data-v="${S.sec+1}" style="left:50%;top:${ys(r1-1)+150}px">Lessons ${R[S.sec+1][0]+1}${IC.right}${R[S.sec+1][1]}</button>`:'';
+  return `<div class="mhead"><div class="seg secs ${R.length>3?'s4':''}">${segH}</div></div><div class="map" style="height:${H}px;width:${MW}px;margin:0 calc((100% - ${MW}px)/2)"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" fill="none" style="stroke:light-dark(#d4f5b8,#1f4a2c)" stroke-width="62" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#5a6472" stroke-width="40" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-dasharray="16 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${decos.join('')}${nodes}${chests.join('')}${nextBtn}</div>${endCard(G,r1)}
   <div class="fabs"><button class="fab" data-act="go-cur" aria-label="Go to your lesson">${IC.down}</button></div>`;
 }
 /* at the end of a road where every lesson is passed */
@@ -1557,20 +1586,26 @@ function centerMap(smooth){
 let CIO=null;
 function watchCur(){if(CIO){CIO.disconnect();CIO=null}const f=$('.fabs'),el=$('.ln.on .lb');if(!f||!el||!window.IntersectionObserver)return;
   CIO=new IntersectionObserver(es=>{const e=es[es.length-1];f.classList.toggle('on',!e.isIntersecting);if(!e.isIntersecting)f.classList.toggle('up',e.boundingClientRect.top<innerHeight/2)},{rootMargin:'-130px 0px -90px 0px'});CIO.observe(el)}
-/* the scooter rides from the last passed lesson to the current one */
-function drive(){
-  const m=$('.map');if(!m||!GEO)return;m.querySelectorAll('.scoot').forEach(e=>e.remove());if(calm())return;
-  const W=m.clientWidth,{rsegs,cur,r0}=GEO;if(cur<=r0)return;
-  const PL=[];rsegs[cur-r0-1].forEach(seg=>{const [A,C1,C2,Bp]=seg.map(([x,y])=>[x*W/100,y]);for(let j=PL.length?1:0;j<=24;j++){const u=j/24,a=1-u,q=[0,1].map(d=>a*a*a*A[d]+3*a*a*u*C1[d]+3*a*u*u*C2[d]+u*u*u*Bp[d]),l=PL[PL.length-1];if(!l||Math.hypot(q[0]-l[0],q[1]-l[1])>.05)PL.push(q)}});   /* no double points: a step of length 0 has no direction and the scooter would flip for one frame */
+/* the scooter rides from the last passed lesson to the current one and then stands next to it, on the side without the question numbers */
+function drive(ride){
+  const m=$('.map');if(!m||!GEO)return;m.querySelectorAll('.scoot').forEach(e=>e.remove());const {rsegs,cur,r0,at:N,sd}=GEO;if(cur<0||!N)return;
+  const W=m.clientWidth,E=[N[0]*W/100+sd*64,N[1]],sc=document.createElement('div');sc.className='scoot';sc.innerHTML=SCOOT;m.appendChild(sc);
+  const put=(x,y,a,z)=>{sc.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${a}deg) scale(${z})`},stand=()=>put(E[0],E[1],180,.86);
+  if(!ride||calm()||cur<=r0)return stand();
+  let PL=[];const add=q=>{const l=PL[PL.length-1];if(!l||Math.hypot(q[0]-l[0],q[1]-l[1])>.05)PL.push(q)};   /* no double points: a step of length 0 has no direction and the scooter would flip for one frame */
+  const cub=(A,C1,C2,Bp)=>{for(let j=0;j<=24;j++){const u=j/24,a=1-u;add([0,1].map(d=>a*a*a*A[d]+3*a*a*u*C1[d]+3*a*u*u*C2[d]+u*u*u*Bp[d]))}};
+  rsegs[cur-r0-1].forEach(seg=>cub(...seg.map(([x,y])=>[x*W/100,y])));
+  /* leave the road before the lesson and turn softly to the place where he stands */
+  const dir=Math.sign(E[0]-sd*64-PL[0][0])||1;let k=PL.length-1;while(k>2&&(PL[k][1]>E[1]-88||(E[0]-PL[k][0])*dir<34&&PL[k][1]>PL[0][1]+80))k--;
+  const p=PL[k],o=PL[k-1],l=Math.hypot(p[0]-o[0],p[1]-o[1]),h=Math.hypot(E[0]-p[0],E[1]-p[1])*.5,t=[(p[0]-o[0])/l*h,(p[1]-o[1])/l*h];
+  PL=PL.slice(0,k+1);cub(p,[p[0]+t[0],p[1]+t[1]],[E[0],E[1]-h],E);
   const CL=[0];for(let j=1;j<PL.length;j++)CL.push(CL[j-1]+Math.hypot(PL[j][0]-PL[j-1][0],PL[j][1]-PL[j-1][1]));const TL=CL[CL.length-1];
   const at=u=>{const d=u*TL;let j=1;while(j<CL.length-1&&CL[j]<d)j++;return j};
   const pt=u=>{const j=at(u),d=u*TL,f=(d-CL[j-1])/((CL[j]-CL[j-1])||1);return [0,1].map(k=>PL[j-1][k]+(PL[j][k]-PL[j-1][k])*f)};
   const tan=u=>{const j=at(u);return [PL[j][0]-PL[j-1][0],PL[j][1]-PL[j-1][1]]};
-  const sc=document.createElement('div');sc.className='scoot';sc.innerHTML=SCOOT;m.appendChild(sc);
   const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,T=3800;let t0=null;
   const frame=ts=>{if(!sc.isConnected)return;t0=t0??ts;const t=Math.min(1,(ts-t0)/T),u=ease(t),[x,y]=pt(u),[dx,dy]=tan(Math.min(.999,Math.max(.001,u)));
-    sc.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${Math.atan2(dy,dx)*180/Math.PI+90}deg)`;
-    if(t<1)requestAnimationFrame(frame);else sc.remove()};
+    if(t<1){put(x,y,Math.atan2(dy,dx)*180/Math.PI+90,1-.14*Math.max(0,(t-.7)/.3));requestAnimationFrame(frame)}else stand()};
   requestAnimationFrame(frame)}
 
 /* ---------- lesson page ---------- */
@@ -1597,17 +1632,17 @@ const mkRun=()=>{const m=mockSaved();return m&&Object.keys(m.a||{}).length?m:nul
 const mkMsg=()=>`Pass ${nd(mkLeft(),'more lesson')} to open the mock test`;
 function practiceView(){
   const b=B(),ns=b.star.length,nf=focus().length,lk=mkLeft(),ms=lk?mkRun():mockSaved(),last=b.mock.slice(-5);
-  const T=[['list-focus','brain','Hardest',nf?`${nf} question${nf==1?'':'s'}`:'Wrong 3 times','#e056a0',1],['list-starred','star','Starred',ns?`${ns} saved`:'None yet','#f5b400',1]];
+  const T=[['list-focus','brain','Hardest','Wrong 3 times','#e056a0',nf],['list-starred','star','Starred','Saved by you','#f5b400',ns]];
   return `<h1 class="pg">Practice</h1><section class="mock">${b3('think')}<h2>Mock test</h2><p>${ms?`You stopped at question ${ms.at+1}. ${mmss(MOCK.min*60000-ms.el)} minutes left.`:lk?`Opens when you pass ${mkNeed()} of the ${lessons().length} lessons. You have ${nPassed()}.`:`${MOCK.n} questions in ${MOCK.min} minutes, like the real test. ${need(MOCK.n)} right is a pass.`}</p>${last.length&&!ms?`<div class="mres" aria-label="Last mock tests">${last.map(m=>`<span class="${m.s>=need(m.n)?'y':'n'}">${m.s}/${m.n}</span>`).join('')}</div>`:''}${lk&&!ms?`<div class="mkl"><i style="width:${Math.max(3,Math.round(100*nPassed()/mkNeed()))}%"></i></div><button class="go lkd" data-act="mklock" aria-label="${mkMsg()}">${IC.lock}${nd(lk,'more lesson')}</button>`:`<button class="go" data-act="pr" data-v="mock">${ms?'Continue the test':'Start the test'}</button>`}${ms&&!lk?`<button class="lre" data-act="pr" data-v="mocknew">Start a new test</button>`:''}</section>
-  <h2 class="gt">Quick practice</h2><div class="lt3">${T.map(([v,ic,t,s,c,ok])=>`<button class="tl" style="--t:${c}" data-act="${v.split('-')[0]}" data-v="${v.split('-')[1]}" ${ok?'':'disabled'}><span class="ic">${IC[ic]}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>`;
+  <h2 class="gt">Quick practice</h2><div class="lt3">${T.map(([v,ic,t,s,c,ok])=>`<button class="tl" style="--t:${c}" data-act="${v.split('-')[0]}" data-v="${v.split('-')[1]}" aria-label="${t}, ${ok}. ${s}"><span class="ic">${IC[ic]}</span><b>${t} <em>${ok}</em></b><small>${s}</small></button>`).join('')}</div>`;
 }
 
 /* ---------- the saved mistakes and the starred questions, as a list ---------- */
 const qrow=(q,o)=>`<div class="qr" data-no="${q[0]}">${q[4]?img(q[4],'','zoom'):''}<div class="m"><small>${o&&o.at?'Question '+o.at:qname(q)}${o&&o.w?` · wrong ${o.w} times`:''}${upd(q)}</small><p>${esc(stem(q))}</p>${o&&'you' in o?`<span class="u">${o.you?'You chose: '+esc(tidy(q[3][o.you-1])):'No answer'}</span>`:''}<span class="a">${esc(cap(ans(q)))}</span>${o&&o.rm?`<button class="rmb" data-act="${o.rm}" data-v="${q[0]}">${o.rm=='unstar'?'Remove star':'I know it, remove'}</button>`:''}</div></div>`;
 function listView(){
-  const w=S.list=='wrong',fo=S.list=='focus',b=B(),s=new Set(w?b.wrong:b.star),qs=fo?focus():ALL().filter(q=>s.has(q[0])),n=qs.length,shown=qs.slice(0,S.listN);
+  const w=S.list=='wrong',fo=S.list=='focus',b=B(),s=new Set(w?b.wrong:b.star),two=Object.values(b.w3).filter(h=>h[0]==2).length,qs=fo?focus():ALL().filter(q=>s.has(q[0])),n=qs.length,shown=qs.slice(0,S.listN);
   const head=`<div class="lbar"><button class="lback" data-act="listback">${IC.back}${S.from=='learn'?'Lessons':'Practice'}</button></div><h1 class="pg">${w?'Mistakes':fo?'Hardest':'Starred'}</h1>`;
-  if(!n)return head+`<div class="empty">${b3(w||fo?'yes':'think')}<h2>${w?'No saved mistakes':fo?'No hard questions':'Nothing starred yet'}</h2><p>${w?'When you get a question wrong, it is saved here so you can practise it again.':fo?'When you get the same question wrong 3 times, it comes here. Lessons, tests, mock tests and practice all count.':'Tap the star next to any question to keep it here.'}</p></div>`;
+  if(!n)return head+`<div class="empty">${b3(w||fo?'yes':'think')}<h2>${w?'No saved mistakes':fo?'No hard questions':'Nothing starred yet'}</h2><p>${w?'When you get a question wrong, it is saved here so you can practise it again.':fo?`When you get the same question wrong 3 times, it comes here.${two?` ${nd(two,'question')} ${two==1?'is':'are'} at 2 now.`:''}`:'Is a question hard for you? Tap its star, at the top of the question. Then you find it here.'}</p>${fo&&b.wrong.length?`<button class="go" data-act="pr" data-v="wrong10">Practise ${b.wrong.length>10?'10 of your mistakes':'your mistakes'}</button>`:''}</div>`;
   return head+`<p class="sub">${w?`${n} saved. They stay here until you remove them.`:fo?`${n} question${n==1?'':'s'} you got wrong 3 times or more. Get one right 3 times in a row and it leaves.`:`${n} question${n==1?'':'s'} you starred.`}</p><div class="stk2"><button class="go" data-act="pr" data-v="${S.list}10">Practise ${n>10?10:n==1?'this question':`all ${n}`}</button>${n>10?`<button class="go ghost" data-act="pr" data-v="${S.list}">Practise all ${n}</button>`:''}</div><div class="wrl">${shown.map(q=>qrow(q,fo?{w:b.w3[q[0]][0]}:{rm:w?'rm':'unstar'})).join('')}</div>${n>S.listN?`<button class="go ghost" data-act="more">Show more</button>`:''}`;
 }
 
@@ -1631,12 +1666,21 @@ function adminView(){
   ${ADM.rows&&!A.length&&!ADM.busy?`<div class="empty">${b3('think')}<h2>${PREV?'No list in the test version':'No one yet'}</h2><p>${PREV?'Log in on the website to see who uses the app.':'People show up here after they log in and start learning.'}</p></div>`:''}${PREV?'':`<button class="go ghost adr" data-act="admload" ${ADM.busy?'disabled':''}>${ADM.busy?'Loading…':'Refresh'}</button>`}${ADM.err?`<p class="gerr">${ADM.err}</p>`:''}
   ${A.map(r=>{const o=admInfo(r),me=r.user_id===SY.uid;return `<section class="adc"><div class="adh"><span class="av">${esc((r.email||'?')[0])}</span><div><b>${esc(r.email||'No email')}</b><small>${me?'You · ':''}Active ${ago(r.updated_at)}</small></div></div>${o?`<div class="adb"><i style="width:${o.n?Math.round(100*o.pas/o.n):0}%"></i></div><div class="adg"><span><b>${o.pas}/${o.n}</b>Lessons</span><span><b>${o.st}</b>Day streak</span><span><b>${o.sn}</b>Answered</span><span><b>${o.sn?o.ok+'%':'–'}</b>Correct</span></div><dl><dt>Last mock test</dt><dd class="${o.mp?'y':''}">${o.m}</dd><dt>Daily goal</dt><dd>${o.g} (${o.u} done today)</dd><dt>Started</dt><dd>${o.from?dLong(o.from):'–'}</dd><dt>Ready for the test</dt><dd>${o.rd||'All lessons done'}</dd></dl>`:'<p>This person’s progress could not be read.</p>'}</section>`}).join('')}`}
 /* ---------- signs page ---------- */
-const signHit=()=>{const f=S.signF.trim().toLowerCase();return f?signQ().filter(q=>(ans(q)+' '+q[2]+' '+(GOF[q[0]]||[])[1]).toLowerCase().includes(f)):signQ(S.signG)};
-function signGrid(){const g=GR.find(x=>x[0]==S.signG),f=S.signF.trim(),A=signHit();
-  return `${f?'':`<div class="rule"><span>${g?g[2]:`${A.length} signs, markings and signals from the test. Tap one to see it large.`}</span><button class="go" data-act="pr" data-v="signs">Quiz</button></div>`}<div class="sgrid">${A.map(q=>`<button class="sg" data-act="sign" data-v="${q[0]}">${img(q[4],'','',1)}<span>${esc(cap(ans(q)))}</span></button>`).join('')}</div>${A.length?'':`<div class="empty">${b3('think')}<h2>No sign found</h2><p>Try another word, for example turn, bus or speed.</p></div>`}`}
+/* a quiz of 5 signs for every group: b.sq counts the finished quizzes, so the next one always has new signs. After the last quiz it starts again with quiz 1.
+   The last quiz is filled up with the first signs of the group */
+const SQ=5,sqQ=g=>g[0]=='r'&&RULES[g[1]]?[...new Map(RULES[g[1]][1].flatMap(r=>ruleQ(r[0])).map(q=>[q[0],q])).values()]:signQ(g),sqN=g=>Math.ceil(sqQ(g).length/SQ),sqC=g=>(B().sq||{})[g]||0,sqAt=g=>sqC(g)%sqN(g),
+  sqSet=(g,k)=>{const A=sqQ(g),a=A.slice(k*SQ,k*SQ+SQ);for(let i=0;a.length<SQ&&i<k*SQ;i++)a.push(A[i]);return shuf(a)};
+const sqName=g=>g[0]=='r'&&RULES[g[1]]?RULES[g[1]][0].replace(/\?$/,''):GR.find(x=>x[0]==g)[1];
+const sqBox=(g,text,what)=>{const N=sqN(g),k=sqAt(g),c=sqC(g);return `<div class="rule sqz">${text?`<p>${text}</p>`:''}<div class="sqp" role="img" aria-label="${k} of ${N} quizzes done">${Array.from({length:N},(_,j)=>`<i class="${j<k?'on':''}"></i>`).join('')}</div><button class="go" data-act="pr" data-v="sq-${g}">Quiz ${k+1} of ${N}</button><small>${!k&&c?'You did all of them. Now again from the start.':`${Math.min(SQ,sqQ(g).length)} ${what} in every quiz, each time new ones`}</small></div>`};
+/* the groups in one line, with an arrow on both sides */
+const catRow=(A,cur,act)=>`<div class="catw"><button class="rb" data-act="catgo" data-v="-1" aria-label="Group before" ${cur?'':'disabled'}>${IC.back}</button><div class="cats" role="group" aria-label="Groups">${A.map((n,i)=>`<button class="${i==cur?'on':''}" data-act="${act}" data-v="${i}" aria-pressed="${i==cur}">${n}</button>`).join('')}</div><button class="rb" data-act="catgo" data-v="1" aria-label="Next group" ${cur<A.length-1?'':'disabled'}>${IC.next}</button></div>`;
+const signHit=()=>signQ(S.signG);
+function signGrid(){const g=GR.find(x=>x[0]==S.signG),A=signHit();
+  return `${sqBox(S.signG,g[2],'signs')}<div class="sgrid">${A.map(q=>`<button class="sg" data-act="sign" data-v="${q[0]}">${img(q[4],'','',1)}<span>${esc(cap(ans(q)))}</span></button>`).join('')}</div>`}
 function signsView(){
   const seg=`<div class="seg"><button class="${S.sv=='rules'?'':'on'}" data-act="sv" data-v="signs">Signs</button><button class="${S.sv=='rules'?'on':''}" data-act="sv" data-v="rules">Rules in pictures</button></div>`;if(S.sv=='rules')return `<h1 class="pg">Signs and rules</h1>${seg}${rulesView()}`;
-  return `<h1 class="pg">Signs and rules</h1>${seg}<input id="sf" class="sfl" type="search" enterkeyhint="search" placeholder="Search, for example turn" aria-label="Search signs" value="${esc(S.signF)}"><div class="cats" role="group" aria-label="Groups">${[['all','All'],...GR].map(g=>`<button class="${S.signG==g[0]?'on':''}" data-act="cat" data-v="${g[0]}" aria-pressed="${S.signG==g[0]}">${g[1]}</button>`).join('')}</div><div id="sgr">${signGrid()}</div>`}
+  return `<h1 class="pg">Signs and rules</h1>${seg}${catRow(GR.map(g=>g[1]),GR.findIndex(g=>g[0]==S.signG),'cat')}<div id="sgr">${signGrid()}</div>`}
+function catDraw(){const x=$('.cats').scrollLeft,y=scrollY;render();scrollTo(0,y);const c=$('.cats'),b=c.querySelector('.on');c.scrollLeft=x;c.scrollTo({left:b.offsetLeft-c.offsetLeft-(c.clientWidth-b.offsetWidth)/2,behavior:calm()?'auto':'smooth'})}
 function signSheet(no){const A=signHit(),i=A.findIndex(q=>q[0]==no);if(i<0)return;const q=A[i],g=GOF[no]||[],had=!!$('.mkc');
   const d=sheet(`<img class="simg ${data.pics&&ph(data.pics[q[4]]||'')?'ph':''}" src="${data.pics?data.pics[q[4]]:''}" alt=""><span class="cat">${g[1]||''}</span><h2>${esc(cap(ans(q)))}</h2><p>${q[2]?esc(q[2]):g[2]||''}</p><div class="snav"><button class="rb" data-act="sign" data-v="${i?A[i-1][0]:0}" ${i?'':'disabled'} aria-label="Previous sign">${IC.back}</button><button class="go1" data-act="shx">Close</button><button class="rb" data-act="sign" data-v="${A[i+1]?A[i+1][0]:0}" ${A[i+1]?'':'disabled'} aria-label="Next sign">${IC.next}</button></div>`,'flat sgs');
   if(had)d.classList.add('still')}
@@ -1649,15 +1693,14 @@ function render(){if(!ready())return;
   document.body.classList.toggle('home',home);goalTop();mkTop();
   const just=home&&S.just!=null;
   $('#app').innerHTML=S.view=='admin'?adminView():S.view=='list'&&S.tab=='practice'?listView():S.tab=='practice'?practiceView():S.tab=='signs'?signsView():S.view=='lesson'?lessonView():mapView();
-  if(home){if(CIO){CIO.disconnect();CIO=null}
+  if(home){drive(false);if(CIO){CIO.disconnect();CIO=null}
     requestAnimationFrame(()=>{if(!$('.map'))return;
       if(CEN||S.mapY==null){if(fresh){centerMap();setTimeout(()=>{if(scrollY<5&&S.view=='map'&&S.tab=='learn')centerMap()},350)}}else scrollTo(0,S.mapY);
-      CEN=false;S.mapY=null;watchCur();if(fresh)drive()});
+      CEN=false;S.mapY=null;watchCur();drive(fresh)});
     if(just)setTimeout(()=>{S.just=null},200)}
-  const sf=$('#sf');if(sf)sf.oninput=()=>{S.signF=sf.value;$('#sgr').innerHTML=signGrid()};
   guard()}
 const leaveMap=()=>{if($('.map'))S.mapY=scrollY};
-function setTab(v){leaveMap();noToast();if(v=='learn'&&S.tab=='learn'&&S.view=='map'){centerMap(true);return}S.tab=v;S.view='map';if(v!='signs')S.signF='';render();if(v!='learn')scrollTo(0,0)}
+function setTab(v){leaveMap();noToast();if(v=='learn'&&S.tab=='learn'&&S.view=='map'){centerMap(true);return}S.tab=v;S.view='map';render();if(v!='learn')scrollTo(0,0)}
 function goMap(){noToast();S.tab='learn';S.view='map';render()}
 function openLesson(i){noToast();leaveMap();S.tab='learn';S.view='lesson';S.lesson=i;S.sec=secOf(i);render();scrollTo(0,0)}
 function openList(v,from){noToast();leaveMap();S.from=from;S.tab='practice';S.view='list';S.list=v;S.listN=40;render();scrollTo(0,0)}
@@ -1783,12 +1826,12 @@ function showCheer(c){
   between(`<div class="fixv stk"><div class="fixb">${c.t.replace(/!.*/,'!')}<small>${rule3()[1]}</small></div><div class="funw"></div><p class="skip">Tap to go on</p></div>`);play('cheer');
   const el=$('.funw'),three=bao3d(el);if(!three)LS.set('scStunt',(+LS.get('scStunt')||0)+1),el.outerHTML=`<div class="fixm hopb">${b3('yes')}</div>`;goOn(three?4500:3000)}
 function showFix(){const n=X.queue.length;between(`<div class="fixv"><div class="fixb">Let’s fix the ${n==1?'one you':n+' you'} missed!</div><div class="fixm">${b3('fix')}</div><p class="skip">Tap to go on</p></div>`);goOn(2400)}
-/* real 3D Bao on his scooter (bao3d-6.js, three.js inside). No stunts: each time he shows another rule of the road. He lives in his own thread (a worker):
+/* real 3D Bao on his scooter (bao3d-7.js, three.js inside). No stunts: each time he shows another rule of the road. He lives in his own thread (a worker):
    building him is a lot of work for a phone, and there it can never hold up a tap or a sound. No worker drawing on this phone, or not ready yet: the picture of Bao */
 let B3=0,BW=null,BC=null,B3N=0;document.addEventListener('pointerdown',()=>{if(B3==1&&BW)BW.postMessage({tap:1})},{passive:true,capture:true});   /* while he is being built, every tap goes first */
 const RULE3=[['light','Red light? Stop behind the line.'],['helmet','Helmet on, strap closed, shield down.'],['slow','Too fast? Slow down!'],['load','Too much load is dangerous.']],rule3=()=>RULE3[(+LS.get('scStunt')||0)%RULE3.length],B3OK=!!(window.Worker&&window.OffscreenCanvas&&HTMLCanvasElement.prototype.transferControlToOffscreen);   /* B3: 0 not started, 1 getting ready, 2 ready */
 function load3d(){if(B3||calm()||!B3OK||B3N>2)return;B3=1;B3N++;setTimeout(()=>{try{
-  const w=BW=new Worker('bao3d-6.js'),c=BC=document.createElement('canvas');c.className='bao3d';c.setAttribute('aria-hidden','true');c.style.aspectRatio='1/.86';
+  const w=BW=new Worker('bao3d-7.js'),c=BC=document.createElement('canvas');c.className='bao3d';c.setAttribute('aria-hidden','true');c.style.aspectRatio='1/.86';
   w.onmessage=e=>{if(w!==BW)return;if(e.data=='ready')B3=2;else if(e.data=='go')c.style.visibility='';else drop3d()};w.onerror=()=>{if(w===BW)drop3d()};
   const o=c.transferControlToOffscreen();w.postMessage({cv:o,dpr:window.devicePixelRatio||1},[o])}catch(e){drop3d()}},900)}
 function drop3d(){try{BW&&BW.terminate()}catch(e){}const c=BC;BW=BC=null;B3=0;if(c&&c.isConnected)c.parentNode.outerHTML=`<div class="fixm hopb">${b3('yes')}</div>`}
@@ -1815,13 +1858,14 @@ function endTest(sc,n){const {i}=X.step,b=B(),K=key(i),nd=need(n),ok=sc>=nd,was=
     btn:(N.g<0?`<button class="go" data-act="pr" data-v="mock">Take a mock test</button>`:`<button class="go" data-act="golesson" data-v="${N.i}">${N.b}</button>`)+road})}
   endScreen({pose:sc==n?'cup':'yes',h:`${lname(i)} passed!`,p:(sc==n?'Perfect. Every answer right the first time.':`You needed ${nd}. The ${n-sc==1?'one':n-sc} you missed ${n-sc==1?'is':'are'} saved in Mistakes.`)+mkNow,ring,rows:missRows(),
     btn:(nx>=0&&lessonOpen(nx)?`<button class="go" data-act="golesson" data-v="${nx}">Go to ${lname(nx)}</button>`:'')+road})}
-function endSet(sc,n){const b=B(),k=X.kind,all=sc==n;if(k=='review')b.dr=today();if(k=='check')b.rev[X.rev]=today();save();fin(sc/n>=PASS?'done':'pop');if(all&&n>=5)setTimeout(confetti,250);
+function endSet(sc,n){const b=B(),k=X.kind,all=sc==n;if(k=='review')b.dr=today();if(k=='check')b.rev[X.rev]=today();if(k=='sq'){b.sq=b.sq||{};b.sq[X.rev]=(b.sq[X.rev]||0)+1}save();fin(sc/n>=PASS?'done':'pop');if(all&&n>=5)setTimeout(confetti,250);
   let p=all?(n==1?'You got it right.':`All ${n} right the first time.`):`You got ${sc} of ${n} right the first time.`,rows=missRows();
   if(k=='review')p+=' That was your review for today.';
+  const sg=k=='sq'&&X.rev,round=sg&&!sqAt(sg);if(round)p+=` You did all ${sqN(sg)} quizzes of this group.`;
   if(k=='wrong'){const G=X.qs.filter((q,i)=>X.first[i]&&b.wrong.includes(q[0]));if(G.length)rows=`<section class="wrl"><h3>Right this time. Do you know ${G.length==1?'it':'them'} now?</h3>${G.map(q=>qrow(q,{rm:'rm'})).join('')}</section>`+rows;p+=' They stay in Mistakes until you remove them.'}
   else if(!all)p+=` The ${n-sc==1?'one':'ones'} you missed ${n-sc==1?'is':'are'} saved in Mistakes.`;
   endScreen({pose:all?'yes':sc/n>=PASS?'ok':'think',h:k=='check'?`${esc(X.title)} done!`:all?'Perfect!':sc/n>=PASS?'Well done!':sc/n>=.5?'Good practice!':'Keep practising!',p,ring:ringHTML(sc,n,sc/n>=PASS?'#58cc02':'#ff9600','first try'),rows,
-    btn:`<button class="go" data-act="close">Done</button>${X.more?`<button class="go ghost" data-act="pr" data-v="${k}">Do ${X.more} more</button>`:''}`})}
+    btn:sg?`<button class="go" data-act="pr" data-v="sq-${sg}">${round?'Start again: quiz 1':`Next: quiz ${sqAt(sg)+1} of ${sqN(sg)}`}</button><button class="go ghost" data-act="close">Done</button>`:`<button class="go" data-act="close">Done</button>`})}
 function closeSes(){clearTimeout(CHT);clearInterval(MT);closeSheet();X=null;F=null;vstop();$('#ses').innerHTML='';render()}
 /* ✕ or the phone's back button */
 function leave(){
@@ -1908,9 +1952,9 @@ const RULES=[['Who goes first?',[['turnstraight','Turning or straight on'],['lef
  ['First aid',[['cabd','The right order'],['cpr','Chest pushes'],['airway','Opening the airway'],['recovery','Unconscious but breathing'],['heimlich','Choking'],['bleeding','Bleeding arm'],['bleedleg','Bleeding leg']]]];
 const RULL=RULES.flatMap(g=>g[1]);
 const ruleQ=k=>AID[k][1].concat(k=='samelane'?AID.samelane2[1]:[]).map(n=>data.by.get(n)).filter(Boolean);
-const rulesView=()=>RULES.map(([t,l])=>`<h2 class="gt">${t}</h2><div class="rgrid">${l.map(([k,n])=>`<button class="rg" data-act="rule" data-v="${k}"><img src="guide-${AID[k][0]}.webp" alt="" loading="lazy" draggable="false"><span>${n}</span></button>`).join('')}</div>`).join('');
-function ruleSheet(k){const i=RULL.findIndex(r=>r[0]==k);if(i<0)return;const n=ruleQ(k).length,had=!!$('.mkc'),nb=(j,ic,l)=>`<button class="rb" data-act="rule" data-v="${RULL[j]?RULL[j][0]:''}" ${RULL[j]?'':'disabled'} aria-label="${l}">${ic}</button>`;
-  const d=sheet(`<div class="rsc"><img class="gimg" src="guide-${AID[k][0]}.webp" alt="" data-act="zoom"><h2>${RULL[i][1]}</h2><ul class="rul">${AID[k][2].map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="snav">${nb(i-1,IC.back,'Previous rule')}<button class="go1" data-act="rulego" data-v="${k}">Practise ${n==1?'1 question':n+' questions'}</button>${nb(i+1,IC.next,'Next rule')}</div><button class="no1" data-act="shx">Close</button>`,'flat rls');if(had)d.classList.add('still')}
+const rulesView=()=>{const [t,l]=RULES[S.ruleG];return catRow(RULES.map(g=>g[0].replace(/\?$/,'')),S.ruleG,'rcat')+sqBox('r'+S.ruleG,'','questions')+`<div class="rgrid">${l.map(([k,n])=>`<button class="rg" data-act="rule" data-v="${k}"><img src="guide-${AID[k][0]}.webp" alt="" loading="lazy" draggable="false"><span>${n}</span></button>`).join('')}</div>`};
+function ruleSheet(k){const G=RULES[S.ruleG][1],i=G.findIndex(r=>r[0]==k);if(i<0)return;const n=ruleQ(k).length,had=!!$('.mkc'),nb=(j,ic,l)=>`<button class="rb" data-act="rule" data-v="${G[j]?G[j][0]:''}" ${G[j]?'':'disabled'} aria-label="${l}">${ic}</button>`;
+  const d=sheet(`<div class="rsc"><img class="gimg" src="guide-${AID[k][0]}.webp" alt="" data-act="zoom"><h2>${G[i][1]}</h2><ul class="rul">${AID[k][2].map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="snav">${nb(i-1,IC.back,'Previous rule')}<button class="go1" data-act="rulego" data-v="${k}">Practise ${n==1?'1 question':n+' questions'}</button>${nb(i+1,IC.next,'Next rule')}</div><button class="no1" data-act="shx">Close</button>`,'flat rls');if(had)d.classList.add('still')}
 let AIDOPEN=null;
 const aidBtn=no=>AIDQ[no]?`<button class="bulb ${AIDOPEN===no?'on':''}" data-act="aidtog" data-v="${no}" aria-expanded="${AIDOPEN===no}" aria-label="Picture guide">💡</button>`:'';
 const aid=no=>{const a=AIDOPEN===no&&AID[AIDQ[no]];return `<div class="aidw">${a?`<div class="aid"><div class="aidt"><span>Picture guide</span><button class="aidx" data-act="aidtog" data-v="${no}">Hide</button></div><img class="aidimg" src="guide-${a[0]}.webp" alt="" width="960" height="691" data-act="zoom"><ul>${a[2].map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div>`};
@@ -1953,7 +1997,7 @@ function practice(v){const b=B(),q=ALL();
   else if(v=='wrong'||v=='wrong10'){const A=bySaved(b.wrong);start(v=='wrong10'?A.slice(0,10):A,'Mistakes',{kind:'wrong'})}
   else if(v=='starred'||v=='starred10'){const A=bySaved(b.star);start(v=='starred10'?A.slice(0,10):A,'Starred',{kind:'starred'})}
   else if(v=='focus'||v=='focus10'){const A=focus();start(v=='focus10'?A.slice(0,10):A,'Hardest',{kind:'focus'})}
-  else if(v=='signs'){const A=shuf(signQ(S.tab=='signs'?S.signG:'all')).slice(0,20);start(A,'Signs quiz',{kind:'signs',more:A.length})}
+  else if(v.startsWith('sq-')){const g=v.slice(3),k=sqAt(g);start(sqSet(g,k),`${sqName(g)}: quiz ${k+1}`,{kind:'sq',rev:g})}
   else if(v=='haz')start(shuf(HZ()).slice(0,MOCK.haz),'Hazard quiz',{kind:'haz',more:MOCK.haz});
   else if(v=='sit')start(shuf(SIT()).slice(0,10),'Situation quiz',{kind:'sit',more:10});
   else if(v=='rand')start(shuf(q).slice(0,20),'Random 20',{kind:'rand',more:20});
@@ -1992,8 +2036,10 @@ const ACT={
   /* flashcards */
   flip,cnext:()=>cardGo(1),cprev:()=>cardGo(-1),cquiz:()=>{const {qs,title}=F;F=null;start(shuf(qs),title,{kind:'set'})},
   /* signs, sheets, menu */
-  cat:(v,t)=>{S.signG=v;S.signF='';const f=$('#sf');if(f)f.value='';$$('.cats button').forEach(e=>{const on=e===t;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)});t.scrollIntoView({behavior:calm()?'auto':'smooth',inline:'center',block:'nearest'});$('#sgr').innerHTML=signGrid()},
-  sv:v=>{S.sv=v;S.signF='';render()},rule:v=>ruleSheet(v),rulego:v=>{const n=RULL.find(r=>r[0]==v)[1];closeSheet();start(shuf(ruleQ(v)),n,{kind:'rule'})},
+  /* another group: the page is drawn again, the chosen name comes to the middle */
+  catgo:v=>{const A=$$('.cats button'),i=A.findIndex(e=>e.classList.contains('on'))+ +v,b=A[i];b&&ACT[b.dataset.act](b.dataset.v,b)},
+  cat:v=>{S.signG=GR[v][0];catDraw()},rcat:v=>{S.ruleG=+v;catDraw()},
+  sv:v=>{S.sv=v;render()},rule:v=>ruleSheet(v),rulego:v=>{const n=RULL.find(r=>r[0]==v)[1];closeSheet();start(shuf(ruleQ(v)),n,{kind:'rule'})},
   sign:v=>signSheet(+v),shx:closeSheet,mkgo:()=>{const p=mkPick();closeSheet();start(p,'Mistakes',{kind:'wrong'})},
   menu:menuToggle,film:v=>openFilm(v),share,retry:boot,
   set:()=>{SNDON=!SNDON;LS.set('scSnd',SNDON?'1':'0');play('ok');menuShow()},tapm:v=>{TAP1=v==='1';LS.set('scTap',v);menuShow()},

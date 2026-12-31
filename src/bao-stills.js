@@ -27,16 +27,19 @@ const POSE={
   think:{L:[-1.1,.5,.7],R:[.62,.62,1.32],oh:1,look:.02,yaw:.16,lean:.06,nod:-.04,bend:.6},
   no2:{L:[-1.18,.42,.55],R:[1.16,1.42,.7],sad:1,yaw:.16,lean:.05,nod:-.03,hy:.1},
   ride:{ride:1,yaw:.78,by:-.62},
+  /* from the side, for the films: three moments of the turning wheels (five holes in a wheel, so 1/5 turn is one round) */
+  side0:{ride:1,yaw:PI/2,by:-.72,side:1,roll:0},side1:{ride:1,yaw:PI/2,by:-.72,side:1,roll:2*PI/15},side2:{ride:1,yaw:PI/2,by:-.72,side:1,roll:4*PI/15},
   go:{ride:1,yaw:1.0,by:-.8,eL:1,eR:1,mh:1.15},
   win:{ride:1,beside:1,yaw:.86,by:-.8,eL:1,eR:1,L:[-1.42,1.95,.2],R:[1.42,1.95,.2],mh:1.2}};
 window.shot=(name,W=1500,H=1500)=>{const f=POSE[name],on=!!f.ride;b.size(W,H);b.reset('light');
   /* start from the riding pose, then move him by hand */
-  const base={x:0,yaw:on?f.yaw:0,by:on?f.by:f.yaw||0,pitch:f.pitch||0,up:0,eL:f.eL||0,eR:f.eR||0,wide:1.04,mw:1.1,mh:f.mh||1.05,nod:0,lamp:0,steer:on?-.18:0,L:f.L?[1,f.L]:0,R:f.R?[1,f.R]:0};b.ride_still=()=>base;b.v='still';b.props();b.sign.visible=b.thumb.visible=false;b.sp={};b.pv=null;b.root.scale.setScalar(on?.7:1);for(let i=0;i<4;i++){b.pose(0,0);b.scene.updateMatrixWorld(true)}
+  const base={x:0,yaw:on?f.yaw:0,by:on?f.by:f.yaw||0,pitch:f.pitch||0,up:0,eL:f.eL||0,eR:f.eR||0,wide:1.04,mw:1.1,mh:f.mh||1.05,nod:0,lamp:0,steer:on&&!f.side?-.18:0,L:f.L?[1,f.L]:0,R:f.R?[1,f.R]:0};b.ride_still=()=>base;b.v='still';b.props();b.sign.visible=b.thumb.visible=false;b.sp={};b.pv=null;b.noLegs=!on||!!f.beside||!!f.up;b.root.scale.setScalar(on?.7:1);for(let i=0;i<4;i++){b.pose(0,0);b.scene.updateMatrixWorld(true)}
   scooter.forEach(o=>{o.visible=on});b.root.scale.setScalar(on?.7:1);if(!on){b.root.position.set(0,0,0);b.jump.position.y=f.hop||0;b.jump.rotation.set(0,0,-(f.lean||0));b.feet.forEach((o,i)=>{o.position.set(.36*(i?1:-1),.14,.16);o.rotation.x=0});b.shG.position.set(0,-.008,0);b.shG.rotation.y=PI/2;b.sh.scale.set(.86,.42,1)}else{if(f.beside){b.root.position.set(-1.25,0,.75);b.feet.forEach((o,i)=>{o.position.set(.36*(i?1:-1),.14,.16);o.rotation.x=0});[f.L,f.R].forEach((h,i)=>b.setArm(b.arms[i],V(...h),.34))}b.jump.position.y=(f.up||0)/.7;if(f.up)b.feet.forEach((o,i)=>{o.position.set(.34*(i?1:-1),.02,.3);o.rotation.x=.4})}
   b.helmet.position.y=1.29+(f.hy||0);b.helmet.rotation.x=(f.nod||0);b.hair.visible=!!f.sad;b.setTuft(0);
   brows.forEach(o=>o.visible=!!f.sad);frown.visible=drop.visible=!!f.sad;oh.visible=!!f.oh;b.mouth.visible=!f.sad&&!f.oh;cup.visible=!!f.cup;wrench.visible=!!f.wrench;thumb.visible=!!f.thumb;
   b.scene.updateMatrixWorld(true);if(!on){[f.L,f.R].forEach((h,i)=>b.setArm(b.arms[i],V(...h),f.bend||.34));if(f.cup){cup.position.set(1.52,1.62,.47);cup.rotation.set(.05,0,-.06)}if(f.wrench){wrench.position.set(-1.24,1.5,.72);wrench.rotation.set(0,.2,.14)}if(f.thumb){thumb.position.set(...f.R);thumb.rotation.set(0,0,-.05)}}
   if(on){b.cam.position.set(0,3.05,12.6);b.cam.lookAt(0,1.75+(f.up?.4:0)+(f.pitch?.35:0),0);b.cam.fov=21+(f.up?4:0)+(f.pitch?4:0)}else{b.cam.position.set(0,1.7,10.4);b.cam.lookAt(0,1.14,0);b.cam.fov=f.cup?25:f.wrench?22:20}b.cam.updateProjectionMatrix();
+  if(f.side){b.cam.position.set(0,1.9,30);b.cam.lookAt(0,1.6,0);b.cam.fov=9;b.cam.updateProjectionMatrix();b.wr.r.rotation.x=b.wf.r.rotation.x=f.roll}
   b.scene.updateMatrixWorld(true);const a=b.anchor.getWorldPosition(V());b.tails.forEach((r,k)=>{r.p.forEach((p,i)=>{p.copy(a).add(V(-.05*i-.02*k,-.1*i,.03));r.q[i].copy(p)})});for(let i=0;i<160;i++)b.cloth(1/120);b.draw();return cv.toDataURL('image/png')};
 window.READY=1;
 /* one moment of the moving 3D scenes, to look at them */

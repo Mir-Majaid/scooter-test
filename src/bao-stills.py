@@ -6,8 +6,9 @@ from playwright.sync_api import sync_playwright
 ES = os.environ.get('ESBUILD', 'npx esbuild'); env = dict(os.environ)
 def build(src, out, *a): subprocess.run(f'{ES} {src} --bundle --outfile={out} --log-level=error {" ".join(a)}', shell=True, check=True, env=env)
 build('src/bao-stills.js', '/tmp/bao-stills.js')
-if len(sys.argv) > 1: build('src/worker.js', f'bao3d-{sys.argv[1]}.js', '--minify')
-H = dict(cup=400, fix=400, go=520, hi=400, no2=400, ok=400, ride=520, think=400, win=520, yes=400)
+if len(sys.argv) > 1 and sys.argv[1]: build('src/worker.js', f'bao3d-{sys.argv[1]}.js', '--minify')
+H = dict(cup=400, fix=400, go=520, hi=400, no2=400, ok=400, ride=520, think=400, win=520, yes=400, side0=360, side1=360, side2=360)
+if len(sys.argv) > 2: H = {k: v for k, v in H.items() if k.startswith(sys.argv[2])}   # only some of them:  python3 src/bao-stills.py '' side
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); g = b.new_page()
     g.set_content('<body></body>'); g.add_script_tag(path='/tmp/bao-stills.js'); g.wait_for_function('window.READY', timeout=90000)
