@@ -1036,7 +1036,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b109';
+const BUILD='b110';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1417,9 +1417,11 @@ function calLast(){const k=readyOn(goalN()).k,t=new Date();return k?Math.max(0,(
 function calMove(v){CALM=Math.min(calLast(),CALM+v);const c=$('.cal');if(c)c.outerHTML=calHTML()}
 /* tap on the flame: only to look at, nothing to change here */
 const bestLine=(m,w)=>m?`<p class="bst">${w||'Best'}: ${nd(m)}</p>`:'';
+/* what is left, in the same words as the goal. g extra parts are always exactly one day */
+const leftLine=(g,left)=>g==3?`<b>${nd(lessons().filter((_,i)=>stepN(i)<NST).length,'lesson')} left</b> (${nd(left,'part')}).<br>1 extra lesson = 1 day closer.`:`<b>${nd(left,'part')} left.</b> ${g==2?'2 extra parts':'1 extra part'} = 1 day closer.`;
 function streakSheet(){CALM=0;const n=streak(),m=best(),g=goalN(),left=stepsLeft();
   sheet(`<h2 class="gh2 ${dayDone()?'':'off'}">${IC.fire}${m?`${n} day streak`:'No streak yet'}</h2>${bestLine(m)}<p>${dayDone()?'Today is done. Come back tomorrow!':g==1?'Finish 1 part today, right or wrong.':`${units()} of ${g} parts done today`}</p>${calHTML()}
-  ${readyCard()}<ul class="gn">${left?`<li><b>${nd(left,'part')} left.</b> Extra parts bring the date closer.</li>`:'<li>10 practice questions count as 1 part.</li>'}<li>Your goal: <b>${GOALS[g][0]} a day</b>. Change it in the menu.</li></ul><button class="no1" data-act="shx">Close</button>`,'flat grn gsh')}
+  ${readyCard()}<ul class="gn">${left?`<li>${leftLine(g,left)}</li>`:'<li>10 practice questions count as 1 part.</li>'}<li>Your goal: <b>${GOALS[g][0]} a day</b>.${g<3?' Change it in the menu.':''}</li></ul><button class="no1" data-act="shx">Close</button>`,'flat grn gsh')}
 /* menu > Daily goal: choose the goal; an easier one cuts the streak in half, after a warning */
 function goalSheet(still){const g0=goalN(),left=stepsLeft();
   const d=sheet(`<h2>Daily goal</h2><p>Finish it and the day counts for your streak, right or wrong.</p>
@@ -1588,12 +1590,10 @@ function lessonView(){
 const mockSaved=()=>{try{const m=JSON.parse(LS.get(MRUN)||'null');return m&&m.q&&m.q.length&&m.q.every(n=>data.by.has(n))?m:null}catch(e){return null}},MRUN='scMockRun';
 const mmss=t=>{t=Math.ceil(t/1000);return `${t/60|0}:${String(t%60).padStart(2,'0')}`};
 function practiceView(){
-  const b=B(),all=ALL(),seen=all.filter(q=>b.seen[q[0]]!=null),right=seen.filter(q=>b.seen[q[0]]===1).length,L=lessons(),pas=L.filter((_,i)=>passed(i)).length;
-  const ns=b.star.length,nf=focus().length,ms=mockSaved(),last=b.mock.slice(-5);
+  const b=B(),ns=b.star.length,nf=focus().length,ms=mockSaved(),last=b.mock.slice(-5);
   const T=[['list-focus','brain','Hardest',nf?`${nf} question${nf==1?'':'s'}`:'Wrong 3 times','#e056a0',1],['list-starred','star','Starred',ns?`${ns} saved`:'None yet','#f5b400',1]];
   return `<h1 class="pg">Practice</h1><section class="mock">${b3('think')}<h2>Mock test</h2><p>${ms?`You stopped at question ${ms.at+1}. ${mmss(MOCK.min*60000-ms.el)} minutes left.`:`${MOCK.n} questions in ${MOCK.min} minutes, like the real test. ${need(MOCK.n)} right is a pass.`}</p>${last.length&&!ms?`<div class="mres" aria-label="Last mock tests">${last.map(m=>`<span class="${m.s>=need(m.n)?'y':'n'}">${m.s}/${m.n}</span>`).join('')}</div>`:''}<button class="go" data-act="pr" data-v="mock">${ms?'Continue the test':'Start the test'}</button>${ms?`<button class="lre" data-act="pr" data-v="mocknew">Start a new test</button>`:''}</section>
-  <h2 class="gt">Quick practice</h2><div class="lt3">${T.map(([v,ic,t,s,c,ok])=>`<button class="tl" style="--t:${c}" data-act="${v.split('-')[0]}" data-v="${v.split('-')[1]}" ${ok?'':'disabled'}><span class="ic">${IC[ic]}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>
-  <h2 class="gt">Your progress</h2><div class="recs"><div><b>${pas}/${L.length}</b><small>Lessons</small></div><div><b>${seen.length}</b><small>Answered</small></div><div><b>${seen.length?Math.round(right/seen.length*100):0}%</b><small>Correct</small></div><div><b>${streak()}</b><small>Day streak</small></div></div>${bestLine(best(),'Best streak')}`;
+  <h2 class="gt">Quick practice</h2><div class="lt3">${T.map(([v,ic,t,s,c,ok])=>`<button class="tl" style="--t:${c}" data-act="${v.split('-')[0]}" data-v="${v.split('-')[1]}" ${ok?'':'disabled'}><span class="ic">${IC[ic]}</span><b>${t}</b><small>${s}</small></button>`).join('')}</div>`;
 }
 
 /* ---------- the saved mistakes and the starred questions, as a list ---------- */
