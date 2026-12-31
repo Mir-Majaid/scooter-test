@@ -680,6 +680,13 @@ a.vid{-webkit-touch-callout:default}
 .aid ul{font-size:15.5px;margin-top:10px}
 .aid li{margin:5px 0}
 .aid{scroll-margin-bottom:52px}
+/* the reason: in the red box, in the bulb and in the lists */
+.why{margin:0 0 14px;padding:11px 14px;border-radius:14px;background:light-dark(#fff,rgba(255,255,255,.09));color:var(--ink);font-size:16px;font-weight:700;line-height:1.4}
+.bulb.lit{filter:none}
+.aidr{display:flex;align-items:flex-start;gap:12px}
+.aidr p{flex:1;margin:0;font-size:16.5px;font-weight:700;line-height:1.45;color:var(--ink)}
+.aidr+.aidt{margin-top:14px}
+.qr .w{display:block;margin-top:5px;font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink)}
 @media(max-height:620px){.mkc-b .gimg{max-height:36vh}.rul{font-size:15px;margin-bottom:10px}.mkc-b.rls h2{font-size:21px}}
 .face.l1 .qh.fq{font-size:19px;margin:6px 0 8px}
 .face.l1 .fo{font-size:16px}
@@ -1048,7 +1055,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b116';
+const BUILD='b117';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1181,11 +1188,11 @@ function gateStart(){if(PREV)return;
   if(!SY.rt){expired();if(!$('#gate'))gateShow();return}
   syNow()}
 /* ---------- questions, lessons, pictures ---------- */
-const data={q:[],hz:[],st:[],all:[],by:new Map(),L:[],pics:null};
+const data={q:[],hz:[],st:[],all:[],by:new Map(),L:[],pics:null,why:{}};
 const ready=()=>data.q.length>0;
 async function getJ(f){const r=await fetch(PREV?f:f+'?'+BUILD);if(!r.ok)throw new Error(f+' '+r.status);return r.json()}
 async function load(){if(ready())return;
-  const [a,h,s]=await Promise.all([getJ('bank2026.json'),getJ('hazard2026.json').catch(()=>({q:[]})),getJ('situ2026.json').catch(()=>({q:[]}))]);
+  const [a,h,s,w]=await Promise.all([getJ('bank2026.json'),getJ('hazard2026.json').catch(()=>({q:[]})),getJ('situ2026.json').catch(()=>({q:[]})),getJ('why2026.json').catch(()=>({}))]);data.why=w.why||{};
   data.q=a.q;data.hz=h.q;data.st=s.q;data.all=a.q.concat(h.q,s.q);data.by=new Map(data.all.map(q=>[q[0],q]));data.L=[];
   for(let i=0;i<a.q.length;i+=PER)data.L.push(a.q.slice(i,i+PER));data.ng=data.L.length;
   for(let i=0;i<h.q.length;i+=HPER)data.L.push(h.q.slice(i,i+HPER));data.ne=data.L.length;
@@ -1206,6 +1213,8 @@ const img=(k,cls,act,lazy)=>{if(!k)return '';const s=k.startsWith('st/')?k:data.
 const tidy=o=>String(o).replace(/[\s,.;]+$/,''),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const stem=q=>q[2]||'What does this sign, marking or signal mean?';
 const ans=q=>tidy(q[3][q[1]-1]);
+/* one short line that gives the reason for the right answer (why2026.json). Never shown before the question is answered */
+const why=no=>data.why[no]||'';
 /* a changed picture gets a new name, otherwise phones go on showing their saved copy */
 const bfile=p=>`baov-${p=='no'?'no2':p}.webp`;
 const b3=(p,c)=>`<img class="b3i ${c||''}" src="${bfile(p)}" alt="" draggable="false">`;
@@ -1642,7 +1651,7 @@ function practiceView(){
 }
 
 /* ---------- the saved mistakes and the starred questions, as a list ---------- */
-const qrow=(q,o)=>`<div class="qr" data-no="${q[0]}">${q[4]?img(q[4],'','zoom'):''}<div class="m"><small>${o&&o.at?'Question '+o.at:qname(q)}${o&&o.w?` · wrong ${o.w} times`:''}${upd(q)}</small><p>${esc(stem(q))}</p>${o&&'you' in o?`<span class="u">${o.you?'You chose: '+esc(tidy(q[3][o.you-1])):'No answer'}</span>`:''}<span class="a">${esc(cap(ans(q)))}</span>${o&&o.rm?`<button class="rmb" data-act="${o.rm}" data-v="${q[0]}">${o.rm=='unstar'?'Remove star':'I know it, remove'}</button>`:''}</div></div>`;
+const qrow=(q,o)=>`<div class="qr" data-no="${q[0]}">${q[4]?img(q[4],'','zoom'):''}<div class="m"><small>${o&&o.at?'Question '+o.at:qname(q)}${o&&o.w?` · wrong ${o.w} times`:''}${upd(q)}</small><p>${esc(stem(q))}</p>${o&&'you' in o?`<span class="u">${o.you?'You chose: '+esc(tidy(q[3][o.you-1])):'No answer'}</span>`:''}<span class="a">${esc(cap(ans(q)))}</span>${why(q[0])?`<span class="w">${esc(why(q[0]))}</span>`:''}${o&&o.rm?`<button class="rmb" data-act="${o.rm}" data-v="${q[0]}">${o.rm=='unstar'?'Remove star':'I know it, remove'}</button>`:''}</div></div>`;
 function listView(){
   const w=S.list=='wrong',fo=S.list=='focus',b=B(),s=new Set(w?b.wrong:b.star),two=Object.values(b.w3).filter(h=>h[0]==2).length,qs=fo?focus():ALL().filter(q=>s.has(q[0])),n=qs.length,shown=qs.slice(0,S.listN);
   const head=`<div class="lbar"><button class="lback" data-act="listback">${IC.back}${S.from=='learn'?'Lessons':'Practice'}</button></div><h1 class="pg">${w?'Mistakes':fo?'Hardest':'Starred'}</h1>`;
@@ -1780,7 +1789,7 @@ function pick(n){if(!X||X.back!=null||X.end)return;if(X.mock)return mockPick(n);
   X.sel=n;$$('#ses .opt').forEach(o=>o.classList.toggle('sel',+o.dataset.v===n));if(TAP1)check();else{const c=$('#ses .foot .go');if(c)c.disabled=false}}
 const PRAISE=['Nice!','Correct!','Great job!','Well done!','Exactly!'],MISS=['Not quite','Almost!','Not this one'];
 function fbHTML(q){const ok=X.fb=='ok',c=X.combo;
-  return `<div class="foot fb ${X.fb}"><div class="wrap">${b3(ok?(X.fixed?'fix':c>=3?'yes':'ok'):'no','fbi')}<div class="fh" role="status"><span class="ico">${ok?IC.check:IC.cross}</span><div><b>${X.say}</b>${ok?(c>=2?`<span class="fire">${IC.fire}${c} in a row</span>`:''):`<span>${ans(q).length<=48?`Answer ${q[1]}: ${esc(ans(q))}`:`The right answer is ${q[1]}, marked in green.`}</span>`}</div></div><button class="go" data-act="cont">Continue</button></div></div>`}
+  return `<div class="foot fb ${X.fb}"><div class="wrap">${b3(ok?(X.fixed?'fix':c>=3?'yes':'ok'):'no','fbi')}<div class="fh" role="status"><span class="ico">${ok?IC.check:IC.cross}</span><div><b>${X.say}</b>${ok?(c>=2?`<span class="fire">${IC.fire}${c} in a row</span>`:''):`<span>${ans(q).length<=48?`Answer ${q[1]}: ${esc(ans(q))}`:`The right answer is ${q[1]}, marked in green.`}</span>`}</div></div>${!ok&&why(q[0])?`<p class="why">${esc(why(q[0]))}</p>`:''}<button class="go" data-act="cont">Continue</button></div></div>`}
 function check(){
   if(X&&X.fb&&X.back==null&&!X.end&&!X.mock&&$('#ses [data-act=check]'))return showQ(false);   /* answered, but the page still shows Check: draw it again */
   if(!X||X.mock||!X.sel||X.fb||X.back!=null||X.end)return;
@@ -1793,7 +1802,7 @@ function check(){
   /* paint the result into the page as it is, so nothing jumps */
   $$('#ses .opt').forEach(o=>{const n=+o.dataset.v;o.disabled=true;o.classList.remove('sel');if(n===q[1])o.classList.add('ok');else if(n===X.sel)o.classList.add('bad')});
   const f=$('#ses .foot');f?f.outerHTML=fbHTML(q):$('#ses .ses').insertAdjacentHTML('beforeend',fbHTML(q));
-  setBar(sbar(),barCls()+(ok?'up':'bad'));const bk=$('#ses .x[data-act=qback]');if(bk)bk.disabled=false;const bl=$('.bulb');if(!ok&&bl&&AIDOPEN==null)bl.classList.add('hint');
+  setBar(sbar(),barCls()+(ok?'up':'bad'));const bk=$('#ses .x[data-act=qback]');if(bk)bk.disabled=false;aidTold(q[0]);const bl=$('#ses .bulb');if(!ok&&bl&&AIDQ[q[0]]&&AIDOPEN==null)bl.classList.add('hint');
   /* saving, sound and vibration come after the picture and can never stop it */
   [()=>was==null?record(q[0],ok):ok||hard(q[0],ok),()=>{if(ok&&X.queue.length==1)stepWork();keepPlace();save()},()=>play(ok?okSnd(X.combo):'bad'),()=>hap(ok?'':'bad'),seeAnswer,()=>ok&&TAP1&&autoNext()].forEach(f=>{try{f()}catch(e){}})}
 /* "Show result": after a right answer the next question comes by itself. Continue fills up meanwhile; a touch anywhere else, a key or leaving the app stops it */
@@ -1960,8 +1969,13 @@ const rulesView=()=>{const [t,l]=RULES[S.ruleG];return catRow(RULES.map(g=>g[0].
 function ruleSheet(k){const G=RULES[S.ruleG][1],i=G.findIndex(r=>r[0]==k);if(i<0)return;const n=ruleQ(k).length,had=!!$('.mkc'),nb=(j,ic,l)=>`<button class="rb" data-act="rule" data-v="${G[j]?G[j][0]:''}" ${G[j]?'':'disabled'} aria-label="${l}">${ic}</button>`;
   const d=sheet(`<div class="rsc"><img class="gimg" src="guide-${AID[k][0]}.webp" alt="" data-act="zoom"><h2>${G[i][1]}</h2><ul class="rul">${AID[k][2].map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="snav">${nb(i-1,IC.back,'Previous rule')}<button class="go1" data-act="rulego" data-v="${k}">Practise ${n==1?'1 question':n+' questions'}</button>${nb(i+1,IC.next,'Next rule')}</div><button class="no1" data-act="shx">Close</button>`,'flat rls');if(had)d.classList.add('still')}
 let AIDOPEN=null;
-const aidBtn=no=>AIDQ[no]?`<button class="bulb ${AIDOPEN===no?'on':''}" data-act="aidtog" data-v="${no}" aria-expanded="${AIDOPEN===no}" aria-label="Picture guide">💡</button>`:'';
-const aid=no=>{const a=AIDOPEN===no&&AID[AIDQ[no]];return `<div class="aidw">${a?`<div class="aid"><div class="aidt"><span>Picture guide</span><button class="aidx" data-act="aidtog" data-v="${no}">Hide</button></div><img class="aidimg" src="guide-${a[0]}.webp" alt="" width="960" height="691" data-act="zoom"><ul>${a[2].map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}</div>`};
+/* the bulb: before the answer only the picture guide. After the answer every question with a reason has one, and it opens the reason too */
+const told=()=>!!X&&!X.mock&&(X.back!=null||!!X.fb);
+const aidBtn=no=>AIDQ[no]||told()&&why(no)?`<button class="bulb ${AIDOPEN===no?'on':''} ${told()&&why(no)?'lit':''}" data-act="aidtog" data-v="${no}" aria-expanded="${AIDOPEN===no}" aria-label="${told()&&why(no)?'Explanation':'Picture guide'}">💡</button>`:'';
+const aid=no=>{const on=AIDOPEN===no,a=on&&AID[AIDQ[no]],w=on&&told()&&!(a&&X.back==null&&X.fb=='bad')&&why(no),hide=`<button class="aidx" data-act="aidtog" data-v="${no}">Hide</button>`;   /* after a wrong answer the reason is already in the red box */
+  return `<div class="aidw">${a||w?`<div class="aid">${w?`<div class="aidr"><p>${esc(w)}</p>${a?'':hide}</div>`:''}${a?`<div class="aidt"><span>Picture guide</span>${hide}</div><img class="aidimg" src="guide-${a[0]}.webp" alt="" width="960" height="691" data-act="zoom"><ul>${a[2].map(t=>`<li>${t}</li>`).join('')}</ul>`:''}</div>`:''}</div>`};
+/* the question was just answered: put the bulb there or light it up, and add the reason if the guide is open */
+function aidTold(no){const b=$('#ses .bulb'),s=$('#ses .qtop .star'),h=aidBtn(no);if(!h||!why(no))return;if(b)b.outerHTML=h;else if(s)s.insertAdjacentHTML('beforebegin',h);if(AIDOPEN===no&&$('.aidw'))$('.aidw').outerHTML=aid(no)}
 function aidToggle(no){AIDOPEN=AIDOPEN===no?null:no;const w=$('.aidw');if(!w)return;w.outerHTML=aid(no);$$('.bulb').forEach(e=>{e.classList.toggle('on',AIDOPEN===no);e.setAttribute('aria-expanded',AIDOPEN===no)});
   if(AIDOPEN===no){const go=()=>{const e=$('.aid');e&&e.scrollIntoView({behavior:calm()?'auto':'smooth',block:'nearest'})},im=$('.aidimg');im&&!im.complete?im.onload=go:go()}}
 

@@ -9,6 +9,7 @@ Uses the 2026 English question bank from the Highway Bureau (808 questions in 41
 |---|---|
 | index.html | The whole app (screens, styles, code) |
 | bank2026.json | Questions and answers |
+| why2026.json | One short reason for every answer, by question number |
 | bank2026-img.json | Sign and picture images for the questions |
 | snd/ | Sound effects, the same as in the Chinese app |
 | film.js, film/ | The two short films in the menu. film/ holds app screens, made by src/film-shots.py |
