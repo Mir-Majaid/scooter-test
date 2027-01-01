@@ -1055,14 +1055,14 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 @media(max-width:379px){.secs.s5 .sr{font-size:13.5px}.secs.s5 .sr svg{width:10px;height:10px}.secs.s5 .xq{font-size:10px}}
 @media(max-width:349px){.mhead{padding-left:8px;padding-right:8px}.secs.s5{gap:2px}.secs.s5 .sr{font-size:12.5px}.secs.s5 .xq{font-size:9.5px}}
 .rdl .nl{line-height:19px}@media(max-width:349px){.rdl .nl{font-size:14px;line-height:17px}}
-.rdp .lbar{margin-bottom:6px}.rdh{margin:0 0 14px}.rdh small{font-size:14px;font-weight:800;color:var(--ci)}.rdh h1{margin:1px 0 0;font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.01em}.rdh i{font-style:normal;font-size:15px;font-weight:700;color:var(--mute)}.rdh p{margin:8px 0 0;font-size:17px;font-weight:700;line-height:1.4}
+.rdp .lbar{margin-bottom:6px}.rdh{margin:0 0 14px}.rdh small{font-size:14px;font-weight:800;color:var(--ci)}.rdh h1{margin:1px 0 0;font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.01em}.rdh p{margin:8px 0 0;font-size:17px;font-weight:700;line-height:1.4}
 .rdd{--rr:#5a6472;--rg:light-dark(#e6f5d8,#1f4a2c);--rt:light-dark(#2d5a12,#d6f5b8);--rh:#48515d;overflow:hidden;border-radius:22px;background:var(--rg)}.rdd svg{display:block;width:100%;height:auto;font-family:inherit}
 .rds{margin:0;padding:0;list-style:none;counter-reset:s}.rds li{position:relative;min-height:30px;margin:0 0 12px;padding:3px 0 0 44px;font-size:17px;font-weight:700;line-height:1.4;counter-increment:s}
 .rds li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ct2);color:var(--ci);font-size:16px;font-weight:900;line-height:30px;text-align:center}
 .rcost{margin:0;padding:0;list-style:none}.rcost li{display:flex;align-items:center;gap:14px;padding:9px 0;font-size:16px;font-weight:700;line-height:1.35}.rcost li+li{border-top:1px solid var(--line)}
 .rcost b{flex:none;width:46px;padding:4px 0;border-radius:10px;background:light-dark(#ffe9c7,#4a3a17);color:light-dark(#8a4b00,#ffcf7a);font-size:16px;font-weight:900;text-align:center}.rcost b.hi{background:#d93a3f;color:#fff}.rcost b.lo{background:var(--chip);color:var(--mute)}
 .rdw{margin:12px 0 0;padding:11px 14px;border-radius:14px;background:light-dark(#fdecec,#3d2326);font-size:15px;font-weight:700;line-height:1.4}
-.rdw span{white-space:nowrap}.rdh p{text-wrap:balance}
+.rcost small{font-size:14px;color:var(--mute);white-space:nowrap}.rdh p{text-wrap:balance}
 .rdt2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rdt2 div{padding:14px 8px;border-radius:18px;background:var(--tile);text-align:center}.rdt2 b{display:block;font-size:32px;font-weight:900;line-height:1}.rdt2 small{font-size:14px;font-weight:700;color:var(--mute)}
 .rdq{padding:14px 16px 16px;border-radius:22px;background:var(--tile);text-align:center}.rdq p{margin:0;font-size:15px;font-weight:700;line-height:1.4;text-align:left}.rdq output{display:block;margin:12px 0 6px;font-size:60px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}.rdq output small{font-size:24px;color:var(--mute)}
 .rdb{height:10px;margin:0 0 10px;border-radius:9px;background:var(--line);overflow:hidden}.rdb i{display:block;height:100%;border-radius:9px;background:#58cc02;transform:scaleX(0);transform-origin:0 50%}.rdq.run .rdb i{animation:rdb 7s linear both}.rdq.ok .rdb i{transform:none}@keyframes rdb{to{transform:none}}
@@ -1108,7 +1108,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b133';
+const BUILD='b134';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1750,13 +1750,13 @@ function rideView(){
   const i=S.ride||0,n=RDN.length,D=data.ride,back=`<div class="lbar"><button class="lback" data-act="map">${IC.back}Riding</button></div>`;
   if(!D)return `<div class="lp">${back}<div class="empty">${b3('ride')}<p>Loading…</p></div></div>`;
   const s=D.stops[i],[a,c]=LCOL[i%LCOL.length],dn=rdDone(i);
-  return `<div class="lp rdp" style="--a:${a};--c:${c}">${back}<header class="rdh"><small>${i<n?`Part ${i+1} of ${n}`:'Riding test'}${dn?' · done':''}</small><h1>${s.n}</h1><i lang="zh-Hant">${s.z}</i><p>${s.i}</p></header>
-  ${s.p?`<div class="rdd">${ridePic(D.pic[s.p])}</div>`:`<div class="rdt2"><div><b>100</b><small>points at the start</small></div><div><b>70</b><small>points to pass</small></div></div><p class="rdw">One mistake of 32 points is enough to fail: <span>100 − 32 = 68.</span></p>`}
+  return `<div class="lp rdp" style="--a:${a};--c:${c}">${back}<header class="rdh"><small>${i<n?`Part ${i+1} of ${n}`:'Riding test'}${dn?' · done':''}</small><h1>${s.n}</h1><p>${s.i}</p></header>
+  ${s.p?`<div class="rdd">${ridePic(D.pic[s.p])}</div>`:`<div class="rdt2"><div><b>100</b><small>points at the start</small></div><div><b>70</b><small>points to pass</small></div></div><p class="rdw">One −32 leaves you 68, so it fails you.</p>`}
   ${s.s?`<h2 class="lsub">What to do</h2><ol class="rds">${s.s.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}
-  <h2 class="lsub">What costs points</h2><ul class="rcost">${s.c.map(([k,x])=>`<li><b class="${k>=32?'hi':k>=16?'':'lo'}">−${k}</b><span>${x}</span></li>`).join('')}</ul>${s.p&&s.c[0][0]>=32?`<p class="rdw">You need 70 of 100 points, so one mistake of 32 is enough to fail.${s.t?' '+s.t:''}</p>`:''}
-  ${s.timer?`<h2 class="lsub">Practise the 7 seconds</h2><section class="rdq" id="rdq"><p><b>A friend holds the phone, never the rider.</b> Tap Start when the front wheel passes the first line, and Stop at the end line. News reports give a lane of 15 m by 40 cm.</p><output id="rdt">0.0<small> s</small></output><div class="rdb"><i></i></div><p class="rdr" id="rdr" role="status">You need 7.0 seconds or more.</p><button class="go" data-act="rtime">Start</button></section>`:''}
+  <h2 class="lsub">What costs points</h2><ul class="rcost">${s.c.map(([k,x,e])=>`<li><b class="${k>=32?'hi':k>=16?'':'lo'}">−${k}</b><span>${x}${e?' <small>every time</small>':''}</span></li>`).join('')}</ul>${s.p&&s.c[0][0]>=32?`<p class="rdw">${s.t?s.t+' ':''}You need 70 of 100, so one −32 fails you.</p>`:''}
+  ${s.timer?`<h2 class="lsub">Practise the 7 seconds</h2><section class="rdq" id="rdq"><p><b>A friend holds the phone, never the rider.</b> Start: front wheel at the first line. Stop: end line. News reports say the lane is 15 m by 40 cm.</p><output id="rdt">0.0<small> s</small></output><div class="rdb"><i></i></div><p class="rdr" id="rdr" role="status">Ready?</p><button class="go" data-act="rtime">Start</button></section>`:''}
   ${s.d?`<h2 class="lsub">On the test day in Taichung</h2><ul class="rul">${s.d.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
-  ${s.q?`<button class="lgo wide" data-act="rquiz" data-v="${i}">${dn?'Quiz again':`Quiz: ${s.q.length} questions`}</button>`:''}<p class="rdsrc">Points: <a href="${D.src}" target="_blank" rel="noopener">Taichung motor vehicles office</a>, May 21, 2026.${i==n-1?' The rule to stop and look first is from the national list.':''}</p></div>`}
+  ${s.q?`<button class="lgo wide" data-act="rquiz" data-v="${i}">${dn?'Quiz again':`Quiz: ${s.q.length} questions`}</button>`:''}<p class="rdsrc">Source: <a href="${D.src}" target="_blank" rel="noopener">Taichung motor vehicles office</a>, May 21, 2026.${i==n-1?' “Stop and look” is from the national list.':''}</p></div>`}
 /* the practice timer */
 let RTM=0,RTA=0;const rideStop=()=>{RTM=0;cancelAnimationFrame(RTA)};
 function rideTime(v,b){const box=$('#rdq'),o=$('#rdt'),r=$('#rdr');if(!box)return;const show=t=>{o.firstChild.nodeValue=(Math.floor(t/100)/10).toFixed(1)};
