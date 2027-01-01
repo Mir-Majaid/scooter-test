@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Moto Test">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="preload" href="scoot-top.webp" as="image">
+<link rel="preload" href="scoot-top2.webp" as="image">
 <link rel="preload" href="nunito.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE: same as the Modern Chinese app: playful, calm, few words, colour carries meaning
@@ -1079,7 +1079,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b131';
+const BUILD='b132';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1589,7 +1589,7 @@ const DECO=[
  '<svg viewBox="0 0 60 64"><ellipse cx="30" cy="60" rx="14" ry="3" fill="rgba(0,0,0,.12)"/><path d="M24 14h12l8 44H16z" fill="#ff8a00"/><path d="M22 26h16l2 9H20zM19 42h22l2 9H17z" fill="#fff"/><rect x="12" y="56" width="36" height="5" rx="2" fill="#e57800"/></svg>',
  '<svg viewBox="0 0 60 64"><ellipse cx="30" cy="60" rx="13" ry="3" fill="rgba(0,0,0,.12)"/><rect x="28" y="28" width="4" height="32" fill="#9aa3ad"/><circle cx="30" cy="20" r="15" fill="#1899f6" stroke="#fff" stroke-width="3"/><path d="M22 20h14M31 14l6 6-6 6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
 /* the same Bao on the same scooter as in the video after 5 right answers, drawn by that 3D model and seen from above (front at the top) */
-const SCOOT='<img src="scoot-top.webp" alt="" draggable="false" decoding="sync">';
+const SCOOT='<img src="scoot-top2.webp" alt="" draggable="false" decoding="sync">';
 const S={tab:'learn',view:'map',lesson:0,sec:null,signG:'warn',ruleG:0,sv:'signs',list:'wrong',listN:40,from:'practice',mapY:null,just:null};
 let GEO=null,CEN=true;try{history.scrollRestoration='manual'}catch(e){}
 const LCOL=[['#8ee000','#58cc02'],['#3fc6ff','#1899f6'],['#d78bff','#a855f7'],['#ffb02e','#ff8a00'],['#ff6fa3','#ff3d7f'],['#20e3c2','#00b8a0']];
