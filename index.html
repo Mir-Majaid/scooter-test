@@ -104,8 +104,6 @@ svg.pr{position:absolute;inset:-5px;width:82px;height:82px;transform:rotate(-90d
 .secs .sr svg{width:16px;height:16px}
 .secs small{font-size:11px;color:var(--mute);font-weight:700}
 .secs button.on .sr{color:var(--tintD)}
-.nsec{position:absolute;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:0;border-radius:16px;background:var(--tint);color:#fff;font-size:16px;font-weight:900;padding:12px 18px;box-shadow:0 5px 0 var(--tintD);cursor:pointer}
-.nsec svg{width:18px;height:18px}
 .fabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:4;display:flex;gap:10px;width:min(520px,100%);padding:0 16px;pointer-events:none;justify-content:flex-end}
 .fab{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:0;background:light-dark(rgba(255,255,255,.88),rgba(40,40,44,.85));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 4px 14px rgba(0,0,0,.14);display:grid;place-items:center;cursor:pointer;position:relative}
 .fab svg{width:26px;height:26px}
@@ -991,7 +989,6 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 /* light blue, so the bar is not lost on the white page. Green stays for "chosen" and "done" */
 .mhead .secs.s4{background:light-dark(#dcebf6,#17394a);box-shadow:inset 0 0 0 1px light-dark(#c0d9ea,#2b5a72)}
 .secs.s4 .xq{color:light-dark(#0f6399,#7fd2fa)}.secs.s4 button.on .sr{color:light-dark(#3d7600,#aef56a)}.secs.s4 .sgl button.on small:not(.ok){color:light-dark(#4f625c,#dcebe4)}
-@media(max-width:340px){.nsec{font-size:14px;padding:11px 10px}}
 /* wide screens: the road is wider than the page, so the bar above it goes over the full width too */
 @media(min-width:521px){.mhead{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.mhead::before{content:'';position:absolute;z-index:-1;inset:0 -50vw;background:light-dark(rgba(255,255,255,.94),rgba(22,48,42,.94));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
 /* daily review in the bottom bar: the number shows how many wait */
@@ -1043,19 +1040,16 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 .calg .g b{background:light-dark(#4fb000,#6ed025);color:light-dark(#fff,#10240a)}
 .call .g u{background:light-dark(#4fb000,#6ed025)}
 /* ---------- riding test ---------- */
-/* five parts in the bar above the road: the name, how many are done, and where it counts, in three short lines */
-.secs.s5{gap:3px;padding:2px;border-radius:13px}
-.mhead .secs.s5{background:light-dark(#dcebf6,#17394a);box-shadow:inset 0 0 0 1px light-dark(#c0d9ea,#2b5a72)}
-.secs.s5>button{min-height:0;align-content:start;padding:4px 2px 3px;border-radius:11px;row-gap:0}.secs.s5>button:nth-of-type(2){flex:1.17}
-.secs.s5 .sgl{flex:2.15;gap:2px;padding:2px 2px 3px;border-radius:11px;row-gap:0}.secs.s5 .sgl button{min-height:0;padding:2px 1px;border-radius:9px;align-content:start;row-gap:0}
-.secs.s5 .sgl button::before{content:'';position:absolute;inset:-4px -1px -18px}
-.secs.s5 .sr{font-size:15px;line-height:19px;gap:1px;letter-spacing:-.02em}.secs.s5 .sr svg{width:12px;height:12px}
-.secs.s5 small{font-size:12px;line-height:14px}.secs.s5 small i{display:none}
-.secs.s5 .xq{font-size:11px;line-height:14px;margin-top:2px;white-space:nowrap;color:light-dark(#0f6399,#7fd2fa)}.secs.s5 .sgl .xq{margin-top:1px}
-.secs.s5 .new{top:23px;right:auto;left:50%;transform:translateX(-50%);padding:0 7px;line-height:14px}.secs.s5 button.nw .sr+small{visibility:hidden}
-.secs.s5 button.on .sr{color:light-dark(#3d7600,#aef56a)}.secs.s5 .sgl button.on small:not(.ok){color:light-dark(#4f625c,#dcebe4)}
-@media(max-width:379px){.secs.s5 .sr{font-size:13.5px}.secs.s5 .sr svg{width:10px;height:10px}.secs.s5 .xq{font-size:10px}}
-@media(max-width:349px){.mhead{padding-left:8px;padding-right:8px}.secs.s5{gap:2px}.secs.s5 .sr{font-size:12.5px}.secs.s5 .xq{font-size:9.5px}}
+/* the bar above the road: four names with room around them, and one quiet line about the chosen one */
+.mhead{padding:5px 16px 4px}.rbar{flex:1 1 auto;min-width:0}
+.seg.rtab{gap:0;margin:0;padding:3px;border-radius:14px;background:light-dark(#e9f1f6,#17394a)}
+.rtab button{position:relative;flex:1 1 auto;min-height:36px;padding:0 4px;border-radius:11px;font-size:16px;font-weight:800;line-height:20px;white-space:nowrap;color:light-dark(#44575f,#c3d6dd)}
+.rtab button::before{content:'';position:absolute;inset:-4px 0}   /* the tap area is 44 px high */
+.rtab button.on{font-weight:900;color:light-dark(#3d7600,#aef56a);background:light-dark(#fff,#2c5248);box-shadow:0 1px 5px rgba(0,40,60,.16)}
+.rtab i{position:absolute;top:-2px;right:1px;border-radius:50%}.rtab .rn{top:2px;right:4px;width:8px;height:8px;background:#ff5a5a}
+.rtab .rk{display:grid;place-items:center;width:13px;height:13px;background:light-dark(#58b81a,#4f9a2a);color:#fff}.rtab .rk svg{width:9px;height:9px}
+.rinf{display:flex;justify-content:space-between;gap:10px;margin:3px 6px 0;font-size:13px;line-height:17px;font-weight:700;white-space:nowrap;color:var(--mute)}.rinf b{font-weight:800;color:var(--ink)}.rinf b.ok{color:light-dark(#3f8a00,#8ee53f)}
+@media(max-width:349px){.mhead{padding-left:8px;padding-right:8px}.rtab button{font-size:15px;padding:0 2px}}
 .rdl .nl{line-height:19px}@media(max-width:349px){.rdl .nl{font-size:14px;line-height:17px}}
 .rdp .lbar{margin-bottom:6px}.rdh{margin:0 0 14px}.rdh small{font-size:14px;font-weight:800;color:var(--ci)}.rdh h1{margin:1px 0 0;font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.01em}.rdh p{margin:8px 0 0;font-size:17px;font-weight:700;line-height:1.4}
 .rdd{--rr:#5a6472;--rg:light-dark(#e6f5d8,#1f4a2c);--rt:light-dark(#2d5a12,#d6f5b8);--rh:#48515d;overflow:hidden;border-radius:22px;background:var(--rg)}.rdd svg{display:block;width:100%;height:auto;font-family:inherit}
@@ -1110,7 +1104,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b136';
+const BUILD='b137';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1649,7 +1643,7 @@ const SCOOT='<img src="scoot-top2.webp" alt="" draggable="false" decoding="sync"
 const S={tab:'learn',view:'map',lesson:0,sec:null,signG:'warn',ruleG:0,sv:'signs',list:'wrong',listN:40,from:'practice',mapY:null,just:null};
 let GEO=null,CEN=true;try{history.scrollRestoration='manual'}catch(e){}
 const LCOL=[['#8ee000','#58cc02'],['#3fc6ff','#1899f6'],['#d78bff','#a855f7'],['#ffb02e','#ff8a00'],['#ff6fa3','#ff3d7f'],['#20e3c2','#00b8a0']];
-const secs=()=>{const n=NG(),a=[[0,Math.min(20,n)]];if(n>20)a.push([20,n]);GRS().forEach(g=>g&&a.push([g0(g),g0(g+1)]));return a};
+const secs=()=>GRS().map(g=>[g0(g),g0(g+1)]);   /* the roads: lessons 1 to 41, Hazard, Situation */
 const secOf=i=>Math.max(0,secs().findIndex(r=>i>=r[0]&&i<r[1]));
 function homeSec(){for(const g of GRS()){const c=curOf(g);if(c>=0)return secOf(c)}return secOf(NG()-1)}
 /* a road that was opened once has no "New" any more */
@@ -1669,19 +1663,19 @@ function roadSegs(pts,MW){
   return rsegs}
 const roadD=(pts,rsegs)=>`M${pts[0][0]} ${pts[0][1]}`+rsegs.flat().map(([a,c1,c2,b])=>` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${b[0]} ${b[1]}`).join('');
 const roadSvg=(road,H)=>`<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" fill="none" style="stroke:light-dark(#d4f5b8,#1f4a2c)" stroke-width="62" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#5a6472" stroke-width="40" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-dasharray="16 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
-/* the bar above the road: the lessons, Hazard, Situation and the riding test. The riding test comes after the written exam and is not counted in the lessons */
-function roadBar(){const L=lessons(),R=secs(),K=R.length,dn=rdN(),nr=!dn&&!LS.get('scRd')&&S.sec!=K,
-    ride=`<button class="${S.sec==K?'on':''} ${nr?'nw':''}" data-act="sec" data-v="${K}" aria-pressed="${S.sec==K}"><span class="sr">Riding</span><small class="${dn==RDN.length?'ok':''}">${dn==RDN.length?'All':`${dn}/${RDN.length}`}</small><small class="xq">after exam</small>${nr?'<i class="new">New</i>':''}</button>`;
-  const segs=R.map((r,k)=>{const h=grp(r[0]),p=L.slice(r[0],r[1]).filter((_,j)=>passed(r[0]+j)).length,t=r[1]-r[0];const nw=h&&!p&&!LS.get(h==1?'scHz':'scSt')&&S.sec!=k;return `<button class="${S.sec==k?'on':''} ${nw?'nw':''}" data-act="sec" data-v="${k}" aria-pressed="${S.sec==k}"><span class="sr">${h?GRN[h].trim():`${r[0]+1}${IC.right}${r[1]}`}</span><small class="${p==t?'ok':''}">${p==t?'All<i> passed</i>':`${p}/${t}<i> passed</i>`}</small>${h?`<small class="xq">${h==1?MOCK.haz:MOCK.sit} in exam</small>`:''}${nw?'<i class="new">New</i>':''}</button>`});
-  /* the lesson roads (1-20, 21-41) are one part of the test: they share one white tab */
-  const nl=R.filter(r=>!grp(r[0])).length;
-  return `<div class="mhead"><div class="seg secs s5"><div class="sgl ${S.sec<nl?'on':''}">${segs.slice(0,nl).join('')}<small class="xq">${MOCK.n-MOCK.haz-MOCK.sit} in exam</small></div>${segs.slice(nl).join('')}${ride}</div></div>`}
+/* the bar above the road: four names, and one line under them about the chosen road: how many are done, and how many questions of it are in the exam.
+   A green tick on a name = that road is done, a red dot = new. The riding test comes after the written exam and is not counted in the lessons */
+function roadBar(){const L=lessons(),R=secs(),K=R.length,T=R.map((r,k)=>{const h=grp(r[0]),n=r[1]-r[0],p=L.slice(r[0],r[1]).filter((_,j)=>passed(r[0]+j)).length;
+    return {k,t:['Rules','Hazard','Situation'][h],p,n,w:'passed',e:`${[MOCK.n-MOCK.haz-MOCK.sit,MOCK.haz,MOCK.sit][h]} questions in exam`,nw:h&&!p&&!LS.get(h==1?'scHz':'scSt')}});
+  T.push({k:K,t:'Riding',p:rdN(),n:RDN.length,w:'done',e:'After the exam',nw:!rdN()&&!LS.get('scRd')});
+  const c=T[S.sec]||T[0];
+  return `<div class="mhead"><div class="rbar"><div class="seg rtab">${T.map(x=>`<button class="${x===c?'on':''}" data-act="sec" data-v="${x.k}" aria-pressed="${x===c}" aria-label="${x.t}, ${x.p} of ${x.n} ${x.w}, ${x.e}${x.nw&&x!==c?', new':''}"><span>${x.t}</span>${x.p==x.n?`<i class="rk">${IC.check}</i>`:x.nw&&x!==c?'<i class="rn"></i>':''}</button>`).join('')}</div><p class="rinf"><b class="${c.p==c.n?'ok':''}">${c.p==c.n?`All ${c.n} ${c.w}`:`${c.p} of ${c.n} ${c.w}`}</b><span>${c.e}</span></p></div></div>`}
 
 function mapView(){
   const L=lessons(),b=B(),R=secs();if(S.sec===R.length)return rideMap();if(S.sec==null||S.sec>R.length)S.sec=homeSec();
-  const [r0,r1]=R[S.sec],G=grp(r0),hz=G>0,n=r1-r0,cur=curOf(G),curIn=cur>=r0&&cur<r1,more=!hz&&!!R[S.sec+1]&&!grp(R[S.sec+1][0]);
-  const MW=Math.min(940,document.documentElement.clientWidth)||400,step=MW<600?232:190,/* a phone is narrow, so the lessons stand further apart from top to bottom */top0=22+(curIn&&cur===r0?44:0),RX=MW<600?64:88,RV=RVS(G).filter(v=>v[0]>=r0&&v[1]<r1),nv=i=>RV.filter(v=>v[1]<i).length,/* review stops above lesson i */last=RV.some(v=>v[1]==r1-1)?RX:0,END=more?step*.7+last:step*.8+last,/* from the last lesson to the end of the road: the button to the next lessons, or the final test */
-    H=top0+(n-1)*step+nv(r1-1)*RX+END+(more?95:150),CX=50,
+  const [r0,r1]=R[S.sec],G=grp(r0),hz=G>0,n=r1-r0,cur=curOf(G),curIn=cur>=r0&&cur<r1;
+  const MW=Math.min(940,document.documentElement.clientWidth)||400,step=MW<600?232:190,/* a phone is narrow, so the lessons stand further apart from top to bottom */top0=22+(curIn&&cur===r0?44:0),RX=MW<600?64:88,RV=RVS(G).filter(v=>v[0]>=r0&&v[1]<r1),nv=i=>RV.filter(v=>v[1]<i).length,/* review stops above lesson i */last=RV.some(v=>v[1]==r1-1)?RX:0,END=step*.8+last,/* from the last lesson to the end of the road: the final test */
+    H=top0+(n-1)*step+nv(r1-1)*RX+END+150,CX=50,
     /* the lessons stand left, right, left, right, all equally far from the middle, so both sides of the screen are used alike and the scooter has room beside every lesson */
     AP=Math.max(60,Math.min(190,MW*.205)),AMP=AP/MW*100,side=i=>(i-r0)%2?1:-1,xs=i=>CX+AMP*side(i),px=v=>CX+v/MW*100,ys=i=>top0+(i-r0)*step+nv(i)*RX;   /* RX: a longer road where a review stop stands */
   /* road like the Chinese app: straight down, a rounded corner, across, a rounded corner, straight down (x in %, y in px) */
@@ -1696,13 +1690,12 @@ function mapView(){
   const stop=(c,act,v,st,lab,x,y,nx,go,ic,sub)=>`<button class="ex2 ${c} ${st}" data-act="${act}" data-v="${v}" aria-label="${lab}, ${st=='dn'?'done':st=='rdy'?'open':'locked'}" style="left:${x}%;top:${y}px;--nx:${nx}px">${go?`<i class="gob">${go}</i>`:''}<span>${ic}<i class="rb">${st=='dn'?IC.check:st=='rdy'?'':IC.lock}</i></span><b>${lab}${sub?`<small>${sub}</small>`:''}</b></button>`;
   const chests=RV.map(v=>{const i=v[1],ro=rvOpen(v),dn=ro&&b.rev[rvKey(v[0])],sv=ro&&setRes('rv'+rvKey(v[0])),x0=xs(i),x1=i+1<r1?xs(i+1):CX,sd=Math.sign(x1-x0),gap=Math.abs(x1-x0)/100*MW/2;   /* it stands on the road, half way to the next lesson; its name moves to the side where the road does not go down */
     return stop('',ro?'review':'revlock',v[0],ro?dn?'dn':'rdy':'lkx','Review '+rvName(v),(x0+x1)/2,ys(i)+36+(i+1<r1?ys(i+1)-ys(i):END)/2,-sd*Math.max(0,86-gap),ro&&(!dn||sv)?sv?'Continue':'Start':'',IC.trophy)});
-  if(!more){const o=finOpen(G)||PREV,dn=finDone(G),sv=o&&finSaved(G),bs=finBest(G),N=FINN[G];   /* in the Claude test version it is open from the start, to try it */
+  {const o=finOpen(G)||PREV,dn=finDone(G),sv=o&&finSaved(G),bs=finBest(G),N=FINN[G];   /* in the Claude test version it is open from the start, to try it */
     chests.push(stop('fin',o||dn?'final':'finlock',G,dn?'dn':o?'rdy':'lkx','Final test',CX,ys(r1-1)+36+END,0,(o||dn)&&(!dn||sv)?sv?'Continue':'Start':'',IC.crown,bs?`Best ${bs}/${N}`:`${N} questions`))}
   /* one small picture on the empty side across from every lesson */
   const decos=[];for(let i=r0;i<r1;i++){
     decos.push(`<span class="deco" style="left:${px(-side(i)*Math.min(210,MW*.31))}%;top:${ys(i)+36}px">${DECO[(i-r0)%DECO.length]}</span>`)}
-  const nextBtn=more?`<button class="nsec" data-act="sec" data-v="${S.sec+1}" style="left:50%;top:${ys(r1-1)+17+END}px">Lessons ${R[S.sec+1][0]+1}${IC.right}${R[S.sec+1][1]}</button>`:'';
-  return `${roadBar()}<div class="map" style="height:${H}px;width:${MW}px;margin:0 calc((100% - ${MW}px)/2)">${roadSvg(road,H)}${decos.join('')}${nodes}${chests.join('')}${nextBtn}</div>${endCard(G,r1)}
+  return `${roadBar()}<div class="map" style="height:${H}px;width:${MW}px;margin:0 calc((100% - ${MW}px)/2)">${roadSvg(road,H)}${decos.join('')}${nodes}${chests.join('')}</div>${endCard(G,r1)}
   <div class="fabs"><button class="fab" data-act="go-cur" aria-label="Go to your lesson">${IC.down}</button></div>`;
 }
 /* at the end of a road where every lesson is passed */
