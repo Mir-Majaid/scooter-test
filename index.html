@@ -74,8 +74,9 @@ body.home .tabs{background:light-dark(rgba(255,255,255,.9),rgba(22,48,42,.9))}
 @keyframes ripple{0%{transform:scale(.96);opacity:.65}100%{transform:scale(1.35);opacity:0}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .lb .in{position:relative;overflow:hidden}
-.ln.on .in::after{content:"";position:absolute;top:-30%;left:-70%;width:45%;height:160%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:rotate(22deg);animation:shine 3.4s ease-in-out infinite}
-@keyframes shine{0%,55%{left:-70%}100%{left:140%}}
+.ln.on .in::after{content:"";position:absolute;top:-30%;left:-70%;width:45%;height:160%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:rotate(22deg);will-change:transform;animation:shine 3.4s ease-in-out infinite}
+/* moved with transform, not with left: left would lay out the whole road again for every frame */
+@keyframes shine{0%,55%{transform:translateX(0) rotate(22deg)}100%{transform:translateX(466.7%) rotate(22deg)}}
 .spk{position:absolute;width:14px;height:14px;color:var(--c);opacity:0;animation:twinkle 2.4s ease-in-out infinite;pointer-events:none}
 .spk svg{width:100%;height:100%;display:block}
 .spk.a{left:-14px;top:14px}
@@ -507,7 +508,7 @@ img{-webkit-touch-callout:none}
 @keyframes srg{from{stroke-dasharray:0 999}}
 .sring b{position:absolute;inset:0;display:grid;place-content:center;font-size:32px;font-weight:900;line-height:1}
 .sring b small{display:block;margin-top:3px;font-size:13px;font-weight:800;color:var(--mute)}
-.wrl{margin:22px 0 4px;text-align:left}
+.wrl{margin:22px 0 4px;text-align:left;overflow-x:clip}   /* clip: a row that leaves to the right must not make the page wider */
 .wrl h3{margin:0 2px 8px;font-size:17px;font-weight:900}
 .qr{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border-radius:18px;background:var(--tile);margin-bottom:8px;transition:opacity .25s,transform .25s}
 .qr.out{opacity:0;transform:translateX(40px)}
@@ -731,7 +732,7 @@ a.vid{-webkit-touch-callout:default}
 #gd i:nth-child(2),.gds i:nth-child(2){--k:1}#gd i:nth-child(3),.gds i:nth-child(3){--k:2}
 #gd.run i.y,.gds.run i.y{animation:gdl .7s calc(var(--w) + var(--s)*var(--k,0)) ease-out backwards}
 #gd.run.ok i.y,.gds.run.ok i.y{animation:gdg .9s var(--e) ease-out backwards,gdl .7s calc(var(--w) + var(--s)*var(--k,0)) ease-out backwards}
-.stat.f:has(#gd.run.ok:not(.seen)) svg{animation:gdf .6s var(--e) ease-out backwards}
+.stat.f.lit svg{animation:gdf .6s var(--e) ease-out backwards}
 /* a small swell and a lighter colour, no ring and no blur: the dots must never touch each other */
 @keyframes gdl{0%{background:var(--em,var(--line));transform:scale(.8)}1%{background:#ff9600}40%{background:light-dark(#ffb347,#ffc266);transform:scale(1.22)}100%{background:#ff9600}}
 @keyframes gdg{0%{background:#ff9600}40%{background:light-dark(#86e83a,#a4f562);transform:scale(1.22)}100%{background:#58cc02}}
@@ -794,7 +795,7 @@ a.vid{-webkit-touch-callout:default}
 @media (max-width:350px){.gl{gap:8px;padding-left:11px;padding-right:9px}.gl small{font-size:12px;letter-spacing:-.01em}.gl em{font-size:14px}}
 /* the page behind a pop-up is blurred and stands still, so only the pop-up is read */
 .mkc{background:light-dark(rgba(20,40,34,.38),rgba(4,14,11,.55));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-body:has(>.mkc) #app *{animation-play-state:paused}
+body.sheet-on #app *{animation-play-state:paused}
 .gsh .gls{margin-top:12px}
 .gsh .rdc+.gn{margin-top:14px}
 /* menu: what happens when an answer is tapped, shown with two small pictures */
@@ -824,7 +825,7 @@ body:has(>.mkc) #app *{animation-play-state:paused}
 .adg b{display:block;font-size:18px;font-weight:900;color:var(--ink)}
 .adc p{margin:0;font-size:13px;font-weight:700;color:var(--mute);line-height:1.45}
 .adc p b.y{color:light-dark(#3d8a00,#8be04a)}
-.recs:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+.recs.r3{grid-template-columns:repeat(3,1fr)}
 .adb{height:9px;border-radius:9px;background:var(--line);overflow:hidden}
 .adb i{display:block;height:100%;border-radius:9px;background:#58cc02}
 .adc dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0 0;font-size:13.5px;font-weight:700}
@@ -921,7 +922,7 @@ html.lock #app,html.lock .tabs,html.lock .top{visibility:hidden;transition:visib
 .pbar.hot i::before{animation-iteration-count:2;animation-fill-mode:both}
 .stat.r small{font-size:14px;font-weight:800;margin-left:-1px}
 /* menu or box open: the page behind it stays still */
-html:has(#drw>*),html:has(>body>.mkc){overflow:hidden}
+html.hold{overflow:hidden}   /* classes, set by hold(). The selector "has" is not used in this file: with it every small change makes the phone look at the whole page again */
 /* menu: one line per setting, everything on the same left edge */
 .drawer.mn{gap:14px;padding-left:18px;padding-right:18px}
 .zh{display:block;margin-top:3px;font-size:14px;font-weight:700;line-height:1.3;color:var(--mute)}
@@ -962,10 +963,10 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 #film.ended .fend{display:block;animation:fixin .4s both}#film.ended .fbar{display:none}
 .fagain{min-height:48px;margin-top:6px;padding:0 20px;border:0;background:none;color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer}
 /* a card whose only button is Close: a real button, not a line of text */
-.mkc-b:not(:has(.go1)) .no1[data-act=shx]{display:block;width:100%;min-height:50px;margin:10px 0 2px;border-radius:16px;background:light-dark(#e4eaec,#2f5449);color:var(--ink);font-size:17px;font-weight:900}
-.mkc-b:not(:has(.go1)) .no1[data-act=shx]:active{background:light-dark(#d5dde0,#3a6558)}
+.mkc-b.nogo .no1[data-act=shx]{display:block;width:100%;min-height:50px;margin:10px 0 2px;border-radius:16px;background:light-dark(#e4eaec,#2f5449);color:var(--ink);font-size:17px;font-weight:900}
+.mkc-b.nogo .no1[data-act=shx]:active{background:light-dark(#d5dde0,#3a6558)}
 @media(prefers-reduced-motion:reduce){.lkb.gone{display:none}}
-.mkc-b.gsh:not(:has(.go1))>.no1[data-act=shx]{margin:16px 0 0;min-height:68px;padding:0;border-bottom:18px solid light-dark(#fff,#1a352e);border-radius:16px/16px 16px 34px 34px;background-clip:padding-box;box-shadow:0 0 0 12px light-dark(#fff,#1a352e)}
+.mkc-b.gsh.nogo>.no1[data-act=shx]{margin:16px 0 0;min-height:68px;padding:0;border-bottom:18px solid light-dark(#fff,#1a352e);border-radius:16px/16px 16px 34px 34px;background-clip:padding-box;box-shadow:0 0 0 12px light-dark(#fff,#1a352e)}
 @media(max-width:374px){[data-act=film] em{display:none}}
 /* the four parts of the road: full width, thin, three close lines. The tap area of 1-20 and 21-41 also covers the line below them */
 .mhead{padding:6px 16px}
@@ -974,7 +975,7 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 .secs.s4 .sgl button::before{content:'';position:absolute;inset:-4px -2px -20px}
 .secs.s4 .sr{font-size:15.5px;line-height:19px;gap:3px}.secs.s4 .sr svg{width:13px;height:13px}.secs.s4 small{font-size:12px;line-height:14px}.secs.s4 .xq{font-size:11.5px;line-height:14px}.secs.s4>button .xq{margin-top:3px}
 /* a part that was never opened shows "New" in the place of 0/7 */
-.secs.s4 .new{top:22px;right:auto;left:50%;transform:translateX(-50%);padding:0 8px;line-height:15px}.secs.s4 button:has(.new) .sr+small{visibility:hidden}
+.secs.s4 .new{top:22px;right:auto;left:50%;transform:translateX(-50%);padding:0 8px;line-height:15px}.secs.s4 button.nw .sr+small{visibility:hidden}
 @media(max-width:374px){.secs.s4 .sr{font-size:13.5px;gap:1px}.secs.s4 .sr svg{width:11px;height:11px}.secs.s4 .xq{font-size:10.5px}}
 /* two lines only: the name with its count, and the number in the exam below. Very narrow phones keep three lines */
 @media(min-width:358px){.mhead{padding:5px 16px}
@@ -982,7 +983,7 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 .secs.s4 .sr{font-size:14.5px;gap:1px}.secs.s4 .sr svg{width:11px;height:11px}.secs.s4 small{font-size:11px;line-height:19px}
 .secs.s4 .xq{font-size:11px;line-height:13px}.secs.s4>button .xq{grid-column:1/-1;margin-top:3px}
 .secs.s4>button::before{content:'';position:absolute;inset:-4px 0}
-.secs.s4 .new{position:static;transform:none;grid-row:1;grid-column:2;align-self:center;width:8px;height:8px;padding:0;font-size:0}.secs.s4 button:has(.new) .sr+small{display:none}}
+.secs.s4 .new{position:static;transform:none;grid-row:1;grid-column:2;align-self:center;width:8px;height:8px;padding:0;font-size:0}.secs.s4 button.nw .sr+small{display:none}}
 @media(min-width:358px) and (max-width:379px){.secs.s4 .sr,.secs.s4 .sgl .sr{font-size:13px}.secs.s4 small{font-size:10.5px}.secs.s4 button{column-gap:2px}}
 /* light blue, so the bar is not lost on the white page. Green stays for "chosen" and "done" */
 .mhead .secs.s4{background:light-dark(#dcebf6,#17394a);box-shadow:inset 0 0 0 1px light-dark(#c0d9ea,#2b5a72)}
@@ -1075,7 +1076,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b128';
+const BUILD='b129';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1155,7 +1156,7 @@ async function syNow(){
 let SYtry=0;
 function syLater(){if(!SY.rt)return;clearTimeout(SYtm);if(Date.now()-SYtry>45000){SYtry=Date.now();syNow()}SYtm=setTimeout(()=>{SYtry=Date.now();syNow()},3000)}   /* 3 s after the last answer, and at least every 45 s while answering */
 document.addEventListener('visibilitychange',()=>{if(!SY.rt)return;clearTimeout(SYtm);syNow()});
-addEventListener('online',()=>{if(SY.rt)syNow();if(!ready())boot();else if(!data.pics)loadPics()});
+addEventListener('online',()=>{if(SY.rt)syNow();if(!ready())boot();else{if(!data.pics)loadPics();if(!data.why)loadWhy()}});
 const HOME_URL=()=>location.origin+location.pathname;
 const NETMSG='Cannot reach the server. Check your internet and try again.';
 function syErr(m){m=String(m||'');return /invalid login/i.test(m)?'Wrong email or password. New here? Tap Create account.':/rate limit|too many/i.test(m)?'Too many emails were sent. Please wait an hour and try again.':/not confirmed/i.test(m)?'Please open the confirmation link in your email first.':/not authorized/i.test(m)?'We cannot send the email to this address yet. Please tell Majid.':/already registered|already exists/i.test(m)?'This email already has an account. Tap Log in.':m}
@@ -1209,20 +1210,23 @@ function gateStart(){if(PREV)return;
   if(!SY.rt){expired();if(!$('#gate'))gateShow();return}
   syNow()}
 /* ---------- questions, lessons, pictures ---------- */
-const data={q:[],hz:[],st:[],all:[],by:new Map(),L:[],pics:null,why:{}};
+const data={q:[],hz:[],st:[],all:[],by:new Map(),L:[],pics:null,why:null};
 const ready=()=>data.q.length>0;
-async function getJ(f){const r=await fetch(PREV?f:f+'?'+BUILD);if(!r.ok)throw new Error(f+' '+r.status);return r.json()}
+async function getJ(f){for(let k=0;;k++)try{const r=await fetch(PREV?f:f+'?'+BUILD);if(!r.ok)throw new Error(f+' '+r.status);return await r.json()}catch(e){if(k>1||navigator.onLine===false)throw e;await new Promise(r=>setTimeout(r,700+1300*k))}}   /* a weak line: two more tries */
 async function load(){if(ready())return;
-  const [a,h,s,w]=await Promise.all([getJ('bank2026.json'),getJ('hazard2026.json').catch(()=>({q:[]})),getJ('situ2026.json').catch(()=>({q:[]})),getJ('why2026.json').catch(()=>({}))]);data.why=w.why||{};
+  const [a,h,s]=await Promise.all(['bank2026.json','hazard2026.json','situ2026.json'].map(getJ));if(ready())return;   /* all three or none: without the hazard or situation questions the roads and the mock test would be wrong */
   data.q=a.q;data.hz=h.q;data.st=s.q;data.all=a.q.concat(h.q,s.q);data.by=new Map(data.all.map(q=>[q[0],q]));data.L=[];
   for(let i=0;i<a.q.length;i+=PER)data.L.push(a.q.slice(i,i+PER));data.ng=data.L.length;
   for(let i=0;i<h.q.length;i+=HPER)data.L.push(h.q.slice(i,i+HPER));data.ne=data.L.length;
-  for(let i=0;i<s.q.length;i+=PER)data.L.push(s.q.slice(i,i+PER));loadPics()}
-let PT=0;
-function loadPics(){getJ('signs2026.json').then(j=>{for(const k in j)j[k]=pic(j[k]);data.pics=j;$$('img[data-k]').forEach(el=>{const s=j[el.dataset.k];if(s&&!el.getAttribute('src')){el.src=s;if(ph(s))el.classList.add('ph')}})})
+  for(let i=0;i<s.q.length;i+=PER)data.L.push(s.q.slice(i,i+PER));loadPics();loadWhy()}
+let PT=0,WT=0;
+/* the reasons are only needed after an answer, so the app does not wait for them */
+function loadWhy(){getJ('why2026.json').then(w=>{data.why=w.why||{}}).catch(()=>{if(WT++<4)setTimeout(loadWhy,3000*WT)})}
+function loadPics(){getJ('signs2026.json').then(j=>{data.pics=j;$$('img[data-k]').forEach(el=>{const s=sign(el.dataset.k);if(s&&!el.getAttribute('src')){el.src=s;if(ph(s))el.classList.add('ph')}})})
   .catch(()=>{if(PT++<4)setTimeout(loadPics,3000*PT)})}
 /* pictures are stored as plain SVG drawings (sharp at any size) or, for people and cars, as photos */
 const pic=v=>{if(v[0]!='<')return v;const m=/viewBox="[\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)"/.exec(v),s=m?600/Math.max(+m[1],+m[2]):1;return 'data:image/svg+xml;utf8,'+encodeURIComponent(m?v.replace('<svg ',`<svg width="${Math.round(m[1]*s)}" height="${Math.round(m[2]*s)}" `):v)};
+const PICD={},sign=k=>data.pics&&data.pics[k]?PICD[k]||(PICD[k]=pic(data.pics[k])):'';   /* a picture is made ready when it is first shown, not all 300 at the start */
 const ph=s=>s.startsWith('data:image/webp');
 const Q=()=>data.q,HZ=()=>data.hz,SIT=()=>data.st,ALL=()=>data.all,NG=()=>data.ng,lessons=()=>data.L;
 /* three roads: 0 the lessons, 1 hazard videos, 2 situation pictures. Each road opens from its own first lesson */
@@ -1230,12 +1234,12 @@ const GRN=['Lesson ','Hazard ','Situation '],grp=i=>i<NG()?0:i<data.ne?1:2,g0=g=
 const key=i=>['','h','s'][grp(i)]+(i-g0(grp(i))),lnum=i=>i-g0(grp(i))+1,lname=i=>GRN[grp(i)]+lnum(i);
 const qg=q=>q[0]/1000|0,hzq=q=>qg(q)==1,qnum=q=>q[0]%1000,qname=q=>['Question ','Hazard question ','Situation question '][qg(q)]+qnum(q);
 const need=n=>Math.ceil(PASS*n);
-const img=(k,cls,act,lazy)=>{if(!k)return '';const s=k.startsWith('st/')?k:data.pics&&data.pics[k];return `<img class="${cls||''} ${s&&ph(s)?'ph':''}" alt="Picture for this question" draggable="false" ${lazy?'loading="lazy" decoding="async"':''} ${s===k?'data-st="1"':`data-k="${esc(k)}"`} ${act?`data-act="${act}"`:''} ${s?`src="${s}"`:''}>`};
+const img=(k,cls,act,lazy)=>{if(!k)return '';const s=k.startsWith('st/')?k:sign(k);return `<img class="${cls||''} ${s&&ph(s)?'ph':''}" alt="Picture for this question" draggable="false" ${lazy?'loading="lazy" decoding="async"':''} ${s===k?'data-st="1"':`data-k="${esc(k)}"`} ${act?`data-act="${act}"`:''} ${s?`src="${s}"`:''}>`};
 const tidy=o=>String(o).replace(/[\s,.;]+$/,''),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const stem=q=>q[2]||'What does this sign, marking or signal mean?';
 const ans=q=>tidy(q[3][q[1]-1]);
 /* one short line that gives the reason for the right answer (why2026.json). Never shown before the question is answered */
-const why=no=>data.why[no]||'';
+const why=no=>data.why&&data.why[no]||'';
 /* a changed picture gets a new name, otherwise phones go on showing their saved copy */
 const bfile=p=>`baov-${p=='no'?'no2':p}.webp`;
 const b3=(p,c)=>`<img class="b3i ${c||''}" src="${bfile(p)}" alt="" draggable="false">`;
@@ -1265,17 +1269,17 @@ function lsteps(i){const l=lessons()[i],h=Math.min(10,Math.ceil(l.length/2)),p1=
 const setRes=k=>{const r=B().res[k];return r&&r.i&&r.i.every(n=>data.by.has(n))&&r.q.length&&Object.keys(r.f).length?r:null};   /* a review that was stopped half way: its questions are saved too */
 const resOf=(i,k)=>{const r=B().res[key(i)+'-'+k];return r&&r.n===lsteps(i)[k].qs.length&&Object.keys(r.f).length?r:null};   /* a part that was stopped half way */
 const stepFrac=i=>{const n=stepN(i);if(n>=NST)return 1;const r=resOf(i,n);return (n+(r?Object.keys(r.f).length/r.n:0))/NST};
-const dayN=s=>Math.round(new Date(s+'T12:00').getTime()/864e5);
+const DAYN=new Map(),dayN=s=>{let n=DAYN.get(s);if(n==null)DAYN.set(s,n=Math.round(new Date(s+'T12:00').getTime()/864e5));return n};   /* kept: the same dates are asked for thousands of times */
 const INT=[1,2,4,7,14,30],INTT=[1,1,2,4,7,14];
 /* tricky questions ask for the option that is wrong ("which is incorrect", "which is NOT ..."). They come back about twice as often in the reviews.
    Nothing on the screen says so: in the real exam nothing is marked either */
-const TRK=/\b([Ii]ncorrect|inappropriate|false)\b|\bNOT\b|["“*]not\b|\b[Ww]hich\b[^.?]*\b(not (true|a proper|travel|allowed)|(is|the) wrong\b|(being )?violate[sd]?\b|error\b)/,tricky=q=>!!q&&TRK.test(q[2]);
+const TRK=/\b([Ii]ncorrect|inappropriate|false)\b|\bNOT\b|["“*]not\b|\b[Ww]hich\b[^.?]*\b(not (true|a proper|travel|allowed)|(is|the) wrong\b|(being )?violate[sd]?\b|error\b)/,TRKD=new Map(),tricky=q=>{if(!q)return false;let v=TRKD.get(q[0]);if(v==null)TRKD.set(q[0],v=TRK.test(q[2]));return v};
 /* the right answer of these questions changed in the official file of 7 December 2026: ask them again, whatever was known before */
 /* a small label on the two questions whose right answer changed */
 const upd=q=>q[0]==97||q[0]==144?'<span class="upd">New answer</span>':'';
 const CHG=[97,144,307],CHGD='2026-12-30',isChg=(no,r)=>CHG.includes(no)&&r[1]<CHGD;
-const isDue=(b,no)=>{const r=b.srs[no];return !!r&&(isChg(no,r)?r[1]!==today():dayN(today())-dayN(r[1])>=(tricky(data.by.get(+no))?INTT:INT)[Math.min(r[0],5)])};
-const dueIn=qs=>{const b=B();return qs.filter(q=>isDue(b,q[0])).sort((x,y)=>{const a=b.srs[x[0]],c=b.srs[y[0]];return isChg(y[0],c)-isChg(x[0],a)||a[0]-c[0]||dayN(a[1])-dayN(c[1])})};
+const isDue=(b,no,T)=>{const r=b.srs[no];return !!r&&(isChg(no,r)?r[1]!==T:dayN(T)-dayN(r[1])>=(tricky(data.by.get(+no))?INTT:INT)[Math.min(r[0],5)])};
+const dueIn=qs=>{const b=B(),T=today();return qs.filter(q=>isDue(b,q[0],T)).sort((x,y)=>{const a=b.srs[x[0]],c=b.srs[y[0]];return isChg(y[0],c)-isChg(x[0],a)||a[0]-c[0]||dayN(a[1])-dayN(c[1])})};
 /* the 20 of the daily review: up to 10 tricky ones have a sure place, the order stays the same */
 const dayPick=()=>{const d=dueIn(ALL()),t=d.filter(tricky).slice(0,10),s=new Set(t),k=new Set(t.concat(d.filter(q=>!s.has(q)).slice(0,20-t.length)));return d.filter(q=>k.has(q))};
 const dueToday=()=>setRes('dr')?setRes('dr').q.length:B().dr===today()?0:Math.min(20,dueIn(ALL()).length);
@@ -1376,8 +1380,8 @@ if(!(window.AudioContext||window.webkitAudioContext))try{for(const k in FILES){A
    So after every switch the next touch makes a fresh sound system, and a sound that cannot start right away is dropped, never kept for later. */
 const ACX=window.AudioContext||window.webkitAudioContext;let TC=null,STALE=false,SRC=null,PLN=0;
 const newTC=()=>{const o=TC;TC=null;SRC=null;STALE=false;try{o&&o.close&&Promise.resolve(o.close()).catch(()=>{})}catch(e){}try{TC=ACX?new ACX():null}catch(e){TC=null}};
-newTC();
-if(TC)for(const k in FILES)fetch(FILES[k]).then(r=>r.arrayBuffer()).then(ab=>{const c=TC;if(!c)return;const r=c.decodeAudioData(ab,b=>{BUF[k]=b},()=>{});if(r&&r.catch)r.catch(()=>{})}).catch(()=>{});
+/* loaded when the page is drawn: at the start they would only slow down the opening */
+function loadSnd(){if(!ACX)return;if(!TC)newTC();if(TC)for(const k in FILES)fetch(FILES[k]).then(r=>r.arrayBuffer()).then(ab=>{const c=TC;if(!c)return;const r=c.decodeAudioData(ab,b=>{BUF[k]=b},()=>{});if(r&&r.catch)r.catch(()=>{})}).catch(()=>{});}
 function wake(){try{if(!ACX||document.visibilityState=='hidden')return;if(STALE||!TC)newTC();if(TC&&TC.state!='running'){const r=TC.resume();r&&r.catch&&r.catch(()=>{})}}catch(e){}}
 ['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,wake,{passive:true,capture:true}));
 const okSnd=n=>n>1&&(n-1)%5?'ok'+((n-1)%5+1):'ok',fin=k=>play(NEWDAY?'streak':k);   /* fin: the end of a quiz; the streak sound if this finished the daily goal */
@@ -1403,8 +1407,8 @@ function hap(kind){if(kind==='bad'){try{if(navigator.vibrate&&navigator.vibrate(
 const HZSEL='.opt,.foot .go,.lb,.rb,.flipb,.star,.x';
 const HZON=()=>!(typeof navigator.vibrate=='function')&&matchMedia('(pointer:coarse)').matches;
 function hzFill(){if(!HZON())return;
-  $$(HZSEL).forEach(el=>{if(el.disabled||el.querySelector(':scope>label.hz'))return;
-    if(getComputedStyle(el).position=='static')el.style.position='relative';
+  $$(HZSEL).filter(el=>!el.disabled&&!el.querySelector(':scope>label.hz')).map(el=>[el,getComputedStyle(el).position=='static']).forEach(([el,st])=>{   /* first look at all, then change all: mixed, the page is laid out again for every button */
+    if(st)el.style.position='relative';
     const l=document.createElement('label');l.className='hz';l.setAttribute('aria-hidden','true');l.innerHTML='<input type="checkbox" switch tabindex="-1">';el.appendChild(l)})}
 let HZT=0;new MutationObserver(()=>{clearTimeout(HZT);HZT=setTimeout(hzFill,30)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
 
@@ -1412,7 +1416,9 @@ let HZT=0;new MutationObserver(()=>{clearTimeout(HZT);HZT=setTimeout(hzFill,30)}
 let TT=0,TFN=null;
 function toast(m,undo){let d=$('.toast');if(!d){d=document.createElement('div');d.className='toast';d.setAttribute('role','status');document.body.appendChild(d)}d.innerHTML=`<span>${esc(m)}</span>${undo?'<button data-act="undo">Undo</button>':''}`;TFN=undo||null;clearTimeout(TT);TT=setTimeout(()=>d.remove(),undo?5000:2600)}
 const noToast=()=>{const d=$('.toast');d&&d.remove()};
-function closeSheet(){const c=$('.mkc');if(c)c.remove()}
+/* a menu or a box is open: the page behind it stands still */
+function hold(){const m=!!$('.mkc');document.body.classList.toggle('sheet-on',m);document.documentElement.classList.toggle('hold',m||!!$('#drw').firstChild)}
+function closeSheet(){const c=$('.mkc');if(c){c.remove();hold()}}
 /* sheet from the bottom; html may start with a Bao picture that stands on its edge */
 /* menu or box open: the page behind it stays still. Only a list inside it that is longer than the screen may move, and it stops at its ends */
 function holdPage(el){let y=0,box=null;
@@ -1420,28 +1426,29 @@ function holdPage(el){let y=0,box=null;
   el.addEventListener('touchmove',e=>{if(!e.cancelable||e.touches.length>1)return;const n=e.touches[0].clientY,d=n-y;y=n;
     if(!box||(d>0&&box.scrollTop<=0)||(d<0&&box.scrollTop+box.clientHeight>=box.scrollHeight-1))e.preventDefault()},{passive:false})}
 holdPage($('#drw'));
-function sheet(html,cls){closeSheet();noToast();const d=document.createElement('div');d.className='mkc';d.dataset.act='shx';d.innerHTML=`<div class="mkc-b ${cls||''}" role="dialog" aria-modal="true" data-act="mkbox">${html}</div>`;document.body.appendChild(d);holdPage(d);const f=d.querySelector('.go1');f&&f.focus({preventScroll:true,focusVisible:false});guard();return d}
+function sheet(html,cls){closeSheet();noToast();const d=document.createElement('div');d.className='mkc';d.dataset.act='shx';d.innerHTML=`<div class="mkc-b ${cls||''}" role="dialog" aria-modal="true" data-act="mkbox">${html}</div>`;document.body.appendChild(d);hold();holdPage(d);const f=d.querySelector('.go1');if(!f)d.firstChild.classList.add('nogo');f&&f.focus({preventScroll:true,focusVisible:false});guard();return d}
 function zoom(src){const d=document.createElement('div');d.className='zoom';d.dataset.act='unzoom';d.innerHTML=`<img src="${src}" class="${ph(src)?'ph':''}" alt="Picture, large"><p>Tap to close</p>`;document.body.appendChild(d);guard()}
 
 /* Bao gives a giggle when tapped */
 function boing(el){el.classList.remove('boing');void el.getBoundingClientRect();el.classList.add('boing');setTimeout(()=>el.classList.remove('boing'),650);if(calm())return;
   const r=el.getBoundingClientRect();['💛','🧡','💚'].forEach((h,i)=>{const d=document.createElement('div');d.className='heart';d.textContent=h;d.style.left=(r.left+r.width/2-10+(i-1)*22)+'px';d.style.top=(r.top+4)+'px';d.style.animationDelay=(i*.08)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),1300)})}
-function confetti(){const fx=$('#fx');if(!fx||calm())return;const g=fx.getContext('2d'),R=Math.min(3,devicePixelRatio||1),W=fx.width=innerWidth*R,H=fx.height=innerHeight*R;fx.style.width=innerWidth+'px';fx.style.height=innerHeight+'px';
+function confetti(){const fx=$('#fx');if(!fx||calm())return;const g=fx.getContext('2d'),R=Math.min(2,devicePixelRatio||1),W=fx.width=innerWidth*R,H=fx.height=innerHeight*R;fx.style.width=innerWidth+'px';fx.style.height=innerHeight+'px';
   const cols=['#58cc02','#1cb0f6','#ffc800','#ff4b4b','#ce82ff','#ff9600'],ps=[...Array(130)].map((_,i)=>({x:W/2+(Math.random()-.5)*W*.35,y:H*.42,vx:(Math.random()-.5)*15*R,vy:(-Math.random()*17-6)*R,s:(Math.random()*7+6)*R,r:Math.random()*6,vr:(Math.random()-.5)*.35,w:Math.random()*6,c:cols[i%6]}));
   let t0=0,run=++confetti.n;(function f(ts){if(run!==confetti.n)return;const dt=t0?Math.min(3,(ts-t0)/16.67):1;t0=ts||0;g.clearRect(0,0,W,H);let on=0;
     ps.forEach(p=>{p.vy+=.5*R*dt;p.vx*=Math.pow(.98,dt);p.vy=Math.min(p.vy,9*R);p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;p.w+=.14*dt;if(p.y<H+20)on++;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.scale(1,Math.abs(Math.cos(p.w))*.85+.15);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s*.32,p.s,p.s*.64);g.restore()});
-    if(on)requestAnimationFrame(f);else g.clearRect(0,0,W,H)})()}
+    if(on)requestAnimationFrame(f);else fx.width=fx.height=0})()}   /* size 0: gives the memory back */
 confetti.n=0;
 
 /* ---------- auto update: the website opens the newest build by itself ---------- */
-let VCt=0;
+/* the saved copy opens at once, and the newest build is fetched behind it. It is opened right away only if you are on the home page and have not touched anything since the app came up.
+   Otherwise the next time the app is opened: an update never takes you away from what you are doing */
+let VCt=0,TCH=0,SHOWN=Date.now();['pointerdown','keydown','wheel'].forEach(n=>document.addEventListener(n,()=>{TCH=Date.now()},{capture:true,passive:true}));
 function vcheck(){if(PREV||Date.now()-VCt<60000)return;VCt=Date.now();
   fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.b||j.b==BUILD)return;
     let tried='';try{tried=sessionStorage.getItem('vcb')||''}catch(e){}if(tried==j.b)return;
-    const go=()=>{try{sessionStorage.setItem('vcb',j.b)}catch(e){}location.replace(location.pathname+'?v='+j.b)};
-    const busy=()=>X||F||FM||$('.mkc')||MN.open||(GT.busy||$('#gate input:focus'));
-    if(busy()){const t=setInterval(()=>{if(!busy()){clearInterval(t);go()}},3000)}else go()}).catch(()=>{})}
-setTimeout(vcheck,2500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')vcheck()});
+    if(X||F||FM||$('.mkc')||MN.open||GT.busy||$('#gate input:focus')||S.tab!='learn'||S.view!='map'||TCH>SHOWN)return;
+    try{sessionStorage.setItem('vcb',j.b)}catch(e){}location.replace(location.pathname+'?v='+j.b)}).catch(()=>{})}
+setTimeout(vcheck,400);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'){SHOWN=Date.now();vcheck()}});
 
 /* ---------- phone back button and back swipe: close the top screen, do not leave the app ---------- */
 const layer=()=>FM?'film':$('.zoom')?'zoom':$('.mkc')?'sheet':MN.open?'menu':X||F?'ses':$('#gate')?'':S.view=='lesson'?'lesson':S.view=='list'||S.view=='admin'?'list':S.tab!='learn'?'tab':'';
@@ -1514,11 +1521,11 @@ const gDots=c=>{const g=goalN(),u=units(),d=dayDone();return `<span class="gds $
 let GDU=null,GDT=0,GDW=0;   /* how many dots were lit when they were last seen · the timer · new ones wait for the road */
 /* light them one by one: each time the scooter rides to your lesson, in time with him (ms: how long he rides), and quickly when a new one was earned somewhere else.
    they always start empty, fill one by one and glow green together when the goal is done. seen: nothing new since the last time, so the flame stays lit */
-function gdRun(ms,seen){const b=$('#gd'),n=b.querySelectorAll('.y').length;b.classList.remove('run');b.classList.toggle('seen',!!seen);if(!n||calm())return;void b.offsetWidth;
-  const w=ms?ms*.12:350,s=ms?ms*.74/Math.max(1,n-1):450,e=w+s*(n-1)+(ms?ms*.14:550);b.closest('.stat').style.cssText=`--w:${w}ms;--s:${s}ms;--e:${e}ms`;b.classList.add('run');clearTimeout(GDT);GDT=setTimeout(()=>b.classList.remove('run'),e+900)}
+function gdRun(ms,seen){const b=$('#gd'),f=b.closest('.stat'),n=b.querySelectorAll('.y').length;b.classList.remove('run');f.classList.remove('lit');if(!n||calm())return;void b.offsetWidth;
+  const w=ms?ms*.12:350,s=ms?ms*.74/Math.max(1,n-1):450,e=w+s*(n-1)+(ms?ms*.14:550);f.style.cssText=`--w:${w}ms;--s:${s}ms;--e:${e}ms`;b.classList.add('run');f.classList.toggle('lit',!seen&&b.classList.contains('ok'));clearTimeout(GDT);GDT=setTimeout(()=>{b.classList.remove('run');f.classList.remove('lit')},e+900)}
 function goalTop(){const g=goalN(),u=units(),d=dayDone(),f=$('.stat.f');if(!f)return;$('#sk').textContent=streak();f.classList.toggle('off',!d);
   const b=$('#gd'),h=Array.from({length:g},(_,i)=>`<i class="${d||i<u?'y':''}"></i>`).join('');if(b.innerHTML!==h)b.innerHTML=h;b.classList.toggle('ok',d);
-  if(!X&&!F){const n=b.querySelectorAll('.y').length;if(!n)b.classList.remove('run');else if(GDU!=null&&n>GDU){if(S.tab=='learn'&&S.view=='map')GDW=1;else gdRun()}GDU=n}f.setAttribute('aria-label',`Day streak ${streak()}, daily goal ${goalNow()}`)}
+  if(!X&&!F){const n=b.querySelectorAll('.y').length;if(!n){b.classList.remove('run');f.classList.remove('lit')}else if(GDU!=null&&n>GDU){if(S.tab=='learn'&&S.view=='map')GDW=1;else gdRun()}GDU=n}f.setAttribute('aria-label',`Day streak ${streak()}, daily goal ${goalNow()}`)}
 /* the line on every result page */
 function goalLine(){const g=goalN(),u=units(),n=streak(),d=dayDone(),nw=NEWDAY,y=nw&&nw<today();NEWDAY='';
   return `<div class="dg ${d||nw?'y':''} ${nw?'nw':''}">${IC.fire}<span><b>${y?`Yesterday is saved! ${nd(n)} in a row`:nw?`Day counted! ${nd(n)} in a row`:d?`${nd(n)} in a row`:`Daily goal: ${u} of ${g} part${g==1?'':'s'}`}</b><small>${y?'You started before midnight. Today is still open.':d?(stepsLeft()?`Ready for the test on ${readyOn(g).d}`:'Your goal for today is done'):X&&!X.step&&qRest()?`Every 10 questions count as 1. Answer ${PQ-qRest()} more for the next one.`:`${X&&!X.step&&X.wq&&X.wq%PQ==0?`This ${X.kind=='check'||X.kind=='review'?'review':X.mock||X.kind=='final'?'test':'practice'} counted as ${X.wq/PQ}. `:''}${g-u} more for your streak.`}</small></span>${y?'':gDots()}</div>`}
@@ -1552,7 +1559,7 @@ function menuRide(d){const r=d.querySelector('.rdt'),m=r&&r.querySelector('img')
   const p=+r.style.getPropertyValue('--p'),D=m.offsetLeft,ms=1100+1100*Math.sqrt(p),t=performance.now()-MN.t,pc=parseInt(em.textContent),o={duration:ms,delay:320,easing:'cubic-bezier(.45,.05,.4,1)',fill:'backwards'};if(D<1||t>=ms+320)return;
   const A=[m,r.querySelector('i')].map(e=>{const a=e.animate([{transform:`translate3d(${-D}px,0,0)`},{transform:'translate3d(0,0,0)'}],o);a.currentTime=t;return a})[0];
   MN.end=MN.t+ms+320;const tick=()=>{if(!em.isConnected)return;const u=A.playState=='finished'?1:A.effect.getComputedTiming().progress||0,s=Math.round(pc*u)+'%';if(em.textContent!==s)em.textContent=s;if(u<1)requestAnimationFrame(tick)};tick()}
-function menuShow(){const d=$('#drw'),had=d.innerHTML;if(MN.open&&!had)MN.t=performance.now();d.innerHTML=MN.open?menuHTML():'';d.classList.toggle('still',!!had&&MN.open);
+function menuShow(){const d=$('#drw'),had=d.innerHTML;if(MN.open&&!had)MN.t=performance.now();d.innerHTML=MN.open?menuHTML():'';d.classList.toggle('still',!!had&&MN.open);hold();
   const m=d.querySelector('.who b');if(m)for(let f=14;f>11&&m.scrollWidth>m.clientWidth;)m.style.fontSize=(f-=.5)+'px';if(MN.open)menuRide(d)}
 function menuToggle(){MN.open=!MN.open;menuShow()}
 async function share(){const url=PREV?'https://mir-majaid.github.io/scooter-test/':HOME_URL(),d={title:'Motorcycle Test',text:'Learn the Taiwan motorcycle licence test in English',url};
@@ -1566,7 +1573,7 @@ function openFilm(part){if(FM)return;MN.open=false;menuShow();noToast();hush();
   let audio=null;try{const C=window.AudioContext||window.webkitAudioContext;audio=C?new C():null;const p=audio&&audio.resume();p&&p.catch&&p.catch(()=>{})}catch(e){}
   const host=document.createElement('div');host.id='film';host.setAttribute('role','dialog');host.setAttribute('aria-label',part=='app'?'How the app works, a short film':'About the exam, a short film');host.innerHTML=`<div class="fwait">${b3('ride')}</div>`;document.body.appendChild(host);
   const me=FM={close(){try{audio&&audio.close()}catch(e){}}};guard();
-  const go=()=>{if(FM!==me)return;FM=window.BaoFilm({part,host,audio,sound:SNDON,fast:LS.get('scFast')==='1',onFast:v=>LS.set('scFast',v?'1':'0'),calm:calm(),qs:[['Sign',710],['Rule',1],['Safety',579]].map(([tag,n])=>{const q=data.by.get(n);return {tag,text:q[2]?tidy(q[2]).replace(/:$/,''):'What does this sign mean?',o:q[3].map(x=>cap(tidy(x))),a:q[1],pic:q[4]&&data.pics&&data.pics[q[4]]}}),pics:FSIGN.map(n=>{const q=data.by.get(n);return q&&data.pics&&data.pics[q[4]]}).filter(Boolean),
+  const go=()=>{if(FM!==me)return;FM=window.BaoFilm({part,host,audio,sound:SNDON,fast:LS.get('scFast')==='1',onFast:v=>LS.set('scFast',v?'1':'0'),calm:calm(),qs:[['Sign',710],['Rule',1],['Safety',579]].map(([tag,n])=>{const q=data.by.get(n);return {tag,text:q[2]?tidy(q[2]).replace(/:$/,''):'What does this sign mean?',o:q[3].map(x=>cap(tidy(x))),a:q[1],pic:q[4]&&sign(q[4])}}),pics:FSIGN.map(n=>{const q=data.by.get(n);return q&&sign(q[4])}).filter(Boolean),
     n:{all:MOCK.n,min:MOCK.min,haz:MOCK.haz,sit:MOCK.sit,q:MOCK.n-MOCK.haz-MOCK.sit,need:need(MOCK.n),mk:mkNeed(),les:NG(),nh:data.ne-NG(),ns:lessons().length-data.ne,tn:need(PER)},onClose:f=>{closeFilm();if(f=='start')goMap();else if(f=='next')openFilm('app')}})};
   if(window.BaoFilm)return go();
   const s=document.createElement('script');s.src='film.js'+(PREV?'':'?'+BUILD);s.onload=go;s.onerror=()=>{s.remove();if(FM===me){closeFilm();toast('The film needs internet. Please try again.')}};document.head.appendChild(s)}
@@ -1624,7 +1631,7 @@ function mapView(){
   /* one small picture on the empty side across from every lesson */
   const decos=[];for(let i=r0;i<r1;i++){
     decos.push(`<span class="deco" style="left:${px(-side(i)*Math.min(210,MW*.31))}%;top:${ys(i)+36}px">${DECO[(i-r0)%DECO.length]}</span>`)}
-  const segs=R.map((r,k)=>{const h=grp(r[0]),p=L.slice(r[0],r[1]).filter((_,j)=>passed(r[0]+j)).length,t=r[1]-r[0];return `<button class="${S.sec==k?'on':''}" data-act="sec" data-v="${k}" aria-pressed="${S.sec==k}"><span class="sr">${h?GRN[h].trim():`${r[0]+1}${IC.right}${r[1]}`}</span><small class="${p==t?'ok':''}">${p==t?'All<i> passed</i>':`${p}/${t}<i> passed</i>`}</small>${h?`<small class="xq">${h==1?MOCK.haz:MOCK.sit} in exam</small>`:''}${h&&!p&&!LS.get(h==1?'scHz':'scSt')&&S.sec!=k?'<i class="new">New</i>':''}</button>`});
+  const segs=R.map((r,k)=>{const h=grp(r[0]),p=L.slice(r[0],r[1]).filter((_,j)=>passed(r[0]+j)).length,t=r[1]-r[0];const nw=h&&!p&&!LS.get(h==1?'scHz':'scSt')&&S.sec!=k;return `<button class="${S.sec==k?'on':''} ${nw?'nw':''}" data-act="sec" data-v="${k}" aria-pressed="${S.sec==k}"><span class="sr">${h?GRN[h].trim():`${r[0]+1}${IC.right}${r[1]}`}</span><small class="${p==t?'ok':''}">${p==t?'All<i> passed</i>':`${p}/${t}<i> passed</i>`}</small>${h?`<small class="xq">${h==1?MOCK.haz:MOCK.sit} in exam</small>`:''}${nw?'<i class="new">New</i>':''}</button>`});
   /* the lesson roads (1-20, 21-41) are one part of the test: they share one white tab */
   const nl=R.filter(r=>!grp(r[0])).length,segH=`<div class="sgl ${G?'':'on'}">${segs.slice(0,nl).join('')}<small class="xq">${MOCK.n-MOCK.haz-MOCK.sit} in exam</small></div>${segs.slice(nl).join('')}`;
   const nextBtn=more?`<button class="nsec" data-act="sec" data-v="${S.sec+1}" style="left:50%;top:${ys(r1-1)+17+END}px">Lessons ${R[S.sec+1][0]+1}${IC.right}${R[S.sec+1][1]}</button>`:'';
@@ -1670,11 +1677,13 @@ function drive(ride){
   const at=u=>{const d=u*TL;let j=1;while(j<CL.length-1&&CL[j]<d)j++;return j};
   const pt=u=>{const j=at(u),d=u*TL,f=(d-CL[j-1])/((CL[j]-CL[j-1])||1);return [0,1].map(k=>PL[j-1][k]+(PL[j][k]-PL[j-1][k])*f)};
   const tan=u=>{const e=7/TL,a=pt(Math.max(0,u-e)),b=pt(Math.min(1,u+e));return [b[0]-a[0],b[1]-a[1]]};   /* looks a little ahead and back, so he turns softly */
-  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,T=Math.min(5600,2400+TL*6);let t0=null;gdRun(T,!GDW);GDW=0;
-  const frame=ts=>{if(!sc.isConnected)return;t0=t0??ts;const t=Math.min(1,(ts-t0)/T),u=ease(t),[x,y]=pt(u),[dx,dy]=tan(Math.min(.999,Math.max(.001,u)));
-    const an=Math.atan2(dy,dx)*180/Math.PI+90,k=Math.min(1,Math.max(0,1-(1-u)*TL/34));   /* the last 34 px: he straightens to exactly down, so nothing snaps when he stops */
-    if(t<1){put(x,y,an+(180-an)*k*k*(3-2*k),1-.14*Math.max(0,(u-.7)/.3));requestAnimationFrame(frame)}else stand()};
-  requestAnimationFrame(frame)}
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,T=Math.min(5600,2400+TL*6);gdRun(T,!GDW);GDW=0;
+  /* the whole ride is worked out first and then played by the graphics chip: it stays smooth when the phone is busy with something else */
+  const place=(x,y,a,z)=>`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) translate(-50%,-50%) rotate(${a.toFixed(2)}deg) scale(${z.toFixed(4)})`,n=Math.ceil(T/33),K=[];let la=180;
+  for(let i=0;i<n;i++){const u=ease(i/n),[x,y]=pt(u),[dx,dy]=tan(Math.min(.999,Math.max(.001,u))),k=Math.min(1,Math.max(0,1-(1-u)*TL/34));
+    let an=Math.atan2(dy,dx)*180/Math.PI+90;an+=(180-an)*k*k*(3-2*k);   /* the last 34 px: he straightens to exactly down, so nothing snaps when he stops */
+    while(an-la>180)an-=360;while(an-la<-180)an+=360;la=an;K.push({transform:place(x,y,an,1-.14*Math.max(0,(u-.7)/.3)),offset:i/n})}
+  K.push({transform:place(E[0],E[1],180+360*Math.round((la-180)/360),.86),offset:1});stand();sc.animate&&sc.animate(K,{duration:T})}
 
 /* ---------- lesson page ---------- */
 function lessonView(){
@@ -1730,7 +1739,7 @@ function adminView(){
   if(!ADM.rows&&!ADM.busy&&!ADM.err)setTimeout(admLoad,0);
   const A=ADM.rows||[],day=t=>dayN(today())-dayN(ds(new Date(t))),tod=A.filter(r=>day(r.updated_at)<=0).length,wk=A.filter(r=>day(r.updated_at)<7).length;
   return `<div class="lbar"><button class="lback" data-act="listback">${IC.back}Lessons</button></div><h1 class="pg">Who uses the app</h1><p class="sub">Only you can see this page.</p>
-  ${A.length?`<div class="recs"><div><b>${A.length}</b><small>People</small></div><div><b>${tod}</b><small>Active today</small></div><div><b>${wk}</b><small>Last 7 days</small></div></div>`:''}
+  ${A.length?`<div class="recs r3"><div><b>${A.length}</b><small>People</small></div><div><b>${tod}</b><small>Active today</small></div><div><b>${wk}</b><small>Last 7 days</small></div></div>`:''}
   ${ADM.rows&&!A.length&&!ADM.busy?`<div class="empty">${b3('think')}<h2>${PREV?'No list in the test version':'No one yet'}</h2><p>${PREV?'Log in on the website to see who uses the app.':'People show up here after they log in and start learning.'}</p></div>`:''}${PREV?'':`<button class="go ghost adr" data-act="admload" ${ADM.busy?'disabled':''}>${ADM.busy?'Loading…':'Refresh'}</button>`}${ADM.err?`<p class="gerr">${ADM.err}</p>`:''}
   ${A.map(r=>{const o=admInfo(r),me=r.user_id===SY.uid;return `<section class="adc"><div class="adh"><span class="av">${esc((r.email||'?')[0])}</span><div><b>${esc(r.email||'No email')}</b><small>${me?'You · ':''}Active ${ago(r.updated_at)}</small></div></div>${o?`<div class="adb"><i style="width:${o.n?Math.round(100*o.pas/o.n):0}%"></i></div><div class="adg"><span><b>${o.pas}/${o.n}</b>Lessons</span><span><b>${o.st}</b>Day streak</span><span><b>${o.sn}</b>Answered</span><span><b>${o.sn?o.ok+'%':'–'}</b>Correct</span></div><dl><dt>Last mock test</dt><dd class="${o.mp?'y':''}">${o.m}</dd><dt>Daily goal</dt><dd>${o.g} (${o.u} done today)</dd><dt>Started</dt><dd>${o.from?dLong(o.from):'–'}</dd><dt>Ready for the test</dt><dd>${o.rd||'All lessons done'}</dd></dl>`:'<p>This person’s progress could not be read.</p>'}</section>`}).join('')}`}
 /* ---------- signs page ---------- */
@@ -1750,7 +1759,7 @@ function signsView(){
   return `<h1 class="pg">Signs and rules</h1>${seg}${catRow(GR.map(g=>g[1]),GR.findIndex(g=>g[0]==S.signG),'cat')}<div id="sgr">${signGrid()}</div>`}
 function catDraw(){const x=$('.cats').scrollLeft,y=scrollY;render();scrollTo(0,y);const c=$('.cats'),b=c.querySelector('.on');c.scrollLeft=x;c.scrollTo({left:b.offsetLeft-c.offsetLeft-(c.clientWidth-b.offsetWidth)/2,behavior:calm()?'auto':'smooth'})}
 function signSheet(no){const A=signHit(),i=A.findIndex(q=>q[0]==no);if(i<0)return;const q=A[i],g=GOF[no]||[],had=!!$('.mkc');
-  const d=sheet(`<img class="simg ${data.pics&&ph(data.pics[q[4]]||'')?'ph':''}" src="${data.pics?data.pics[q[4]]:''}" alt=""><span class="cat">${g[1]||''}</span><h2>${esc(cap(ans(q)))}</h2><p>${q[2]?esc(q[2]):g[2]||''}</p><div class="snav"><button class="rb" data-act="sign" data-v="${i?A[i-1][0]:0}" ${i?'':'disabled'} aria-label="Previous sign">${IC.back}</button><button class="go1" data-act="shx">Close</button><button class="rb" data-act="sign" data-v="${A[i+1]?A[i+1][0]:0}" ${A[i+1]?'':'disabled'} aria-label="Next sign">${IC.next}</button></div>`,'flat sgs');
+  const d=sheet(`<img class="simg ${ph(sign(q[4]))?'ph':''}" src="${sign(q[4])}" alt=""><span class="cat">${g[1]||''}</span><h2>${esc(cap(ans(q)))}</h2><p>${q[2]?esc(q[2]):g[2]||''}</p><div class="snav"><button class="rb" data-act="sign" data-v="${i?A[i-1][0]:0}" ${i?'':'disabled'} aria-label="Previous sign">${IC.back}</button><button class="go1" data-act="shx">Close</button><button class="rb" data-act="sign" data-v="${A[i+1]?A[i+1][0]:0}" ${A[i+1]?'':'disabled'} aria-label="Next sign">${IC.next}</button></div>`,'flat sgs');
   if(had)d.classList.add('still')}
 
 /* ---------- draw the page ---------- */
@@ -1838,7 +1847,9 @@ function showQ(enter,dir){
   const qi=X.queue[0],q=X.qs[qi],fb=X.fb,again=X.first[qi]!=null&&!fb;AIDOPEN=null;
   const st=n=>fb?(n===q[1]?'ok still':n===X.sel?'bad still':''):X.sel===n?'sel':'';
   paint(`<div class="ses ${enter?'enter':''}"><div class="wrap sh"><button class="x" data-act="quit" aria-label="Close">${IC.x}</button><button class="x" data-act="qback" ${X.hist.length?'':'disabled'} aria-label="Previous question">${IC.back}</button>${barHTML(sbar(),barCls())}<span class="cnt">${counter()}</span></div>
-  ${qBody(q,again?'<span class="tag again">Try again</span>':qtag(),st,!!fb,enter?null:dir==null?'':dir)}${fb?fbHTML(q):TAP1?'':`<div class="foot"><div class="wrap"><button class="go" data-act="check" ${X.sel?'':'disabled'}>Check</button></div></div>`}</div>`)}
+  ${qBody(q,again?'<span class="tag again">Try again</span>':qtag(),st,!!fb,enter?null:dir==null?'':dir)}${fb?fbHTML(q):TAP1?'':`<div class="foot"><div class="wrap"><button class="go" data-act="check" ${X.sel?'':'disabled'}>Check</button></div></div>`}</div>`);ahead(X.qs[X.queue[1]])}
+/* the picture of the next question is fetched while you read this one, so it is there at once */
+function ahead(q){if(!q)return;const u=q[4]&&q[4].startsWith('st/')?q[4]:vfile(q)?`hv/${vfile(q)}.webp`:'';if(u)new Image().src=u}
 function pick(n){if(!X||X.back!=null||X.end)return;if(X.mock)return mockPick(n);if(X.fb||TAP1&&Date.now()<(X.hold||0))return;const q=X.qs[X.queue[0]];if(n>q[3].length)return;
   X.sel=n;$$('#ses .opt').forEach(o=>o.classList.toggle('sel',+o.dataset.v===n));if(TAP1)check();else{const c=$('#ses .foot .go');if(c)c.disabled=false}}
 const PRAISE=['Nice!','Correct!','Great job!','Well done!','Exactly!'],MISS=['Not quite','Almost!','Not this one'];
@@ -1959,7 +1970,7 @@ const mockN=()=>Object.keys(X.ans).length;
 function showM(enter,dir){const q=X.qs[X.at],n=X.qs.length,a=X.ans[q[0]],end=X.at==n-1;
   paint(`<div class="ses ${enter?'enter':''}"><div class="wrap sh"><button class="x" data-act="quit" aria-label="Stop the test">${IC.x}</button>${barHTML(mockN()/n*100,'plain')}<span class="tm ${mockLeft()<300000?'low':''}" role="timer">${mmss(mockLeft())}</span></div>
   ${qBody(q,`<button class="mov" data-act="mover" aria-label="All questions">${IC.grid}${X.at+1} of ${n}</button>`,k=>k===a?'sel':'',false,enter?null:dir==null?'':dir,true)}
-  <div class="foot"><div class="wrap two"><button class="go ghost" data-act="mgo" data-v="${X.at-1}" ${X.at?'':'disabled'}>Back</button>${end?`<button class="go" data-act="mfin">Finish</button>`:`<button class="go" data-act="mgo" data-v="${X.at+1}">${a?'Next':'Skip'}</button>`}</div></div></div>`)}
+  <div class="foot"><div class="wrap two"><button class="go ghost" data-act="mgo" data-v="${X.at-1}" ${X.at?'':'disabled'}>Back</button>${end?`<button class="go" data-act="mfin">Finish</button>`:`<button class="go" data-act="mgo" data-v="${X.at+1}">${a?'Next':'Skip'}</button>`}</div></div></div>`);ahead(X.qs[X.at+1])}
 function mockPick(k){const q=X.qs[X.at],n=X.qs.length;X.ans[q[0]]=k;$$('#ses .opt').forEach(o=>o.classList.toggle('sel',+o.dataset.v===k));setBar(mockN()/n*100,'plain');mockSave();hap();
   const nb=$('#ses .foot .go:not(.ghost)[data-act=mgo]');if(nb)nb.textContent='Next';if(TAP1&&X.at<n-1){const at=X.at;setTimeout(()=>{if(X&&X.mock&&!X.end&&X.at===at)mockGo(at+1)},260)}}
 function mockGo(i){if(i<0||i>=X.qs.length)return;const d=i<X.at?'bk':'';X.at=i;mockSave();closeSheet();showQ(false,d)}
@@ -2151,8 +2162,9 @@ let rzT,rzW=innerWidth;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setT
 
 /* ---------- start ---------- */
 function boot(){$('#app').innerHTML=`<div class="empty boot">${b3('ride')}<p>Loading questions…</p></div>`;
-  load().then(()=>{render();mkCard()}).catch(()=>{$('#app').innerHTML=`<div class="empty">${b3('no')}<h2>Could not load the questions</h2><p>Check your internet, then try again.</p><button class="go" style="margin-top:18px" data-act="retry">Try again</button></div>`})}
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!PREV)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+  load().then(()=>{render();mkCard();setTimeout(later,600)}).catch(()=>{$('#app').innerHTML=`<div class="empty">${b3('no')}<h2>Could not load the questions</h2><p>Check your internet, then try again.</p><button class="go" style="margin-top:18px" data-act="retry">Try again</button></div>`})}
+/* what can wait until the page is drawn: the sounds, and on the first visit the saving of all files for use without internet (about 2 MB) */
+let LTR=0;function later(){if(LTR)return;LTR=1;loadSnd();try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!PREV)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 window.__ready=true;gateStart();boot();
 }
 </script>
