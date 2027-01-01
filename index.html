@@ -727,18 +727,16 @@ a.vid{-webkit-touch-callout:default}
 #gd i{width:7px;height:7px;border-radius:50%;background:var(--line)}
 #gd i.y{background:#ff9600}
 #gd.ok i{background:#58cc02}
-/* the dots light up one by one (--w wait, --s from dot to dot); when the goal is done they turn green together at the end (--e) and the flame lights */
-#gd i:nth-child(2){--k:1}#gd i:nth-child(3){--k:2}
-#gd.run i.y{animation:gdl .7s calc(var(--w) + var(--s)*var(--k,0)) ease-out backwards}
-#gd.run.ok i.y{animation:gdg .6s var(--e) ease-out backwards,gdl .7s calc(var(--w) + var(--s)*var(--k,0)) ease-out backwards}
-#gd.run.seen i.y{animation:gds .7s calc(var(--w) + var(--s)*var(--k,0)) ease-out backwards}
+/* the dots start empty and fill one by one (--w wait, --s from dot to dot); when the goal is done they turn green together at the end (--e) and the flame lights */
+#gd i:nth-child(2),.gds i:nth-child(2){--k:1}#gd i:nth-child(3),.gds i:nth-child(3){--k:2}
+#gd.run i.y,.gds.run i.y{animation:gdl .7s calc(var(--w) + var(--s)*var(--k,0)) ease-out backwards}
+#gd.run.ok i.y,.gds.run.ok i.y{animation:gdg .9s var(--e) ease-out backwards,gdl .7s calc(var(--w) + var(--s)*var(--k,0)) ease-out backwards}
 .stat.f:has(#gd.run.ok:not(.seen)) svg{animation:gdf .6s var(--e) ease-out backwards}
-@keyframes gdl{0%{background:var(--line);transform:scale(.7)}1%{background:#ff9600}40%{background:#ff9600;transform:scale(1.9);box-shadow:0 0 0 3px rgba(255,150,0,.28)}100%{background:#ff9600;box-shadow:0 0 0 3px rgba(255,150,0,0)}}
-@keyframes gds{40%{transform:scale(1.9);box-shadow:0 0 0 3px rgba(255,200,0,.28)}100%{box-shadow:0 0 0 3px rgba(255,200,0,0)}}
-@keyframes gdg{0%{background:#ff9600}45%{transform:scale(1.5)}}
+@keyframes gdl{0%{background:var(--em,var(--line));transform:scale(.7)}1%{background:#ff9600}40%{background:#ff9600;transform:scale(1.9);box-shadow:0 0 0 3px rgba(255,150,0,.28)}100%{background:#ff9600;box-shadow:0 0 0 3px rgba(255,150,0,0)}}
+@keyframes gdg{0%{background:#ff9600}35%{background:#58cc02;transform:scale(1.8);box-shadow:0 0 0 3px rgba(88,204,2,.3),0 0 10px 2px rgba(88,204,2,.55)}100%{box-shadow:0 0 0 3px rgba(88,204,2,0),0 0 10px 2px rgba(88,204,2,0)}}
 @keyframes gdf{0%{filter:grayscale(1);opacity:.5}45%{transform:scale(1.25)}}
 #gd:empty{display:none}
-.gds{flex:none;display:flex;gap:5px}.gds i{width:11px;height:11px;border-radius:50%;background:light-dark(#d3d9dd,#4a6a61)}.gds i.y{background:#ff9600}.gds.ok i{background:#58cc02}
+.gds{flex:none;display:flex;gap:5px}.gds{--em:light-dark(#d3d9dd,#4a6a61)}.gds i{width:11px;height:11px;border-radius:50%;background:var(--em)}.gds i.y{background:#ff9600}.gds.ok i{background:#58cc02}
 .dg .gds{margin-left:auto}
 .gwhy{display:flex;align-items:center;gap:13px;margin:12px 0 0;padding:11px 14px;border-radius:16px;background:var(--tile);text-align:left}.gwhy .gds i{width:13px;height:13px}.gwhy b{display:block;font-size:16px;font-weight:900;line-height:1.25}.gwhy small{display:block;margin-top:2px;font-size:13px;font-weight:700;line-height:1.35;color:var(--mute)}
 /* top bar: the menu on the left, the flame and the mistakes on the right */
@@ -1019,6 +1017,9 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 .calg .t:not(.y) b{color:var(--ink)}
 .call{display:flex;justify-content:center;gap:18px;margin-top:8px;font-size:13px;font-weight:800;color:var(--ink)}
 .call span{display:flex;align-items:center;gap:6px}
+.call{flex-wrap:wrap;gap:4px 14px}.call .mo{color:var(--mute);margin-right:-4px}
+.calg .o b,.calg .o::before{opacity:.42}
+@media(max-width:350px){.call{font-size:12px;gap:4px 9px}}
 .call u{width:13px;height:13px;border-radius:50%;background:#ff9600}
 .call .m u{background:none;border:2px solid light-dark(#e58a8a,#a85454)}
 /* long boxes: Close is always in sight */
@@ -1073,7 +1074,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b126';
+const BUILD='b127';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1480,11 +1481,12 @@ const readyCard=()=>{const R=readyOn(goalN());return `<div class="rdc">${R.left?
    It goes from the month of the first study day to the month of the test date; an arrow with nothing behind it is not shown */
 let CALM=0;
 function calHTML(){const t=new Date(),a=new Date(t.getFullYear(),t.getMonth()+CALM,1),y=a.getFullYear(),m=a.getMonth(),n=new Date(y,m+1,0).getDate(),s=new Set(ST.days),D=[...s].sort(),st=D[0]||today(),T=today(),R=readyOn(goalN()),last=calLast(),rh=R.k>T&&(CALM>0||R.k.slice(0,7)===ds(a).slice(0,7));let Y=0,M=0,h='';
-  for(let i=0;i<a.getDay();i++)h+='<i></i>';
+  /* the days before the 1st in the same week, paler: a streak that began last month is seen going on */
+  for(let i=1-a.getDay();i<1;i++){const d=new Date(y,m,i),k=ds(d),y1=s.has(k),ms=!y1&&k>st&&k<T;h+=CALM<=0&&(y1||ms)?`<span class="o ${y1?'y':'m'} ${y1&&s.has(ds(new Date(y,m,i+1)))?'n':''}" role="img" aria-label="${d.getDate()} ${MON[d.getMonth()]}, ${y1?'studied':'missed'}"><b>${d.getDate()}</b></span>`:'<i></i>'}
   for(let i=1;i<=n;i++){const k=ds(new Date(y,m,i)),y1=s.has(k),ms=!y1&&k>st&&k<T,nx=y1&&i<n&&(a.getDay()+i)%7&&s.has(ds(new Date(y,m,i+1)));y1&&Y++;ms&&M++;
     h+=`<span class="${y1?'y':ms?'m':''} ${nx?'n':''} ${k===T?'t':''} ${k===R.k&&k>T?'g':''}" role="img" aria-label="${i} ${MON[m]}${y1?', studied':ms?', missed':k===T?', today':k===R.k?', ready for the test':''}"><b>${i}</b></span>`}
   return `<div class="cal"><div class="calh"><button data-act="calm" data-v="-1" aria-label="Month before" ${ds(a)<=st?'disabled':''}>${IC.back}</button><b>${MON[m]} ${y}</b><button data-act="calm" data-v="1" aria-label="Next month" ${CALM>=last?'disabled':''}>${IC.next}</button></div>
-  <div class="calg"><em>Sun</em><em>Mon</em><em>Tue</em><em>Wed</em><em>Thu</em><em>Fri</em><em>Sat</em>${h}</div><div class="call">${CALM>0?'':`<span class="y"><u></u>${Y} studied</span><span class="m"><u></u>${M} missed</span>`}${rh?`<span class="g"><u></u>${CALM>0?`Ready for the test: ${R.s}`:'Ready'}</span>`:''}</div></div>`}
+  <div class="calg"><em>Sun</em><em>Mon</em><em>Tue</em><em>Wed</em><em>Thu</em><em>Fri</em><em>Sat</em>${h}</div><div class="call">${CALM>0?'':`<span class="mo">${MON[m]}:</span><span class="y"><u></u>${Y} studied</span><span class="m"><u></u>${M} missed</span>`}${rh?`<span class="g"><u></u>${CALM>0?`Ready for the test: ${R.s}`:'Ready'}</span>`:''}</div></div>`}
 /* the calendar ends in the month of the "ready for the test" date */
 function calLast(){const k=readyOn(goalN()).k,t=new Date();return k?Math.max(0,(+k.slice(0,4)-t.getFullYear())*12+(+k.slice(5,7)-1-t.getMonth())):0}
 function calMove(v){CALM=Math.min(calLast(),CALM+v);const c=$('.cal');if(c)c.outerHTML=calHTML()}
@@ -1493,7 +1495,7 @@ const bestLine=(m,w)=>m?`<p class="bst">${w||'Best'}: ${nd(m)}</p>`:'';
 /* what is left, in the same words as the goal. g extra parts are always exactly one day */
 const leftLine=(g,left)=>g==3?`<b>${nd(lessons().filter((_,i)=>stepN(i)<NST).length,'lesson')} left</b> (${nd(left,'part')}).<br>1 extra lesson = 1 day closer.`:`<b>${nd(left,'part')} left.</b> ${g==2?'2 extra parts':'1 extra part'} = 1 day closer.`;
 function streakSheet(){CALM=0;const n=streak(),m=best(),g=goalN(),left=stepsLeft();
-  sheet(`<h2 class="gh2 ${dayDone()?'':'off'}">${IC.fire}${m?`${n} day streak`:'No streak yet'}</h2>${bestLine(m)}<div class="gwhy">${gDots()}<span><b>${dayDone()?'Daily goal done today':`Daily goal: ${units()} of ${g} part${g==1?'':'s'}`}</b><small>${g==3?'Each dot is one part of a lesson: Part 1, Part 2 and the lesson test.':g==1?'The dot lights up when you finish one part, about 10 questions.':'Each dot is one part, about 10 questions.'}</small></span></div>${calHTML()}
+  sheet(`<h2 class="gh2 ${dayDone()?'':'off'}">${IC.fire}${m?`${n} day streak`:'No streak yet'}</h2>${bestLine(m)}<div class="gwhy">${gDots('run')}<span><b>${dayDone()?'Daily goal done today':`Daily goal: ${units()} of ${g} part${g==1?'':'s'}`}</b><small>${g==3?'Each dot is one part of a lesson: Part 1, Part 2 and the lesson test.':g==1?'The dot lights up when you finish one part, about 10 questions.':'Each dot is one part, about 10 questions.'}</small></span></div>${calHTML()}
   ${readyCard()}<ul class="gn">${left?`<li>${leftLine(g,left)}</li>`:'<li>10 practice questions count as 1 part.</li>'}<li>Your goal: <b>${GOALS[g][0]} a day</b>.${g<3?' Change it in the menu.':''}</li></ul><button class="no1" data-act="shx">Close</button>`,'flat grn gsh')}
 /* menu > Daily goal: choose the goal; an easier one cuts the streak in half, after a warning */
 function goalSheet(still){const g0=goalN(),left=stepsLeft();
@@ -1507,10 +1509,10 @@ function goalPick(g){const o=goalN(),n=streak(),k=half(n),a=readyOn(o),b=readyOn
 function goalDo(g){setGoal(g);goalTop();if(!$('#ses').innerHTML)render();goalSheet(true)}
 /* top bar: the flame is grey until today counts; small dots show the parts done today. Goal done: all dots stay and are green until the day ends */
 /* the same dots with words beside them, on the result page and in the sheet of the flame: that is where people learn what the dots in the top bar mean */
-const gDots=()=>{const g=goalN(),u=units(),d=dayDone();return `<span class="gds ${d?'ok':''}" aria-hidden="true">${Array.from({length:g},(_,i)=>`<i class="${d||i<u?'y':''}"></i>`).join('')}</span>`};
+const gDots=c=>{const g=goalN(),u=units(),d=dayDone();return `<span class="gds ${d?'ok':''} ${c||''}" ${c?`style="--w:450ms;--s:450ms;--e:${450*g+550}ms"`:''} aria-hidden="true">${Array.from({length:g},(_,i)=>`<i class="${d||i<u?'y':''}"></i>`).join('')}</span>`};
 let GDU=null,GDT=0,GDW=0;   /* how many dots were lit when they were last seen · the timer · new ones wait for the road */
 /* light them one by one: each time the scooter rides to your lesson, in time with him (ms: how long he rides), and quickly when a new one was earned somewhere else.
-   seen: nothing new since the last time, so the lit dots only glow one by one and never go off */
+   they always start empty, fill one by one and glow green together when the goal is done. seen: nothing new since the last time, so the flame stays lit */
 function gdRun(ms,seen){const b=$('#gd'),n=b.querySelectorAll('.y').length;b.classList.remove('run');b.classList.toggle('seen',!!seen);if(!n||calm())return;void b.offsetWidth;
   const w=ms?ms*.12:350,s=ms?ms*.74/Math.max(1,n-1):450,e=w+s*(n-1)+(ms?ms*.14:550);b.closest('.stat').style.cssText=`--w:${w}ms;--s:${s}ms;--e:${e}ms`;b.classList.add('run');clearTimeout(GDT);GDT=setTimeout(()=>b.classList.remove('run'),e+900)}
 function goalTop(){const g=goalN(),u=units(),d=dayDone(),f=$('.stat.f');if(!f)return;$('#sk').textContent=streak();f.classList.toggle('off',!d);
