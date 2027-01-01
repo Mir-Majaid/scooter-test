@@ -723,7 +723,7 @@ a.vid{-webkit-touch-callout:default}
 .vs.on .m{display:none}
 /* daily goal */
 .stat.f.off svg{filter:grayscale(1);opacity:.5}
-#gd{display:flex;gap:3px;margin-left:1px}
+#gd{display:flex;gap:4px;margin-left:1px}
 #gd i{width:7px;height:7px;border-radius:50%;background:var(--line)}
 #gd i.y{background:#ff9600}
 #gd.ok i{background:#58cc02}
@@ -732,11 +732,12 @@ a.vid{-webkit-touch-callout:default}
 #gd.run i.y,.gds.run i.y{animation:gdl .7s calc(var(--w) + var(--s)*var(--k,0)) ease-out backwards}
 #gd.run.ok i.y,.gds.run.ok i.y{animation:gdg .9s var(--e) ease-out backwards,gdl .7s calc(var(--w) + var(--s)*var(--k,0)) ease-out backwards}
 .stat.f:has(#gd.run.ok:not(.seen)) svg{animation:gdf .6s var(--e) ease-out backwards}
-@keyframes gdl{0%{background:var(--em,var(--line));transform:scale(.7)}1%{background:#ff9600}40%{background:#ff9600;transform:scale(1.9);box-shadow:0 0 0 3px rgba(255,150,0,.28)}100%{background:#ff9600;box-shadow:0 0 0 3px rgba(255,150,0,0)}}
-@keyframes gdg{0%{background:#ff9600}35%{background:#58cc02;transform:scale(1.8);box-shadow:0 0 0 3px rgba(88,204,2,.3),0 0 10px 2px rgba(88,204,2,.55)}100%{box-shadow:0 0 0 3px rgba(88,204,2,0),0 0 10px 2px rgba(88,204,2,0)}}
+/* a small swell and a lighter colour, no ring and no blur: the dots must never touch each other */
+@keyframes gdl{0%{background:var(--em,var(--line));transform:scale(.8)}1%{background:#ff9600}40%{background:light-dark(#ffb347,#ffc266);transform:scale(1.22)}100%{background:#ff9600}}
+@keyframes gdg{0%{background:#ff9600}40%{background:light-dark(#86e83a,#a4f562);transform:scale(1.22)}100%{background:#58cc02}}
 @keyframes gdf{0%{filter:grayscale(1);opacity:.5}45%{transform:scale(1.25)}}
 #gd:empty{display:none}
-.gds{flex:none;display:flex;gap:5px}.gds{--em:light-dark(#d3d9dd,#4a6a61)}.gds i{width:11px;height:11px;border-radius:50%;background:var(--em)}.gds i.y{background:#ff9600}.gds.ok i{background:#58cc02}
+.gds{flex:none;display:flex;gap:6px}.gds{--em:light-dark(#d3d9dd,#4a6a61)}.gds i{width:11px;height:11px;border-radius:50%;background:var(--em)}.gds i.y{background:#ff9600}.gds.ok i{background:#58cc02}
 .dg .gds{margin-left:auto}
 .gwhy{display:flex;align-items:center;gap:13px;margin:12px 0 0;padding:11px 14px;border-radius:16px;background:var(--tile);text-align:left}.gwhy .gds i{width:13px;height:13px}.gwhy b{display:block;font-size:16px;font-weight:900;line-height:1.25}.gwhy small{display:block;margin-top:2px;font-size:13px;font-weight:700;line-height:1.35;color:var(--mute)}
 /* top bar: the menu on the left, the flame and the mistakes on the right */
@@ -1074,7 +1075,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b127';
+const BUILD='b128';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
