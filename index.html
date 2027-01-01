@@ -726,21 +726,21 @@ a.vid{-webkit-touch-callout:default}
 #gd{display:flex;gap:3px;margin-left:1px}
 #gd i{width:7px;height:7px;border-radius:50%;background:var(--line)}
 #gd i.y{background:#ff9600}
+#gd.ok i{background:#58cc02}
+@media(prefers-reduced-motion:no-preference){#gd.pop i{animation:gdp .5s .35s ease-out backwards}#gd.pop i:nth-child(2){animation-delay:.45s}#gd.pop i:nth-child(3){animation-delay:.55s}}
+@keyframes gdp{0%{background:#ff9600}45%{transform:scale(1.5)}}
 #gd:empty{display:none}
-/* the road beside the mistakes: Bao rides to the finish flag, one bit for every lesson passed */
-.rd{flex:1;min-width:0;height:54px;border:0;background:none;padding:0;margin-left:2px;cursor:pointer;display:block;position:relative;border-radius:14px;container-type:inline-size;touch-action:manipulation}
-.rdt{position:absolute;left:0;right:15px;top:0;height:39px;display:block}
-.rdt::before,.rdt i{content:'';position:absolute;left:0;bottom:0;height:8px;border-radius:8px;box-sizing:border-box}
-.rdt::before{right:-4px;background:repeating-linear-gradient(90deg,#fff 0 7px,transparent 7px 14px) 6px 50%/100% 1.5px no-repeat,light-dark(#aab4bb,#4a6a61)}
-.rdt i{width:calc(var(--p,0)*(100% - 30px) + 12px);background:var(--tint);transition:width 1.1s cubic-bezier(.3,.1,.2,1)}
-.rdt img{position:absolute;bottom:3px;left:calc(var(--p,0)*(100% - 30px));height:36px;width:auto;transition:left 1.1s cubic-bezier(.3,.1,.2,1);-webkit-user-drag:none;user-select:none}
-.rdt svg{position:absolute;right:-13px;bottom:4px;width:16px;height:22px;color:var(--mute)}
-.rd small{position:absolute;left:0;right:0;bottom:0;font-size:11px;line-height:13px;font-weight:800;color:var(--mute);text-align:center;white-space:nowrap}
-.rd small b{font-weight:900;color:var(--ink)}.rd small em{font-style:normal;white-space:pre}.rd small u{text-decoration:none;display:none}
-.rd:not([style]){visibility:hidden}.rd:active img{transform:translateY(-3px)}
-@container (max-width:104px){.rd small em{display:none}.rd small u{display:inline}}
-@container (max-width:64px){.rdt img{height:31px}}
-@container (max-width:50px){.rdt,.rd small{display:none}}
+/* top bar: the menu on the left, the flame and the mistakes on the right */
+.top .stat.f{margin-left:auto}.top .stat.r{margin-right:-6px}
+/* the road in the menu: Bao rides to the finish flag, one bit for every lesson passed. A tap goes to your lesson */
+.rdt{position:relative;display:block;height:54px;margin:4px 14px 0 0}
+.rdt::before,.rdt i{content:'';position:absolute;left:0;bottom:0;height:11px;border-radius:11px;box-sizing:border-box}
+.rdt::before{right:-4px;background:repeating-linear-gradient(90deg,#fff 0 9px,transparent 9px 18px) 6px 50%/100% 2px no-repeat,light-dark(#aab4bb,#4a6a61)}
+.rdt i{width:calc(var(--p,0)*(100% - 42px) + 18px);background:#58cc02}
+.rdt img{position:absolute;bottom:4px;left:calc(var(--p,0)*(100% - 42px));height:50px;width:auto;-webkit-user-drag:none;user-select:none}
+.rdt svg{position:absolute;right:-14px;bottom:5px;width:21px;height:29px;color:var(--mute)}
+/* short screens: the menu stays as short as it was with the plain bar */
+@media(max-height:790px){.rdt{height:43px;margin-top:2px}.rdt img{height:40px}.rdt i{width:calc(var(--p,0)*(100% - 34px) + 16px)}.rdt img{left:calc(var(--p,0)*(100% - 34px))}.rdt svg{height:25px;width:18px}.mn .mg2{margin-top:10px}.drawer.mn{gap:11px}.mpg{padding-bottom:2px}}
 .gls{display:grid;gap:8px;margin:14px 0 10px}
 .gl{display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:9px 12px 9px 14px;border:2px solid var(--line);border-radius:16px;background:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
 .gl>span{flex:1;min-width:0}
@@ -907,9 +907,8 @@ html:has(#drw>*),html:has(>body>.mkc){overflow:hidden}
 .drawer.mn{gap:14px;padding-left:18px;padding-right:18px}
 .zh{display:block;margin-top:3px;font-size:14px;font-weight:700;line-height:1.3;color:var(--mute)}
 .mn .dh{margin:0}.mn .dh .x{margin-right:-11px}
-.mpg{padding:2px 0 6px}.mpg p{display:flex;align-items:baseline;gap:5px;margin:0;font-size:15px;font-weight:700;color:var(--mute)}
-.mpg p b{color:var(--ink);font-size:18px;font-weight:900}.mpg em{margin-left:auto;font-style:normal;font-weight:900;color:var(--okInk)}
-.mpg .bar{display:block;height:10px;margin:8px 0 0;border-radius:99px;background:var(--chip);overflow:hidden}.mpg .bar i{display:block;height:100%;min-width:10px;border-radius:99px;background:#58cc02}
+.mpg{display:block;width:100%;box-sizing:border-box;padding:2px 0 6px;border:0;background:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;touch-action:manipulation}.mpg:active .rdt img{transform:translateY(-3px)}.mpg>.mpt{display:flex;align-items:baseline;gap:5px;margin:0;font-size:15px;font-weight:700;color:var(--mute)}
+.mpt b{color:var(--ink);font-size:18px;font-weight:900}.mpt em{margin-left:auto;font-style:normal;font-weight:900;color:var(--okInk)}
 .fixb small{display:block;margin-top:6px;font-size:.77em;font-weight:700;line-height:1.35;color:var(--okInk)}
 .mg2{margin-top:clamp(22px,4.6vh,40px)}
 .mg{border-radius:18px;background:var(--tile);overflow:hidden}
@@ -976,7 +975,7 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 .rvi{position:relative;display:block;height:30px}.rvi svg{transform:rotate(180deg)}#rvn{position:absolute;top:-5px;left:20px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#d23b3b;color:#fff;font:900 12px/20px Nunito,sans-serif;text-align:center;box-shadow:0 0 0 2px light-dark(#fff,#16302a)}#rvn[hidden]{display:none}
 .tabs button.due1{opacity:1;filter:none}
 /* menu: smaller text, the email always on one line */
-.mn .dh b{font-size:21px}.mpg p{font-size:14px}.mpg p b{font-size:16.5px}
+.mn .dh b{font-size:21px}.mpt{font-size:14px}.mpt b{font-size:16.5px}
 .mth3.thw button{font-size:14px}.mth3.thw svg{width:18px;height:18px}.mchk .mth3 button{font-size:13px}
 .mn .mr b{font-size:15px}.mn .mr small{font-size:12px}.mn .mr em{font-size:13px}.mn .mr>svg:first-child{width:21px;height:21px}
 .mn .who{gap:10px}.mn .who .av{width:36px;height:36px;font-size:16px}.mn .who>div{min-width:0}.mn .who small{font-size:12px}
@@ -1022,7 +1021,6 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
   <button class="ib hb" data-act="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <button class="stat f" data-act="streak" aria-label="Day streak"><svg viewBox="0 0 24 24"><path d="M12 1.5c1.2 4.2 6.5 6.4 6.5 12.6a6.5 6.5 0 0 1-13 0c0-3.3 2-5.4 3.2-6.4.1 2.2 1 3.3 2.1 3.4-.2-3.3-.8-6.6 1.2-9.6z" fill="#ffc800"/><path d="M12 11c.6 2 3 3 3 5.6a3 3 0 0 1-6 0c0-1.6 1-2.6 1.6-3 .1 1 .6 1.5 1 1.5-.1-1.5-.3-2.8.4-4.1z" fill="#ffe08a"/></svg><span id="sk">0</span><span id="gd"></span></button>
   <button class="stat r" data-act="hearts" aria-label="Your saved mistakes"><svg viewBox="0 0 24 24"><path fill="#ff5a5a" fill-rule="evenodd" d="M6.500 2h7.300L20 8.200V19.500A2.500 2.500 0 0 1 17.500 22h-11A2.500 2.500 0 0 1 4 19.500v-15A2.500 2.500 0 0 1 6.500 2zM13 3.800V9h5.200zM7.600 11.700h8.800v1.900H7.600zM7.600 15.700h6v1.900h-6z"/></svg><span id="mk">0</span><small id="mkw">mistakes</small></button>
-  <button class="rd" data-act="myroad" aria-label="Go to your lesson"><span class="rdt"><i></i><img src="baov-mini.webp" alt="" draggable="false"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M2 1.500v20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 2h12v9H3z" fill="#fff"/><path d="M3 2h3v3H3zM9 2h3v3H9zM6 5h3v3H6zM12 5h3v3h-3zM3 8h3v3H3zM9 8h3v3H9z" fill="#26323a"/><path d="M3 2h12v9H3z" fill="none" stroke="#26323a" stroke-width=".8"/></svg></span><small><b id="rdn">0</b><em> of </em><u>/</u><span id="rdm">0</span><em> lessons</em></small></button>
 </div></div>
 <main class="wrap" id="app"></main>
 <nav class="tabs"><div class="wrap" id="tabs">
@@ -1055,7 +1053,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b118';
+const BUILD='b120';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1472,9 +1470,11 @@ function goalPick(g){const o=goalN(),n=streak(),k=half(n),a=readyOn(o),b=readyOn
   if(!goalFree(g)&&k<n)return sheet(`${b3('think')}<h2>Change to ${GOALS[g][0]} a day?</h2><p>This goal is easier, so your streak will be cut in half. Are you sure?</p><div class="cut"><span><b>${n}</b><small>now</small></span>${IC.right}<span><b>${k}</b><small>after</small></span></div>${a.left?`<p>Ready for the test on <b>${b.d}</b>, not ${a.d}.</p>`:''}<button class="go1" data-act="shx">Keep my goal</button><button class="no1 cy" data-act="goalyes" data-v="${g}">Yes, change my goal</button>`,'grn');
   goalDo(g)}
 function goalDo(g){setGoal(g);goalTop();if(!$('#ses').innerHTML)render();goalSheet(true)}
-/* top bar: the flame is grey until today counts; small dots show the parts done today */
+/* top bar: the flame is grey until today counts; small dots show the parts done today. Goal done: all dots stay and are green until the day ends */
+let GDS=null;   /* was the goal done when the dots were last seen? */
 function goalTop(){const g=goalN(),u=units(),d=dayDone(),f=$('.stat.f');if(!f)return;$('#sk').textContent=streak();f.classList.toggle('off',!d);
-  $('#gd').innerHTML=g>1&&!d?Array.from({length:g},(_,i)=>`<i class="${i<u?'y':''}"></i>`).join(''):'';f.setAttribute('aria-label',`Day streak ${streak()}, daily goal ${goalNow()}`)}
+  const b=$('#gd'),h=g>1?Array.from({length:g},(_,i)=>`<i class="${d||i<u?'y':''}"></i>`).join(''):'';if(b.innerHTML!==h)b.innerHTML=h;b.classList.toggle('ok',d);
+  if(!d)b.classList.remove('pop');else if(GDS===false&&!X&&!F)b.classList.add('pop');if(!X&&!F)GDS=d;f.setAttribute('aria-label',`Day streak ${streak()}, daily goal ${goalNow()}`)}
 /* the line on every result page */
 function goalLine(){const g=goalN(),u=units(),n=streak(),d=dayDone(),nw=NEWDAY,y=nw&&nw<today();NEWDAY='';
   return `<div class="dg ${d||nw?'y':''} ${nw?'nw':''}">${IC.fire}<span><b>${y?`Yesterday is saved! ${nd(n)} in a row`:nw?`Day counted! ${nd(n)} in a row`:d?`${nd(n)} in a row`:g==1?'Daily goal: not done yet':`Daily goal: ${u} of ${g} done`}</b><small>${y?'You started before midnight. Today is still open.':d?(stepsLeft()?`Ready for the test on ${readyOn(g).d}`:'Your goal for today is done'):X&&!X.step&&qRest()?`Every 10 questions count as 1. Answer ${PQ-qRest()} more for the next one.`:`${X&&!X.step&&X.wq&&X.wq%PQ==0?`This ${X.kind=='check'||X.kind=='review'?'review':X.mock?'test':'practice'} counted as ${X.wq/PQ}. `:''}${g-u} more for your streak.`}</small></span></div>`}
@@ -1485,13 +1485,15 @@ setInterval(newDay,30000);document.addEventListener('visibilitychange',()=>{if(!
 const MI={exam:sv('<path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="9" y="2.500" width="6" height="3.500" rx="1.200"/><path d="M8.800 13.500l2.300 2.300 4.300-4.600"/>',2.2),film:sv('<rect x="3" y="5" width="18" height="14" rx="3.500"/><path d="M10 9.200v5.600l5-2.800z" fill="currentColor"/>',2.2),goal:sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',2.2),snd:sv('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>',2.2),chk:sv('<circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.800 2.800L16 9.500"/>',2.2),look:sv('<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/>',2.2),
  sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>',2.2),moon:sv('<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/>',2.2),
  ppl:sv('<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.500A6.500 6.500 0 0 1 21.500 20"/>',2.2)};
+new Image().src='baov-mini.webp';   /* ready before the menu opens for the first time */
+const FLAG='<svg viewBox="0 0 16 22" aria-hidden="true"><path d="M2 1.500v20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 2h12v9H3z" fill="#fff"/><path d="M3 2h3v3H3zM9 2h3v3H9zM6 5h3v3H6zM12 5h3v3h-3zM3 8h3v3H3zM9 8h3v3H9z" fill="#26323a"/><path d="M3 2h12v9H3z" fill="none" stroke="#26323a" stroke-width=".8"/></svg>';
 function menuHTML(){
   const L=lessons(),np=L.filter((_,i)=>passed(i)).length,pc=L.length?Math.round(100*np/L.length):0;
   const me=SY.rt?`<div class="who"><span class="av">${esc((SY.em||'?')[0])}</span><div><b>${esc(SY.em||'')}</b><small>${SYm?esc(SYm):SY.last?'Progress saved '+ago(SY.last):'Saving…'}</small></div><button class="mout" data-act="outask">Log out</button></div>`
     :!PREV&&SY.uid?`<button class="go" data-act="relog">Log in again to save</button>`:PREV?`<div class="who"><span class="av">C</span><div><b>Test version</b><small>Log in on the website</small></div></div>`:'';
   const g=goalN(),row=(ic,t,sub,end,at)=>`<button class="mr" ${at}>${ic}<span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span>${end}</button>`,sw=on=>`<i class="sw ${on?'on':''}"></i>`;
   return `<div class="dim" data-act="menu"></div><aside class="drawer mn" role="dialog" aria-label="Menu"><div class="dh"><b>Motorcycle Test</b><button class="x" data-act="menu" aria-label="Close menu">${IC.cross}</button></div>
-  <div class="mpg"><p><b>${np} of ${L.length}</b> lessons passed<em>${pc}%</em></p><span class="bar"><i style="width:${pc}%"></i></span></div>
+  <button class="mpg" data-act="myroad" aria-label="${np} of ${L.length} lessons passed. Go to your lesson"><span class="mpt"><b>${np} of ${L.length}</b> lessons passed<em>${pc}%</em></span><span class="rdt" style="--p:${L.length?np/L.length:0}"><i></i><img src="baov-mini.webp" alt="" draggable="false">${FLAG}</span></button>
   <div class="mth3 thw" role="group" aria-label="Theme">${[['auto',MI.look,'Auto'],['light',MI.sun,'Light'],['dark',MI.moon,'Dark']].map(([k,ic,l])=>`<button class="${THEME==k?'on':''}" data-act="theme" data-v="${k}" aria-pressed="${THEME==k}">${ic}${l}</button>`).join('')}</div>
   <div class="mg">${row(MI.exam,'About the exam','',`<em>1 min</em>${IC.next}`,'data-act="film" data-v="exam"')}${row(MI.film,'How the app works','',`<em>1 min</em>${IC.next}`,'data-act="film" data-v="app"')}</div>
   <div class="mg mg2">${row(MI.goal,'Daily goal','',`<em>${dayDone()?'Done today':`${Math.min(units(),g)} of ${g} today`}</em>${IC.next}`,'data-act="goal"')}
@@ -1720,8 +1722,7 @@ function openList(v,from){noToast();leaveMap();S.from=from;S.tab='practice';S.vi
 function openAdmin(){noToast();leaveMap();MN.open=false;menuShow();S.from='learn';S.tab='learn';S.view='admin';ADM.rows=null;ADM.err='';render();scrollTo(0,0)}
 function listBack(){noToast();S.view='map';if(S.from=='learn'){S.tab='learn';render()}else{render();scrollTo(0,0)}}
 /* take a question out of the saved ones, with a way back */
-const mkTop=()=>{const n=B().wrong.length;$('#mk').textContent=n;$('#mkw').textContent=n==1?'mistake':'mistakes';
-  const L=lessons(),k=L.filter((_,i)=>passed(i)).length,rd=$('.rd');$('#rdn').textContent=k;$('#rdm').textContent=L.length;rd.style.setProperty('--p',L.length?k/L.length:0);rd.setAttribute('aria-label',`${k} of ${L.length} lessons passed. Go to your lesson`)};
+const mkTop=()=>{const n=B().wrong.length;$('#mk').textContent=n;$('#mkw').textContent=n==1?'mistake':'mistakes';};
 function dropQ(no,from){const b=B(),k=from=='unstar'?'star':'wrong',i=b[k].indexOf(no);if(i<0)return;b[k].splice(i,1);save();mkTop();
   const r=$(`.qr[data-no="${no}"]`);if(r){r.classList.add('out');setTimeout(()=>{if(S.view=='list'&&!$('#ses').innerHTML&&r.isConnected){const y=scrollY;render();scrollTo(0,y)}else r.remove()},240)}
   toast(k=='star'?'Star removed':'Removed from your mistakes',()=>{const c=B();if(!c[k].includes(no)){c[k].push(no);if(k=='wrong')c[k].sort((x,y)=>x-y)}save();if(!$('#ses').innerHTML)render();else mkTop()})}
@@ -2027,7 +2028,7 @@ const ACT={
   tab:v=>setTab(v),rvtab:()=>{if(dueToday())practice('review');else toast(B().dr===today()?'Your review is done for today':'No questions to review today')},map:goMap,listback:listBack,
   sec:v=>{noToast();S.sec=+v;S.tab='learn';S.view='map';S.mapY=null;seenRoad(secs()[S.sec][0]);CEN=true;render();if(GEO&&GEO.cur<0)requestAnimationFrame(()=>scrollTo(0,0))},
   lesson:(v,t)=>{const i=+v;if(!lessonOpen(i))return nope(t.closest('.ln'),`${lname(i)} is locked. Pass ${lname(curOf(grp(i)))} first.`);openLesson(i)},
-  'go-cur':()=>centerMap(true),myroad:()=>{const i=nextRoad(0).i;hap();if(i<0)return streakSheet();if(S.tab=='learn'&&S.view=='map'&&S.sec===secOf(i))return centerMap(true);ACT.road(i)},
+  'go-cur':()=>centerMap(true),myroad:()=>{const i=nextRoad(0).i;hap();MN.open=false;menuShow();if(i<0)return streakSheet();if(S.tab=='learn'&&S.view=='map'&&S.sec===secOf(i))return centerMap(true);ACT.road(i)},
   lsn:v=>{const b=B(),l=lessons()[S.lesson],n=lname(S.lesson);v=='cards'?cards(l,n):v=='wrong'?start(l.filter(q=>b.wrong.includes(q[0])),'Mistakes',{kind:'wrong'}):start(l.filter(q=>b.star.includes(q[0])),'Starred',{kind:'starred'})},
   review:v=>{const i=+v,b=B();startSet('rv'+i,()=>{const qs=lessons().slice(i,i+5).flat(),w=shuf(qs.filter(q=>b.wrong.includes(q[0]))).slice(0,20),o=shuf(qs.filter(q=>!b.wrong.includes(q[0]))),t=o.filter(tricky).slice(0,6);   /* missed ones first, then up to 6 tricky ones mixed with the others */
     return w.concat(shuf(t.concat(o.filter(q=>!t.includes(q))).slice(0,20-w.length)))},`Review ${i+1}–${i+5}`,{kind:'check',rev:i})},

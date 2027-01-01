@@ -16,4 +16,4 @@ with sync_playwright() as p:
         m = Image.open(io.BytesIO(base64.b64decode(g.evaluate(f"shot('{n}',2000,2000)").split(',')[1]))).convert('RGBA'); a = m.getchannel('A').point(lambda v: 255 if v > 9 else 0); x0, y0, x1, y1 = a.getbbox()
         if x0 < 2 or y0 < 2 or x1 > 1998 or y1 > 1998: print('CUT OFF', n)
         m.putalpha(m.getchannel('A').point(lambda v: max(0, round((v - 10) * 255 / 245)))); m = m.crop((x0 - 2, y0 - 2, x1 + 2, y1 + 2)); m = m.resize((round(m.width * h / m.height), h), Image.LANCZOS); m.save(f'baov-{n}.webp', quality=88, alpha_quality=92, method=6); print(n, m.size, os.path.getsize(f'baov-{n}.webp') // 1024, 'KB')
-        if n == 'ride': m = m.crop((0, 0, m.width, int(m.height * .955))); m.resize((round(m.width * 108 / m.height), 108), Image.LANCZOS).save('baov-mini.webp', quality=86, method=6)   # the small one in the top bar
+        if n == 'ride': m = m.crop((0, 0, m.width, int(m.height * .955))); m.resize((round(m.width * 108 / m.height), 108), Image.LANCZOS).save('baov-mini.webp', quality=86, method=6)   # the small one in the menu
