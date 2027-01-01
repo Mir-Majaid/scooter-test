@@ -916,7 +916,7 @@ html:has(#drw>*),html:has(>body>.mkc){overflow:hidden}
 .drawer.mn{gap:14px;padding-left:18px;padding-right:18px}
 .zh{display:block;margin-top:3px;font-size:14px;font-weight:700;line-height:1.3;color:var(--mute)}
 .mn .dh{margin:0}.mn .dh .x{margin-right:-11px}
-.mpg{display:block;width:100%;box-sizing:border-box;padding:2px 0 6px;border:0;background:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;touch-action:manipulation}.mpg:active .rdt img{transform:translateY(-3px)}.mpg>.mpt{display:flex;align-items:baseline;gap:5px;margin:0;font-size:15px;font-weight:700;color:var(--mute)}
+.mpg{display:block;width:100%;box-sizing:border-box;padding:2px 0 6px;border:0;background:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;touch-action:manipulation}.mpg:active .rdt img{transform:translateY(-3px)}.rdt img,.rdg i{will-change:transform}.mpt em{font-variant-numeric:tabular-nums}.mpg>.mpt{display:flex;align-items:baseline;gap:5px;margin:0;font-size:15px;font-weight:700;color:var(--mute)}
 .mpt b{color:var(--ink);font-size:18px;font-weight:900}.mpt em{margin-left:auto;font-style:normal;font-weight:900;color:var(--okInk)}
 .fixb small{display:block;margin-top:6px;font-size:.77em;font-weight:700;line-height:1.35;color:var(--okInk)}
 .mg2{margin-top:clamp(22px,4.6vh,40px)}
@@ -1062,7 +1062,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b123';
+const BUILD='b124';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1138,7 +1138,7 @@ async function syNow(){
     else{SYm='';SY.sts=ST.ts}
     if(!SYm)SY.last=Date.now();sySave();
     if(changed&&!X&&!F&&!$('.mkc')&&ready())render();
-  }catch(e){SYm='Offline. Will save when you are back online.'}finally{SYrun=null;if(MN.open)menuShow();expired();if(!SYm&&SY.rt&&unsaved())syNow()}})();return SYrun}   /* answered while it was saving: save again at once */
+  }catch(e){SYm='Offline. Will save when you are back online.'}finally{SYrun=null;if(MN.open)setTimeout(()=>MN.open&&menuShow(),Math.max(0,(MN.end||0)-performance.now()));expired();if(!SYm&&SY.rt&&unsaved())syNow()}})();return SYrun}   /* answered while it was saving: save again at once */
 let SYtry=0;
 function syLater(){if(!SY.rt)return;clearTimeout(SYtm);if(Date.now()-SYtry>45000){SYtry=Date.now();syNow()}SYtm=setTimeout(()=>{SYtry=Date.now();syNow()},3000)}   /* 3 s after the last answer, and at least every 45 s while answering */
 document.addEventListener('visibilitychange',()=>{if(!SY.rt)return;clearTimeout(SYtm);syNow()});
@@ -1526,10 +1526,12 @@ function menuHTML(){
   <div style="flex:1"></div>
   <div class="mg">${row(IC.share,'Share the app','',IC.next,'data-act="share"')}${isAdmin()?row(MI.ppl,'Who uses the app','',IC.next,'data-act="admin"'):''}</div>
   ${me}</aside>`}
-/* the menu opens: the scooter rides from the start of the road to your place and the green grows behind him. Only when it opens: if the menu is drawn again meanwhile, he rides on from where he was */
-function menuRide(d){const r=d.querySelector('.rdt'),m=r&&r.querySelector('img');if(!r||calm()||!m.animate)return;
-  const p=+r.style.getPropertyValue('--p'),D=m.offsetLeft,ms=600+1100*Math.sqrt(p),t=performance.now()-MN.t,o={duration:ms,delay:280,easing:'cubic-bezier(.4,0,.2,1)',fill:'backwards'};if(D<1||t>=ms+280)return;
-  [m,r.querySelector('i')].forEach(e=>{e.animate([{transform:`translateX(${-D}px)`},{transform:'none'}],o).currentTime=t})}
+/* the menu opens: when it stands still, the scooter rides from the start of the road to your place in one even move, the green grows behind him and the percentage counts up with him.
+   Only when it opens: if the menu is drawn again meanwhile, he rides on from where he was */
+function menuRide(d){const r=d.querySelector('.rdt'),m=r&&r.querySelector('img'),em=d.querySelector('.mpt em');if(!r||calm()||!m.animate)return;
+  const p=+r.style.getPropertyValue('--p'),D=m.offsetLeft,ms=1100+1100*Math.sqrt(p),t=performance.now()-MN.t,pc=parseInt(em.textContent),o={duration:ms,delay:320,easing:'cubic-bezier(.45,.05,.4,1)',fill:'backwards'};if(D<1||t>=ms+320)return;
+  const A=[m,r.querySelector('i')].map(e=>{const a=e.animate([{transform:`translate3d(${-D}px,0,0)`},{transform:'translate3d(0,0,0)'}],o);a.currentTime=t;return a})[0];
+  MN.end=MN.t+ms+320;const tick=()=>{if(!em.isConnected)return;const u=A.playState=='finished'?1:A.effect.getComputedTiming().progress||0,s=Math.round(pc*u)+'%';if(em.textContent!==s)em.textContent=s;if(u<1)requestAnimationFrame(tick)};tick()}
 function menuShow(){const d=$('#drw'),had=d.innerHTML;if(MN.open&&!had)MN.t=performance.now();d.innerHTML=MN.open?menuHTML():'';d.classList.toggle('still',!!had&&MN.open);
   const m=d.querySelector('.who b');if(m)for(let f=14;f>11&&m.scrollWidth>m.clientWidth;)m.style.fontSize=(f-=.5)+'px';if(MN.open)menuRide(d)}
 function menuToggle(){MN.open=!MN.open;menuShow()}
