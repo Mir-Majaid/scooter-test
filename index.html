@@ -846,6 +846,8 @@ body.sheet-on #app *{animation-play-state:paused}
 /* finished lessons and reviews: black and white, only the tick is green */
 .ln.done .in{background:light-dark(#fbfcfc,#1b352e)!important}
 .ln.done .in .num{color:light-dark(#a3abaa,#7f958d)}
+/* a thin green line around the number of a finished lesson, and around nothing else */
+.ln.done .in .num{-webkit-text-stroke:2.6px light-dark(#4fb800,#6ed025);paint-order:stroke fill}
 .ln.done .nl{opacity:1}
 .ln.done .nl,.ln.done .nl *{color:light-dark(#7f8987,#8ba098)}
 /* best streak: small line below the current streak, in the pop-up and on the practice page */
@@ -1076,7 +1078,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b129';
+const BUILD='b130';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
