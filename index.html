@@ -1110,7 +1110,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b135';
+const BUILD='b136';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1756,18 +1756,21 @@ function drive(ride){
    b.rd = {part: 1} the parts whose quiz is done. They are not lessons: the percentage, the daily goal, the streak and the mock test do not look at them */
 const RQ0=9000,RDN=['Straight<br>line','Pedestrian<br>crossing','Traffic<br>lights','Two-stage<br>turn','Lane<br>change','Right-angle<br>turn','Stop<br>and go','Railway<br>crossing'];
 const rdDone=i=>!!(B().rd||{})[i],rdN=()=>RDN.filter((_,i)=>rdDone(i)).length,rdName=i=>i<RDN.length?RDN[i].replace('<br>',' '):'Whole course',rdCur=()=>RDN.findIndex((_,i)=>!rdDone(i));
+/* one part after the other, like the lessons: a part opens when the quizzes of all parts before it are done, the whole course after all 8. A part that is done stays open */
+const rdOpen=i=>{if(i<RDN.length&&rdDone(i))return true;for(let j=0;j<Math.min(i,RDN.length);j++)if(!rdDone(j))return false;return true};
 const rdWhy=no=>{const s=data.ride&&data.ride.stops[(no-RQ0)/10|0];return s?s.q[(no-RQ0)%10][3]:''};
 function rideMap(){
   const MW=Math.min(940,document.documentElement.clientWidth)||400,step=MW<600?232:190,n=RDN.length,cur=rdCur(),top0=22+(cur==0?44:0),END=step*.8,CX=50,AMP=Math.max(60,Math.min(190,MW*.205))/MW*100,
     side=i=>i%2?1:-1,xs=i=>CX+AMP*side(i),px=v=>CX+v/MW*100,ys=i=>top0+i*step,H=ys(n-1)+END+150;
   const pts=RDN.map((_,i)=>[xs(i),ys(i)+36]);pts.push([CX,ys(n-1)+36+END]);const rsegs=roadSegs(pts,MW);
+  const J=S.just,wo=rdOpen(n);
   GEO={rsegs,ride:1,cur,r0:0,r1:n,at:cur<0?null:[xs(cur),ys(cur)+36],sd:cur>=0&&xs(cur)<=CX?-1:1};
   return `${roadBar()}<div class="map" style="height:${H}px;width:${MW}px;margin:0 calc((100% - ${MW}px)/2)">${roadSvg(roadD(pts,rsegs),H)}`
     +RDN.map((m,i)=>`<span class="deco" style="left:${px(-side(i)*Math.min(210,MW*.31))}%;top:${ys(i)+36}px">${DECO[i%DECO.length]}</span>`).join('')
-    +RDN.map((m,i)=>{const [a,c]=LCOL[i%LCOL.length],dn=rdDone(i),on=i==cur;return `<div class="ln rdl ${dn?'done':on?'on':'later'} ${xs(i)<=CX?'lr':'ll'}" style="left:${xs(i)}%;top:${ys(i)}px;--c:${c}">${on?'<span class="sb">Start</span>':''}<button class="lb" data-act="ride" data-v="${i}" aria-label="${i+1}, ${rdName(i)}${dn?', done':''}"><span class="in" style="background:linear-gradient(160deg,${a},${c})"><b class="num">${i+1}</b></span>${dn?`<span class="dnb">${IC.check}</span>`:''}</button><span class="nl">${m}</span></div>`}).join('')
-    +`<button class="ex2 fin rdy" data-act="ride" data-v="${n}" aria-label="Whole course" style="left:${CX}%;top:${ys(n-1)+36+END}px;--nx:0px"><span>${IC.crown}</span><b>Whole course<small>What counts everywhere</small></b></button></div>
+    +RDN.map((m,i)=>{const [a,c]=LCOL[i%LCOL.length],dn=rdDone(i),on=i==cur,op=rdOpen(i),unl=on&&i>0&&J==='r'+(i-1);return `<div class="ln rdl ${dn?'done':on?'on':'later'} ${op?'':'lk'} ${J==='r'+i?'just':''} ${unl?'unl':''} ${xs(i)<=CX?'lr':'ll'}" style="left:${xs(i)}%;top:${ys(i)}px;--c:${c}">${on?'<span class="sb">Start</span>':''}<button class="lb" data-act="ride" data-v="${i}" aria-label="${i+1}, ${rdName(i)}, ${dn?'done':op?'open':'locked'}"><span class="in" style="background:linear-gradient(160deg,${a},${c})"><b class="num">${i+1}</b></span>${op?'':`<span class="lkb">${IC.lock}</span>`}${unl?`<span class="lkb gone">${IC.lock}</span>`:''}${dn?`<span class="dnb">${IC.check}</span>`:''}</button><span class="nl">${m}</span></div>`}).join('')
+    +`<button class="ex2 fin ${wo?'rdy':'lkx'}" data-act="ride" data-v="${n}" aria-label="Whole course, ${wo?'open':'locked'}" style="left:${CX}%;top:${ys(n-1)+36+END}px;--nx:0px"><span>${IC.crown}${wo?'':`<i class="rb">${IC.lock}</i>`}</span><b>Whole course<small>What counts everywhere</small></b></button></div>
   <div class="fabs"><button class="fab" data-act="go-cur" aria-label="Go to your next part">${IC.down}</button></div>`}
-function openRide(i){rideStop();noToast();leaveMap();S.tab='learn';S.view='ride';S.ride=i;S.sec=secs().length;LS.set('scRd','1');render();scrollTo(0,0)}
+function openRide(i){rideStop();noToast();leaveMap();S.tab='learn';S.view='ride';S.ride=i;S.just=null;S.sec=secs().length;LS.set('scRd','1');render();scrollTo(0,0)}
 /* the drawings: @S(x,y,turn,size) is the scooter of the road, @N(x,y,n) the number of a step */
 const ridePic=s=>s.replace(/@S\(([^)]+)\)/g,(_,v)=>{const [x,y,a,z]=v.split(',');return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${z}) translate(-20 -32)"><image href="scoot-top2.webp" width="40" height="64"/></g>`})
   .replace(/@N\(([^)]+)\)/g,(_,v)=>{const [x,y,k]=v.split(',');return `<g transform="translate(${x} ${y})"><circle r="12.500" fill="#fff" stroke="var(--c)" stroke-width="3"/><text y="5.500" font-size="16" font-weight="900" fill="#14241f" text-anchor="middle">${k}</text></g>`});
@@ -1790,9 +1793,9 @@ function rideTime(v,b){const box=$('#rdq'),o=$('#rdt'),r=$('#rdr');if(!box)retur
   const f=()=>{if(!RTM)return;if(!o.isConnected)return rideStop();const t=performance.now()-RTM,k=t/100|0;if(k!=last){last=k;show(t);if(k==70)r.textContent='7 seconds reached. Tap Stop at the end line.'}RTA=requestAnimationFrame(f)};f()}
 /* the short quiz of a part. Its questions have numbers from 9000, so nothing of it goes into mistakes, stars, reviews or the daily goal */
 function rideQuiz(i){const s=data.ride&&data.ride.stops[i];if(!s||!s.q)return;rideStop();start(s.q.map((q,k)=>[RQ0+i*10+k,q[2],q[0],q[1],'']),`${i+1}. ${s.n}`,{kind:'ride',rev:i})}
-function endRide(sc,n){const i=X.rev,b=B(),was=rdDone(i),all=sc==n;b.rd=b.rd||{};b.rd[i]=1;save();fin('done');if(all)setTimeout(confetti,250);const d=rdN()==RDN.length;CEN=true;S.mapY=null;
+function endRide(sc,n){const i=X.rev,b=B(),was=rdDone(i),all=sc==n;b.rd=b.rd||{};b.rd[i]=1;save();fin('done');if(!was)S.just='r'+i;const nx=rdOpen(i+1)?i+1:rdCur();if(all)setTimeout(confetti,250);const d=rdN()==RDN.length;CEN=true;S.mapY=null;
   endScreen({pose:all?'yes':'ok',h:!was&&d?'All 8 parts done!':`Part ${i+1} done!`,p:all?'Perfect. Every answer right the first time.':`You fixed ${n-sc==1?'the one':`all ${n-sc}`} you missed.`,ring:ringHTML(sc,n,all?'#58cc02':'#ffb020','first try'),
-    btn:`<button class="go" data-act="rnext" data-v="${i+1}">Next: ${rdName(i+1)}</button><button class="go ghost" data-act="rback">Back to the road</button>`})}
+    btn:`<button class="go" data-act="rnext" data-v="${nx}">Next: ${rdName(nx)}</button><button class="go ghost" data-act="rback">Back to the road</button>`})}
 
 /* ---------- lesson page ---------- */
 function lessonView(){
@@ -2229,7 +2232,7 @@ const ACT={
   remk:(v,t)=>{const b=B(),no=+v;if(!b.wrong.includes(no)){b.wrong.push(no);b.wrong.sort((x,y)=>x-y)}X.removed&&X.removed.delete(no);save();t.outerHTML=mkBtn(no)},
   stp:v=>{if(lessonOpen(S.lesson))runStep(S.lesson,+v)},stpnew:v=>runStep(S.lesson,+v,true),
   nextstep:()=>{const {i,k}=X.step;runStep(i,k+1)},redo:()=>{const {i,k}=X.step;runStep(i,k,true)},
-  ride:v=>openRide(+v),rback:()=>{S.view='map';S.sec=secs().length;closeSes()},rquiz:v=>rideQuiz(+v),rnext:v=>{X=null;$('#ses').innerHTML='';openRide(+v)},rtime:rideTime,
+  ride:(v,t)=>{const i=+v;if(rdOpen(i))return openRide(i);if(i<RDN.length)nope(t.closest('.ln'),`Part ${i+1} is locked. Pass Part ${rdCur()+1} first.`);else nope(t,`Pass all ${RDN.length} parts to open the whole course`)},rback:()=>{S.view='map';S.sec=secs().length;closeSes()},rquiz:v=>rideQuiz(+v),rnext:v=>{X=null;$('#ses').innerHTML='';openRide(+v)},rtime:rideTime,
   golesson:v=>{const i=+v;S.tab='learn';S.view='lesson';S.lesson=i;S.sec=secOf(i);seenRoad(i);closeSes();scrollTo(0,0)},
   road:v=>{S.tab='learn';S.view='map';S.sec=secOf(+v);S.mapY=null;CEN=true;closeSes()},
   aidtog:v=>aidToggle(+v),vtap,vfull,vsnd,zoom:(v,t)=>t.currentSrc&&zoom(t.currentSrc||t.src),unzoom:()=>{const z=$('.zoom');z&&z.remove()},
