@@ -1040,6 +1040,35 @@ button.mr{cursor:pointer}button.mr:active{background:var(--chip)}
 .calg{min-height:229px;align-content:start}
 .calg .g b{background:light-dark(#4fb000,#6ed025);color:light-dark(#fff,#10240a)}
 .call .g u{background:light-dark(#4fb000,#6ed025)}
+/* ---------- riding test ---------- */
+/* five parts in the bar above the road: the name, how many are done, and where it counts, in three short lines */
+.secs.s5{gap:3px;padding:2px;border-radius:13px}
+.mhead .secs.s5{background:light-dark(#dcebf6,#17394a);box-shadow:inset 0 0 0 1px light-dark(#c0d9ea,#2b5a72)}
+.secs.s5>button{min-height:0;align-content:start;padding:4px 2px 3px;border-radius:11px;row-gap:0}.secs.s5>button:nth-of-type(2){flex:1.17}
+.secs.s5 .sgl{flex:2.15;gap:2px;padding:2px 2px 3px;border-radius:11px;row-gap:0}.secs.s5 .sgl button{min-height:0;padding:2px 1px;border-radius:9px;align-content:start;row-gap:0}
+.secs.s5 .sgl button::before{content:'';position:absolute;inset:-4px -1px -18px}
+.secs.s5 .sr{font-size:15px;line-height:19px;gap:1px;letter-spacing:-.02em}.secs.s5 .sr svg{width:12px;height:12px}
+.secs.s5 small{font-size:12px;line-height:14px}.secs.s5 small i{display:none}
+.secs.s5 .xq{font-size:11px;line-height:14px;margin-top:2px;white-space:nowrap;color:light-dark(#0f6399,#7fd2fa)}.secs.s5 .sgl .xq{margin-top:1px}
+.secs.s5 .new{top:23px;right:auto;left:50%;transform:translateX(-50%);padding:0 7px;line-height:14px}.secs.s5 button.nw .sr+small{visibility:hidden}
+.secs.s5 button.on .sr{color:light-dark(#3d7600,#aef56a)}.secs.s5 .sgl button.on small:not(.ok){color:light-dark(#4f625c,#dcebe4)}
+@media(max-width:379px){.secs.s5 .sr{font-size:13.5px}.secs.s5 .sr svg{width:10px;height:10px}.secs.s5 .xq{font-size:10px}}
+@media(max-width:349px){.mhead{padding-left:8px;padding-right:8px}.secs.s5{gap:2px}.secs.s5 .sr{font-size:12.5px}.secs.s5 .xq{font-size:9.5px}}
+.rdl .nl{line-height:19px}@media(max-width:349px){.rdl .nl{font-size:14px;line-height:17px}}
+.rdp .lbar{margin-bottom:6px}.rdh{margin:0 0 14px}.rdh small{font-size:14px;font-weight:800;color:var(--ci)}.rdh h1{margin:1px 0 0;font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.01em}.rdh i{font-style:normal;font-size:15px;font-weight:700;color:var(--mute)}.rdh p{margin:8px 0 0;font-size:17px;font-weight:700;line-height:1.4}
+.rdd{--rr:#5a6472;--rg:light-dark(#e6f5d8,#1f4a2c);--rt:light-dark(#2d5a12,#d6f5b8);--rh:#48515d;overflow:hidden;border-radius:22px;background:var(--rg)}.rdd svg{display:block;width:100%;height:auto;font-family:inherit}
+.rds{margin:0;padding:0;list-style:none;counter-reset:s}.rds li{position:relative;min-height:30px;margin:0 0 12px;padding:3px 0 0 44px;font-size:17px;font-weight:700;line-height:1.4;counter-increment:s}
+.rds li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ct2);color:var(--ci);font-size:16px;font-weight:900;line-height:30px;text-align:center}
+.rcost{margin:0;padding:0;list-style:none}.rcost li{display:flex;align-items:center;gap:14px;padding:9px 0;font-size:16px;font-weight:700;line-height:1.35}.rcost li+li{border-top:1px solid var(--line)}
+.rcost b{flex:none;width:46px;padding:4px 0;border-radius:10px;background:light-dark(#ffe9c7,#4a3a17);color:light-dark(#8a4b00,#ffcf7a);font-size:16px;font-weight:900;text-align:center}.rcost b.hi{background:#d93a3f;color:#fff}.rcost b.lo{background:var(--chip);color:var(--mute)}
+.rdw{margin:12px 0 0;padding:11px 14px;border-radius:14px;background:light-dark(#fdecec,#3d2326);font-size:15px;font-weight:700;line-height:1.4}
+.rdw span{white-space:nowrap}.rdh p{text-wrap:balance}
+.rdt2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rdt2 div{padding:14px 8px;border-radius:18px;background:var(--tile);text-align:center}.rdt2 b{display:block;font-size:32px;font-weight:900;line-height:1}.rdt2 small{font-size:14px;font-weight:700;color:var(--mute)}
+.rdq{padding:14px 16px 16px;border-radius:22px;background:var(--tile);text-align:center}.rdq p{margin:0;font-size:15px;font-weight:700;line-height:1.4;text-align:left}.rdq output{display:block;margin:12px 0 6px;font-size:60px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}.rdq output small{font-size:24px;color:var(--mute)}
+.rdb{height:10px;margin:0 0 10px;border-radius:9px;background:var(--line);overflow:hidden}.rdb i{display:block;height:100%;border-radius:9px;background:#58cc02;transform:scaleX(0);transform-origin:0 50%}.rdq.run .rdb i{animation:rdb 7s linear both}.rdq.ok .rdb i{transform:none}@keyframes rdb{to{transform:none}}
+.rdq .rdr{margin:0 0 14px;text-align:center;font-size:16px;font-weight:800;color:var(--mute)}.rdq.ok .rdr,.rdq.ok output{color:var(--okInk)}.rdq.bad .rdr,.rdq.bad output{color:var(--noInk)}
+.rdq.run .go{background:#d93a3f;box-shadow:0 4px 0 #a5262b}
+.rdsrc{margin:18px 2px 0;font-size:13px;font-weight:700;line-height:1.4;color:var(--mute)}.rdsrc a{color:inherit}
 </style>
 </head>
 <body>
@@ -1079,7 +1108,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b132';
+const BUILD='b133';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1110,7 +1139,8 @@ function mergeST(a,b){const nw=(a.ts||0)>=(b.ts||0)?a:b,od=nw===a?b:a,r=Object.a
   each('best',top);each('stp',top);each('seen',top);each('last',keep);each('fix',keep);each('rev',keep);
   each('fin',(p,q)=>[top(p[0],q[0]),p[1]]);   /* final tests: [best, last] */
   each('srs',(p,q)=>p[1]===q[1]?(p[0]>=q[0]?p:q):p[1]>q[1]?p:q);
-  if(x.w3||y.w3)each('w3',keep);if(x.sq||y.sq)each('sq',top);
+  if(x.w3||y.w3)each('w3',keep);if(x.sq||y.sq)each('sq',top);if(x.rd||y.rd)each('rd',top);   /* rd: the riding stops that are done */
+ 
   z.wrong=uni(x.wrong,y.wrong).sort((p,q)=>p-q);z.star=uni(x.star,y.star);z.res=x.res||{};
   const t=new Set();z.mock=[...(x.mock||[]),...(y.mock||[])].filter(m=>!t.has(m.t)&&t.add(m.t)).sort((p,q)=>p.t-q.t).slice(-20);
   r[BK]=z;r.days=uni(a.days,b.days).sort();
@@ -1159,7 +1189,7 @@ async function syNow(){
 let SYtry=0;
 function syLater(){if(!SY.rt)return;clearTimeout(SYtm);if(Date.now()-SYtry>45000){SYtry=Date.now();syNow()}SYtm=setTimeout(()=>{SYtry=Date.now();syNow()},3000)}   /* 3 s after the last answer, and at least every 45 s while answering */
 document.addEventListener('visibilitychange',()=>{if(!SY.rt)return;clearTimeout(SYtm);syNow()});
-addEventListener('online',()=>{if(SY.rt)syNow();if(!ready())boot();else{if(!data.pics)loadPics();if(!data.why)loadWhy()}});
+addEventListener('online',()=>{if(SY.rt)syNow();if(!ready())boot();else{if(!data.pics)loadPics();if(!data.why)loadWhy();if(!data.ride)loadRide()}});
 const HOME_URL=()=>location.origin+location.pathname;
 const NETMSG='Cannot reach the server. Check your internet and try again.';
 function syErr(m){m=String(m||'');return /invalid login/i.test(m)?'Wrong email or password. New here? Tap Create account.':/rate limit|too many/i.test(m)?'Too many emails were sent. Please wait an hour and try again.':/not confirmed/i.test(m)?'Please open the confirmation link in your email first.':/not authorized/i.test(m)?'We cannot send the email to this address yet. Please tell Majid.':/already registered|already exists/i.test(m)?'This email already has an account. Tap Log in.':m}
@@ -1221,10 +1251,11 @@ async function load(){if(ready())return;
   data.q=a.q;data.hz=h.q;data.st=s.q;data.all=a.q.concat(h.q,s.q);data.by=new Map(data.all.map(q=>[q[0],q]));data.L=[];
   for(let i=0;i<a.q.length;i+=PER)data.L.push(a.q.slice(i,i+PER));data.ng=data.L.length;
   for(let i=0;i<h.q.length;i+=HPER)data.L.push(h.q.slice(i,i+HPER));data.ne=data.L.length;
-  for(let i=0;i<s.q.length;i+=PER)data.L.push(s.q.slice(i,i+PER));loadPics();loadWhy()}
+  for(let i=0;i<s.q.length;i+=PER)data.L.push(s.q.slice(i,i+PER));loadPics();loadWhy();loadRide()}
 let PT=0,WT=0;
 /* the reasons are only needed after an answer, so the app does not wait for them */
 function loadWhy(){getJ('why2026.json').then(w=>{data.why=w.why||{}}).catch(()=>{if(WT++<4)setTimeout(loadWhy,3000*WT)})}
+let RT=0;function loadRide(){getJ('ride2026.json').then(j=>{data.ride=j;if(S.view=='ride'&&!X)render()}).catch(()=>{if(RT++<4)setTimeout(loadRide,3000*RT)})}
 function loadPics(){getJ('signs2026.json').then(j=>{data.pics=j;$$('img[data-k]').forEach(el=>{const s=sign(el.dataset.k);if(s&&!el.getAttribute('src')){el.src=s;if(ph(s))el.classList.add('ph')}})})
   .catch(()=>{if(PT++<4)setTimeout(loadPics,3000*PT)})}
 /* pictures are stored as plain SVG drawings (sharp at any size) or, for people and cars, as photos */
@@ -1242,7 +1273,7 @@ const tidy=o=>String(o).replace(/[\s,.;]+$/,''),cap=s=>s.charAt(0).toUpperCase()
 const stem=q=>q[2]||'What does this sign, marking or signal mean?';
 const ans=q=>tidy(q[3][q[1]-1]);
 /* one short line that gives the reason for the right answer (why2026.json). Never shown before the question is answered */
-const why=no=>data.why&&data.why[no]||'';
+const why=no=>no>=RQ0?rdWhy(no):data.why&&data.why[no]||'';
 /* a changed picture gets a new name, otherwise phones go on showing their saved copy */
 const bfile=p=>`baov-${p=='no'?'no2':p}.webp`;
 const b3=(p,c)=>`<img class="b3i ${c||''}" src="${bfile(p)}" alt="" draggable="false">`;
@@ -1454,7 +1485,7 @@ function vcheck(){if(PREV||Date.now()-VCt<60000)return;VCt=Date.now();
 setTimeout(vcheck,400);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'){SHOWN=Date.now();vcheck()}});
 
 /* ---------- phone back button and back swipe: close the top screen, do not leave the app ---------- */
-const layer=()=>FM?'film':$('.zoom')?'zoom':$('.mkc')?'sheet':MN.open?'menu':X||F?'ses':$('#gate')?'':S.view=='lesson'?'lesson':S.view=='list'||S.view=='admin'?'list':S.tab!='learn'?'tab':'';
+const layer=()=>FM?'film':$('.zoom')?'zoom':$('.mkc')?'sheet':MN.open?'menu':X||F?'ses':$('#gate')?'':S.view=='lesson'||S.view=='ride'?'lesson':S.view=='list'||S.view=='admin'?'list':S.tab!='learn'?'tab':'';
 function guard(){document.documentElement.classList.toggle('lock',!!(X||F||FM||$('#gate')));if(layer()&&!(history.state&&history.state.g))try{history.pushState({g:1},'')}catch(e){}}
 function closeTop(){const l=layer();if(!l)return;
   if(l=='film')closeFilm();else if(l=='zoom')$('.zoom').remove();else if(l=='sheet')closeSheet();else if(l=='menu')menuToggle();
@@ -1598,15 +1629,8 @@ const secOf=i=>Math.max(0,secs().findIndex(r=>i>=r[0]&&i<r[1]));
 function homeSec(){for(const g of GRS()){const c=curOf(g);if(c>=0)return secOf(c)}return secOf(NG()-1)}
 /* a road that was opened once has no "New" any more */
 const seenRoad=i=>{const g=grp(i);g&&LS.set(g==1?'scHz':'scSt','1')};
-function mapView(){
-  const L=lessons(),b=B(),R=secs();if(S.sec==null||S.sec>=R.length)S.sec=homeSec();
-  const [r0,r1]=R[S.sec],G=grp(r0),hz=G>0,n=r1-r0,cur=curOf(G),curIn=cur>=r0&&cur<r1,more=!hz&&!!R[S.sec+1]&&!grp(R[S.sec+1][0]);
-  const MW=Math.min(940,document.documentElement.clientWidth)||400,step=MW<600?232:190,/* a phone is narrow, so the lessons stand further apart from top to bottom */top0=22+(curIn&&cur===r0?44:0),RX=MW<600?64:88,RV=RVS(G).filter(v=>v[0]>=r0&&v[1]<r1),nv=i=>RV.filter(v=>v[1]<i).length,/* review stops above lesson i */last=RV.some(v=>v[1]==r1-1)?RX:0,END=more?step*.7+last:step*.8+last,/* from the last lesson to the end of the road: the button to the next lessons, or the final test */
-    H=top0+(n-1)*step+nv(r1-1)*RX+END+(more?95:150),CX=50,
-    /* the lessons stand left, right, left, right, all equally far from the middle, so both sides of the screen are used alike and the scooter has room beside every lesson */
-    AP=Math.max(60,Math.min(190,MW*.205)),AMP=AP/MW*100,side=i=>(i-r0)%2?1:-1,xs=i=>CX+AMP*side(i),px=v=>CX+v/MW*100,ys=i=>top0+(i-r0)*step+nv(i)*RX;   /* RX: a longer road where a review stop stands */
-  /* road like the Chinese app: straight down, a rounded corner, across, a rounded corner, straight down (x in %, y in px) */
-  const pts=[];for(let i=r0;i<r1;i++)pts.push([xs(i),ys(i)+36]);pts.push([CX,ys(r1-1)+36+END]);
+/* the shape of a road through the points pts: straight down, a rounded corner, across, a rounded corner, straight down (x in %, y in px) */
+function roadSegs(pts,MW){
   const L3=(a,b)=>[a,[a[0]+(b[0]-a[0])/3,a[1]+(b[1]-a[1])/3],[a[0]+(b[0]-a[0])*2/3,a[1]+(b[1]-a[1])*2/3],b],K=.552,
     CR=(a,c,b)=>[a,[a[0]+(c[0]-a[0])*K,a[1]+(c[1]-a[1])*K],[b[0]+(c[0]-b[0])*K,b[1]+(c[1]-b[1])*K],b];
   const rsegs=[];for(let k=0;k<pts.length-1;k++){const [x0,y0]=pts[k],[x1,y1]=pts[k+1],dx=x1-x0;
@@ -1617,8 +1641,29 @@ function mapView(){
       const md=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2],cut=([p,c,e,q])=>{const h=md(p,c),j=md(c,e),l=md(e,q),u=md(h,j),w=md(j,l),z=md(u,w);return [[p,h,u,z],[z,w,l,q]]},d=(y1-y0)*.5;
       rsegs.push(cut([[x0,y0],[x0,y0+d],[x1,y1-d],[x1,y1]]).flatMap(cut));continue}
     rsegs.push([L3([x0,y0],P1),CR(P1,[x0,m],P2),L3(P2,P3),CR(P3,[x1,m],P4),L3(P4,[x1,y1])])}
+  return rsegs}
+const roadD=(pts,rsegs)=>`M${pts[0][0]} ${pts[0][1]}`+rsegs.flat().map(([a,c1,c2,b])=>` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${b[0]} ${b[1]}`).join('');
+const roadSvg=(road,H)=>`<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" fill="none" style="stroke:light-dark(#d4f5b8,#1f4a2c)" stroke-width="62" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#5a6472" stroke-width="40" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-dasharray="16 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+/* the bar above the road: the lessons, Hazard, Situation and the riding test. The riding test comes after the written exam and is not counted in the lessons */
+function roadBar(){const L=lessons(),R=secs(),K=R.length,dn=rdN(),nr=!dn&&!LS.get('scRd')&&S.sec!=K,
+    ride=`<button class="${S.sec==K?'on':''} ${nr?'nw':''}" data-act="sec" data-v="${K}" aria-pressed="${S.sec==K}"><span class="sr">Riding</span><small class="${dn==RDN.length?'ok':''}">${dn==RDN.length?'All':`${dn}/${RDN.length}`}</small><small class="xq">after exam</small>${nr?'<i class="new">New</i>':''}</button>`;
+  const segs=R.map((r,k)=>{const h=grp(r[0]),p=L.slice(r[0],r[1]).filter((_,j)=>passed(r[0]+j)).length,t=r[1]-r[0];const nw=h&&!p&&!LS.get(h==1?'scHz':'scSt')&&S.sec!=k;return `<button class="${S.sec==k?'on':''} ${nw?'nw':''}" data-act="sec" data-v="${k}" aria-pressed="${S.sec==k}"><span class="sr">${h?GRN[h].trim():`${r[0]+1}${IC.right}${r[1]}`}</span><small class="${p==t?'ok':''}">${p==t?'All<i> passed</i>':`${p}/${t}<i> passed</i>`}</small>${h?`<small class="xq">${h==1?MOCK.haz:MOCK.sit} in exam</small>`:''}${nw?'<i class="new">New</i>':''}</button>`});
+  /* the lesson roads (1-20, 21-41) are one part of the test: they share one white tab */
+  const nl=R.filter(r=>!grp(r[0])).length;
+  return `<div class="mhead"><div class="seg secs s5"><div class="sgl ${S.sec<nl?'on':''}">${segs.slice(0,nl).join('')}<small class="xq">${MOCK.n-MOCK.haz-MOCK.sit} in exam</small></div>${segs.slice(nl).join('')}${ride}</div></div>`}
+
+function mapView(){
+  const L=lessons(),b=B(),R=secs();if(S.sec===R.length)return rideMap();if(S.sec==null||S.sec>R.length)S.sec=homeSec();
+  const [r0,r1]=R[S.sec],G=grp(r0),hz=G>0,n=r1-r0,cur=curOf(G),curIn=cur>=r0&&cur<r1,more=!hz&&!!R[S.sec+1]&&!grp(R[S.sec+1][0]);
+  const MW=Math.min(940,document.documentElement.clientWidth)||400,step=MW<600?232:190,/* a phone is narrow, so the lessons stand further apart from top to bottom */top0=22+(curIn&&cur===r0?44:0),RX=MW<600?64:88,RV=RVS(G).filter(v=>v[0]>=r0&&v[1]<r1),nv=i=>RV.filter(v=>v[1]<i).length,/* review stops above lesson i */last=RV.some(v=>v[1]==r1-1)?RX:0,END=more?step*.7+last:step*.8+last,/* from the last lesson to the end of the road: the button to the next lessons, or the final test */
+    H=top0+(n-1)*step+nv(r1-1)*RX+END+(more?95:150),CX=50,
+    /* the lessons stand left, right, left, right, all equally far from the middle, so both sides of the screen are used alike and the scooter has room beside every lesson */
+    AP=Math.max(60,Math.min(190,MW*.205)),AMP=AP/MW*100,side=i=>(i-r0)%2?1:-1,xs=i=>CX+AMP*side(i),px=v=>CX+v/MW*100,ys=i=>top0+(i-r0)*step+nv(i)*RX;   /* RX: a longer road where a review stop stands */
+  /* road like the Chinese app: straight down, a rounded corner, across, a rounded corner, straight down (x in %, y in px) */
+  const pts=[];for(let i=r0;i<r1;i++)pts.push([xs(i),ys(i)+36]);pts.push([CX,ys(r1-1)+36+END]);
+  const rsegs=roadSegs(pts,MW);
   GEO={rsegs,cur:curIn?cur:-1,r0,r1,at:curIn?[xs(cur),ys(cur)+36]:null,sd:curIn&&xs(cur)<=CX?-1:1};
-  const road=`M${pts[0][0]} ${pts[0][1]}`+rsegs.flat().map(([a,c1,c2,b])=>` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${b[0]} ${b[1]}`).join('');
+  const road=roadD(pts,rsegs);
   const J=S.just;
   const nodes=L.slice(r0,r1).map((l,k)=>{const i=r0+k,[a,c]=LCOL[i%LCOL.length],dn=passed(i),op=lessonOpen(i),on=i==cur,sc=b.last[key(i)]??b.best[key(i)],fr=on?stepFrac(i):0,C=2*Math.PI*49,unl=on&&J!=null&&J===i-1&&i>g0(G);
     return `<div class="ln ${dn?'done':on?'on':'later'} ${op?'':'lk'} ${xs(i)<=CX?'lr':'ll'} ${J===i?'just':''} ${unl?'unl':''}" style="left:${xs(i)}%;top:${ys(i)}px;--c:${c}">${on?`<span class="sb">${fr?'Continue':'Start'}</span>`:''}<button class="lb" data-act="lesson" data-v="${i}" aria-label="${lname(i)}, ${dn?'passed':op?'open':'locked'}">${fr?`<svg class="pr" viewBox="0 0 106 106"><circle cx="53" cy="53" r="49" fill="none" stroke="rgba(120,130,130,.25)" stroke-width="6"/><circle cx="53" cy="53" r="49" fill="none" stroke="#ffc800" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*fr} ${C}"/></svg>`:''}<span class="in" style="background:linear-gradient(160deg,${a},${c})"><b class="num">${lnum(i)}</b></span>${op?'':`<span class="lkb">${IC.lock}</span>`}${unl?`<span class="lkb gone">${IC.lock}</span>`:''}${dn?`<span class="dnb">${IC.check}</span>`:''}${on?'<span class="spk a">'+SPK+'</span><span class="spk b">'+SPK+'</span><span class="spk c">'+SPK+'</span>':''}</button><span class="nl">${qnum(l[0])}–${qnum(l[l.length-1])}${sc!=null&&(dn||on)?`<br><i>Test ${sc}/${l.length}</i>`:''}</span></div>`}).join('');
@@ -1631,11 +1676,8 @@ function mapView(){
   /* one small picture on the empty side across from every lesson */
   const decos=[];for(let i=r0;i<r1;i++){
     decos.push(`<span class="deco" style="left:${px(-side(i)*Math.min(210,MW*.31))}%;top:${ys(i)+36}px">${DECO[(i-r0)%DECO.length]}</span>`)}
-  const segs=R.map((r,k)=>{const h=grp(r[0]),p=L.slice(r[0],r[1]).filter((_,j)=>passed(r[0]+j)).length,t=r[1]-r[0];const nw=h&&!p&&!LS.get(h==1?'scHz':'scSt')&&S.sec!=k;return `<button class="${S.sec==k?'on':''} ${nw?'nw':''}" data-act="sec" data-v="${k}" aria-pressed="${S.sec==k}"><span class="sr">${h?GRN[h].trim():`${r[0]+1}${IC.right}${r[1]}`}</span><small class="${p==t?'ok':''}">${p==t?'All<i> passed</i>':`${p}/${t}<i> passed</i>`}</small>${h?`<small class="xq">${h==1?MOCK.haz:MOCK.sit} in exam</small>`:''}${nw?'<i class="new">New</i>':''}</button>`});
-  /* the lesson roads (1-20, 21-41) are one part of the test: they share one white tab */
-  const nl=R.filter(r=>!grp(r[0])).length,segH=`<div class="sgl ${G?'':'on'}">${segs.slice(0,nl).join('')}<small class="xq">${MOCK.n-MOCK.haz-MOCK.sit} in exam</small></div>${segs.slice(nl).join('')}`;
   const nextBtn=more?`<button class="nsec" data-act="sec" data-v="${S.sec+1}" style="left:50%;top:${ys(r1-1)+17+END}px">Lessons ${R[S.sec+1][0]+1}${IC.right}${R[S.sec+1][1]}</button>`:'';
-  return `<div class="mhead"><div class="seg secs ${R.length>3?'s4':''}">${segH}</div></div><div class="map" style="height:${H}px;width:${MW}px;margin:0 calc((100% - ${MW}px)/2)"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" fill="none" style="stroke:light-dark(#d4f5b8,#1f4a2c)" stroke-width="62" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#5a6472" stroke-width="40" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-dasharray="16 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${decos.join('')}${nodes}${chests.join('')}${nextBtn}</div>${endCard(G,r1)}
+  return `${roadBar()}<div class="map" style="height:${H}px;width:${MW}px;margin:0 calc((100% - ${MW}px)/2)">${roadSvg(road,H)}${decos.join('')}${nodes}${chests.join('')}${nextBtn}</div>${endCard(G,r1)}
   <div class="fabs"><button class="fab" data-act="go-cur" aria-label="Go to your lesson">${IC.down}</button></div>`;
 }
 /* at the end of a road where every lesson is passed */
@@ -1649,7 +1691,7 @@ function nextRoad(G){const n=g0(G+1)-g0(G),g=GRS().find(k=>curOf(k)>=0)??-1,i=g<
 function centerMap(smooth){
   const m=$('.map');if(!m||!GEO)return;const {cur,r0}=GEO;CEN=false;
   const f=m.querySelector('.fin.rdy');
-  if(cur<0&&f&&finOpen(grp(r0))){const t=$('.top'),b=$('.tabs'),r=f.getBoundingClientRect();return scrollTo({top:Math.max(0,scrollY+r.top+r.height/2-((t?t.getBoundingClientRect().bottom:0)+(b?b.getBoundingClientRect().top:innerHeight))/2),behavior:smooth?'smooth':'auto'})}   /* every lesson passed, the final test not yet: the final test stands in the middle */
+  if(cur<0&&f&&(GEO.ride||finOpen(grp(r0)))){const t=$('.top'),b=$('.tabs'),r=f.getBoundingClientRect();return scrollTo({top:Math.max(0,scrollY+r.top+r.height/2-((t?t.getBoundingClientRect().bottom:0)+(b?b.getBoundingClientRect().top:innerHeight))/2),behavior:smooth?'smooth':'auto'})}   /* every lesson passed, the final test not yet: the final test stands in the middle */
   if(cur<0){const e=$('.endc');scrollTo({top:e?document.documentElement.scrollHeight:0,behavior:smooth?'smooth':'auto'});return}
   if(cur===r0){scrollTo({top:0,behavior:smooth?'smooth':'auto'});return}   /* the first lesson of a road: from the top, with the note about the test */
   const N=m.querySelectorAll('.ln'),el=N[cur-r0];if(!el)return;
@@ -1684,6 +1726,48 @@ function drive(ride){
     let an=Math.atan2(dy,dx)*180/Math.PI+90;an+=(180-an)*k*k*(3-2*k);   /* the last 34 px: he straightens to exactly down, so nothing snaps when he stops */
     while(an-la>180)an-=360;while(an-la<-180)an+=360;la=an;K.push({transform:place(x,y,an,1-.14*Math.max(0,(u-.7)/.3)),offset:i/n})}
   K.push({transform:place(E[0],E[1],180+360*Math.round((la-180)/360),.86),offset:1});stand();sc.animate&&sc.animate(K,{duration:T})}
+
+/* ---------- the riding test: a road of its own with the 8 parts of the test course (ride2026.json), then the mistakes that count everywhere ----------
+   b.rd = {part: 1} the parts whose quiz is done. They are not lessons: the percentage, the daily goal, the streak and the mock test do not look at them */
+const RQ0=9000,RDN=['Straight<br>line','Pedestrian<br>crossing','Traffic<br>lights','Two-stage<br>turn','Lane<br>change','Right-angle<br>turn','Stop<br>and go','Railway<br>crossing'];
+const rdDone=i=>!!(B().rd||{})[i],rdN=()=>RDN.filter((_,i)=>rdDone(i)).length,rdName=i=>i<RDN.length?RDN[i].replace('<br>',' '):'Whole course',rdCur=()=>RDN.findIndex((_,i)=>!rdDone(i));
+const rdWhy=no=>{const s=data.ride&&data.ride.stops[(no-RQ0)/10|0];return s?s.q[(no-RQ0)%10][3]:''};
+function rideMap(){
+  const MW=Math.min(940,document.documentElement.clientWidth)||400,step=MW<600?232:190,n=RDN.length,cur=rdCur(),top0=22+(cur==0?44:0),END=step*.8,CX=50,AMP=Math.max(60,Math.min(190,MW*.205))/MW*100,
+    side=i=>i%2?1:-1,xs=i=>CX+AMP*side(i),px=v=>CX+v/MW*100,ys=i=>top0+i*step,H=ys(n-1)+END+150;
+  const pts=RDN.map((_,i)=>[xs(i),ys(i)+36]);pts.push([CX,ys(n-1)+36+END]);const rsegs=roadSegs(pts,MW);
+  GEO={rsegs,ride:1,cur,r0:0,r1:n,at:cur<0?null:[xs(cur),ys(cur)+36],sd:cur>=0&&xs(cur)<=CX?-1:1};
+  return `${roadBar()}<div class="map" style="height:${H}px;width:${MW}px;margin:0 calc((100% - ${MW}px)/2)">${roadSvg(roadD(pts,rsegs),H)}`
+    +RDN.map((m,i)=>`<span class="deco" style="left:${px(-side(i)*Math.min(210,MW*.31))}%;top:${ys(i)+36}px">${DECO[i%DECO.length]}</span>`).join('')
+    +RDN.map((m,i)=>{const [a,c]=LCOL[i%LCOL.length],dn=rdDone(i),on=i==cur;return `<div class="ln rdl ${dn?'done':on?'on':'later'} ${xs(i)<=CX?'lr':'ll'}" style="left:${xs(i)}%;top:${ys(i)}px;--c:${c}">${on?'<span class="sb">Start</span>':''}<button class="lb" data-act="ride" data-v="${i}" aria-label="${i+1}, ${rdName(i)}${dn?', done':''}"><span class="in" style="background:linear-gradient(160deg,${a},${c})"><b class="num">${i+1}</b></span>${dn?`<span class="dnb">${IC.check}</span>`:''}</button><span class="nl">${m}</span></div>`}).join('')
+    +`<button class="ex2 fin rdy" data-act="ride" data-v="${n}" aria-label="Whole course" style="left:${CX}%;top:${ys(n-1)+36+END}px;--nx:0px"><span>${IC.crown}</span><b>Whole course<small>What counts everywhere</small></b></button></div>
+  <div class="fabs"><button class="fab" data-act="go-cur" aria-label="Go to your next part">${IC.down}</button></div>`}
+function openRide(i){rideStop();noToast();leaveMap();S.tab='learn';S.view='ride';S.ride=i;S.sec=secs().length;LS.set('scRd','1');render();scrollTo(0,0)}
+/* the drawings: @S(x,y,turn,size) is the scooter of the road, @N(x,y,n) the number of a step */
+const ridePic=s=>s.replace(/@S\(([^)]+)\)/g,(_,v)=>{const [x,y,a,z]=v.split(',');return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${z}) translate(-20 -32)"><image href="scoot-top2.webp" width="40" height="64"/></g>`})
+  .replace(/@N\(([^)]+)\)/g,(_,v)=>{const [x,y,k]=v.split(',');return `<g transform="translate(${x} ${y})"><circle r="12.500" fill="#fff" stroke="var(--c)" stroke-width="3"/><text y="5.500" font-size="16" font-weight="900" fill="#14241f" text-anchor="middle">${k}</text></g>`});
+function rideView(){
+  const i=S.ride||0,n=RDN.length,D=data.ride,back=`<div class="lbar"><button class="lback" data-act="map">${IC.back}Riding</button></div>`;
+  if(!D)return `<div class="lp">${back}<div class="empty">${b3('ride')}<p>Loading…</p></div></div>`;
+  const s=D.stops[i],[a,c]=LCOL[i%LCOL.length],dn=rdDone(i);
+  return `<div class="lp rdp" style="--a:${a};--c:${c}">${back}<header class="rdh"><small>${i<n?`Part ${i+1} of ${n}`:'Riding test'}${dn?' · done':''}</small><h1>${s.n}</h1><i lang="zh-Hant">${s.z}</i><p>${s.i}</p></header>
+  ${s.p?`<div class="rdd">${ridePic(D.pic[s.p])}</div>`:`<div class="rdt2"><div><b>100</b><small>points at the start</small></div><div><b>70</b><small>points to pass</small></div></div><p class="rdw">One mistake of 32 points is enough to fail: <span>100 − 32 = 68.</span></p>`}
+  ${s.s?`<h2 class="lsub">What to do</h2><ol class="rds">${s.s.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}
+  <h2 class="lsub">What costs points</h2><ul class="rcost">${s.c.map(([k,x])=>`<li><b class="${k>=32?'hi':k>=16?'':'lo'}">−${k}</b><span>${x}</span></li>`).join('')}</ul>${s.p&&s.c[0][0]>=32?`<p class="rdw">You need 70 of 100 points, so one mistake of 32 is enough to fail.${s.t?' '+s.t:''}</p>`:''}
+  ${s.timer?`<h2 class="lsub">Practise the 7 seconds</h2><section class="rdq" id="rdq"><p><b>A friend holds the phone, never the rider.</b> Tap Start when the front wheel passes the first line, and Stop at the end line. News reports give a lane of 15 m by 40 cm.</p><output id="rdt">0.0<small> s</small></output><div class="rdb"><i></i></div><p class="rdr" id="rdr" role="status">You need 7.0 seconds or more.</p><button class="go" data-act="rtime">Start</button></section>`:''}
+  ${s.d?`<h2 class="lsub">On the test day in Taichung</h2><ul class="rul">${s.d.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+  ${s.q?`<button class="lgo wide" data-act="rquiz" data-v="${i}">${dn?'Quiz again':`Quiz: ${s.q.length} questions`}</button>`:''}<p class="rdsrc">Points: <a href="${D.src}" target="_blank" rel="noopener">Taichung motor vehicles office</a>, May 21, 2026.${i==n-1?' The rule to stop and look first is from the national list.':''}</p></div>`}
+/* the practice timer */
+let RTM=0,RTA=0;const rideStop=()=>{RTM=0;cancelAnimationFrame(RTA)};
+function rideTime(v,b){const box=$('#rdq'),o=$('#rdt'),r=$('#rdr');if(!box)return;const show=t=>{o.firstChild.nodeValue=(Math.floor(t/100)/10).toFixed(1)};
+  if(RTM){const t=performance.now()-RTM,ok=t>=7000;rideStop();show(t);box.className='rdq '+(ok?'ok':'bad');const left=Math.ceil((7000-t)/100)/10;r.textContent=ok?'Slow enough. Well done!':`Too fast by ${left.toFixed(1)} seconds. Try again, slower.`;b.textContent='Start again';play(ok?'ok':'bad');hap(ok?'':'bad');return}
+  RTM=performance.now();box.className='rdq run';b.textContent='Stop';r.textContent='Ride slowly…';let last=-1;
+  const f=()=>{if(!RTM)return;if(!o.isConnected)return rideStop();const t=performance.now()-RTM,k=t/100|0;if(k!=last){last=k;show(t);if(k==70)r.textContent='7 seconds reached. Tap Stop at the end line.'}RTA=requestAnimationFrame(f)};f()}
+/* the short quiz of a part. Its questions have numbers from 9000, so nothing of it goes into mistakes, stars, reviews or the daily goal */
+function rideQuiz(i){const s=data.ride&&data.ride.stops[i];if(!s||!s.q)return;rideStop();start(s.q.map((q,k)=>[RQ0+i*10+k,q[2],q[0],q[1],'']),`${i+1}. ${s.n}`,{kind:'ride',rev:i})}
+function endRide(sc,n){const i=X.rev,b=B(),was=rdDone(i),all=sc==n;b.rd=b.rd||{};b.rd[i]=1;save();fin('done');if(all)setTimeout(confetti,250);const d=rdN()==RDN.length;CEN=true;S.mapY=null;
+  endScreen({pose:all?'yes':'ok',h:!was&&d?'All 8 parts done!':`Part ${i+1} done!`,p:all?'Perfect. Every answer right the first time.':`You fixed ${n-sc==1?'the one':`all ${n-sc}`} you missed.`,ring:ringHTML(sc,n,all?'#58cc02':'#ffb020','first try'),
+    btn:`<button class="go" data-act="rnext" data-v="${i+1}">Next: ${rdName(i+1)}</button><button class="go ghost" data-act="rback">Back to the road</button>`})}
 
 /* ---------- lesson page ---------- */
 function lessonView(){
@@ -1769,7 +1853,7 @@ function render(){if(!ready())return;
   const due=dueToday(),rn=$('#rvn'),rb=rn.closest('button');rn.textContent=due;rn.hidden=!due;rb.classList.toggle('due1',!!due);rb.setAttribute('aria-label',due?`Daily review, ${due} questions`:'Daily review, nothing due today');
   document.body.classList.toggle('home',home);goalTop();mkTop();
   const just=home&&S.just!=null;
-  $('#app').innerHTML=S.view=='admin'?adminView():S.view=='list'&&S.tab=='practice'?listView():S.tab=='practice'?practiceView():S.tab=='signs'?signsView():S.view=='lesson'?lessonView():mapView();
+  $('#app').innerHTML=S.view=='admin'?adminView():S.view=='list'&&S.tab=='practice'?listView():S.tab=='practice'?practiceView():S.tab=='signs'?signsView():S.view=='lesson'?lessonView():S.view=='ride'?rideView():mapView();
   if(home){drive(false);if(CIO){CIO.disconnect();CIO=null}
     requestAnimationFrame(()=>{if(!$('.map'))return;
       if(CEN||S.mapY==null){if(fresh){centerMap();setTimeout(()=>{if(scrollY<5&&S.view=='map'&&S.tab=='learn')centerMap()},350)}}else scrollTo(0,S.mapY);
@@ -1792,7 +1876,7 @@ function dropQ(no,from){const b=B(),k=from=='unstar'?'star':'wrong',i=b[k].index
    X = the running quiz: qs questions, queue what is still to ask, first = right at the first try?, hist = what was chosen */
 let X=null,CHT=0;
 const paint=h=>{vstop();stop3d();$('#ses').innerHTML=h;guard();vinit()};
-const starBtn=no=>{const on=B().star.includes(no);return `<button class="star ${on?'on':''}" data-act="star" data-v="${no}" aria-pressed="${on}" aria-label="${on?'Remove star':'Star this question'}">${IC.star}</button>`};
+const starBtn=no=>{if(no>=RQ0)return '<span class="star" hidden></span>';const on=B().star.includes(no);return `<button class="star ${on?'on':''}" data-act="star" data-v="${no}" aria-pressed="${on}" aria-label="${on?'Remove star':'Star this question'}">${IC.star}</button>`};
 const mkBtn=no=>{if(!X||X.kind!='wrong')return '';if(B().wrong.includes(no))return `<button class="mkx" data-act="unmk" data-v="${no}">✕ Remove<span> from mistakes</span></button>`;return X.removed&&X.removed.has(no)?`<button class="mkx off" data-act="remk" data-v="${no}">Removed · Undo</button>`:''};
 /* official hazard videos: small copies in hv/, 109 for the 126 questions (some share one). HVA = the ones with sound; it is off until the speaker is tapped */
 const HVF={4148:4147,4151:4150,4159:4158,4161:4160,4171:4170,4174:4173,4175:4173,4178:4177,4180:4179,4182:4181,4189:4188,4191:4190,4197:4196,4240:4239,4246:4245,4253:4252,4255:4254};
@@ -1869,7 +1953,7 @@ function check(){
   const f=$('#ses .foot');f?f.outerHTML=fbHTML(q):$('#ses .ses').insertAdjacentHTML('beforeend',fbHTML(q));
   setBar(sbar(),barCls()+(ok?'up':'bad'));const bk=$('#ses .x[data-act=qback]');if(bk)bk.disabled=false;aidTold(q[0]);const bl=$('#ses .bulb');if(!ok&&bl&&AIDQ[q[0]]&&AIDOPEN==null)bl.classList.add('hint');
   /* saving, sound and vibration come after the picture and can never stop it */
-  [()=>was==null?record(q[0],ok):ok||hard(q[0],ok),()=>{if(ok&&X.queue.length==1)stepWork();keepPlace();save()},()=>play(ok?okSnd(X.combo):'bad'),()=>hap(ok?'':'bad'),seeAnswer,()=>ok&&TAP1&&autoNext()].forEach(f=>{try{f()}catch(e){}})}
+  [()=>X.kind=='ride'||(was==null?record(q[0],ok):ok||hard(q[0],ok)),()=>{if(ok&&X.queue.length==1)stepWork();keepPlace();save()},()=>play(ok?okSnd(X.combo):'bad'),()=>hap(ok?'':'bad'),seeAnswer,()=>ok&&TAP1&&autoNext()].forEach(f=>{try{f()}catch(e){}})}
 /* "Show result": after a right answer the next question comes by itself. Continue fills up meanwhile; a touch anywhere else, a key or leaving the app stops it */
 const AUTO=1500;let ATM=0;
 function autoStop(){if(!ATM)return;clearTimeout(ATM);ATM=0;const b=$('#ses .go.auto');b&&b.classList.remove('auto')}
@@ -1920,10 +2004,10 @@ let WRM=0;function warm(){if(WRM)return;WRM=1;setTimeout(()=>['ok','no','yes','f
 /* ---------- end of a quiz ---------- */
 const ringHTML=(sc,n,c,lab)=>{const r=60,C=2*Math.PI*r;return `<div class="sring"><svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="${r}" style="stroke:var(--line)"/>${sc?`<circle class="v" cx="66" cy="66" r="${r}" style="stroke:${c}" stroke-dasharray="${C*sc/n} ${C}"/>`:''}</svg><b>${sc}/${n}<small>${lab}</small></b></div>`};
 function endScreen(o){X.end=1;clearTimeout(CHT);
-  paint(`<div class="ses"><div class="sbody"><div class="wrap endw">${b3(o.pose)}<h1>${o.h}</h1><p>${o.p}</p>${o.ring||''}${goalLine()}${o.rows||''}</div></div><div class="foot"><div class="wrap btns">${o.btn}</div></div></div>`)}
+  paint(`<div class="ses"><div class="sbody"><div class="wrap endw">${b3(o.pose)}<h1>${o.h}</h1><p>${o.p}</p>${o.ring||''}${X.kind=='ride'?'':goalLine()}${o.rows||''}</div></div><div class="foot"><div class="wrap btns">${o.btn}</div></div></div>`)}
 const missRows=()=>{const A=X.qs.map((q,i)=>[q,i]).filter(([,i])=>X.first[i]===false);return A.length?`<section class="wrl"><h3>Look at ${A.length==1?'this one':'these'} again</h3>${A.map(([q,i])=>qrow(q,{at:i+1,you:(X.hist.find(h=>h.qi===i)||{}).sel})).join('')}</section>`:''};
 function finish(){const n=X.qs.length,sc=Object.values(X.first).filter(Boolean).length,b=B();if(X.rk)delete b.res[X.rk];
-  if(X.kind=='final')return endFinal(sc,n);if(!X.step)return endSet(sc,n);X.step.k<NST-1?endPart(sc,n):endTest(sc,n)}
+  if(X.kind=='ride')return endRide(sc,n);if(X.kind=='final')return endFinal(sc,n);if(!X.step)return endSet(sc,n);X.step.k<NST-1?endPart(sc,n):endTest(sc,n)}
 function endPart(sc,n){const {i,k}=X.step,nx=lsteps(i)[k+1];stepWork();stepDone(i,k);save();fin('done');if(sc==n)setTimeout(confetti,250);
   endScreen({pose:sc==n?'yes':'ok',h:`Part ${k+1} done!`,p:sc==n?'Perfect. Every answer right the first time.':`You fixed ${n-sc==1?'the one':`all ${n-sc}`} you missed. ${n-sc==1?'It is':'They are'} saved in Mistakes.`,ring:ringHTML(sc,n,sc==n?'#58cc02':'#ffb020','first try'),rows:missRows(),
     btn:`<button class="go" data-act="nextstep">${k+1<NST-1?`Next: ${nx.t}`:'Take the lesson test'}</button><button class="go ghost" data-act="close">Back to the lesson</button>`})}
@@ -2095,7 +2179,7 @@ function practice(v){const b=B(),q=ALL();
 const nope=(el,m)=>{toast(m);hap('bad');if(el){el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope')}};
 const ACT={
   tab:v=>setTab(v),rvtab:()=>{if(dueToday())practice('review');else toast(B().dr===today()?'Your review is done for today':'No questions to review today')},map:goMap,listback:listBack,
-  sec:v=>{noToast();S.sec=+v;S.tab='learn';S.view='map';S.mapY=null;seenRoad(secs()[S.sec][0]);CEN=true;render();if(GEO&&GEO.cur<0&&!(finOpen(grp(GEO.r0))&&$('.fin.rdy')))requestAnimationFrame(()=>scrollTo(0,0))},
+  sec:v=>{noToast();S.sec=+v;S.tab='learn';S.view='map';S.mapY=null;S.sec<secs().length?seenRoad(secs()[S.sec][0]):LS.set('scRd','1');CEN=true;render();if(GEO&&GEO.cur<0&&!((GEO.ride||finOpen(grp(GEO.r0)))&&$('.fin.rdy')))requestAnimationFrame(()=>scrollTo(0,0))},
   lesson:(v,t)=>{const i=+v;if(!lessonOpen(i))return nope(t.closest('.ln'),`${lname(i)} is locked. Pass ${lname(curOf(grp(i)))} first.`);openLesson(i)},
   'go-cur':()=>centerMap(true),myroad:()=>{const i=nextRoad(0).i;hap();MN.open=false;menuShow();if(i<0)return streakSheet();if(S.tab=='learn'&&S.view=='map'&&S.sec===secOf(i))return centerMap(true);ACT.road(i)},
   lsn:v=>{const b=B(),l=lessons()[S.lesson],n=lname(S.lesson);v=='cards'?cards(l,n):v=='wrong'?start(l.filter(q=>b.wrong.includes(q[0])),'Mistakes',{kind:'wrong'}):start(l.filter(q=>b.star.includes(q[0])),'Starred',{kind:'starred'})},
@@ -2120,6 +2204,7 @@ const ACT={
   remk:(v,t)=>{const b=B(),no=+v;if(!b.wrong.includes(no)){b.wrong.push(no);b.wrong.sort((x,y)=>x-y)}X.removed&&X.removed.delete(no);save();t.outerHTML=mkBtn(no)},
   stp:v=>{if(lessonOpen(S.lesson))runStep(S.lesson,+v)},stpnew:v=>runStep(S.lesson,+v,true),
   nextstep:()=>{const {i,k}=X.step;runStep(i,k+1)},redo:()=>{const {i,k}=X.step;runStep(i,k,true)},
+  ride:v=>openRide(+v),rback:()=>{S.view='map';S.sec=secs().length;closeSes()},rquiz:v=>rideQuiz(+v),rnext:v=>{X=null;$('#ses').innerHTML='';openRide(+v)},rtime:rideTime,
   golesson:v=>{const i=+v;S.tab='learn';S.view='lesson';S.lesson=i;S.sec=secOf(i);seenRoad(i);closeSes();scrollTo(0,0)},
   road:v=>{S.tab='learn';S.view='map';S.sec=secOf(+v);S.mapY=null;CEN=true;closeSes()},
   aidtog:v=>aidToggle(+v),vtap,vfull,vsnd,zoom:(v,t)=>t.currentSrc&&zoom(t.currentSrc||t.src),unzoom:()=>{const z=$('.zoom');z&&z.remove()},
