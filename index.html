@@ -420,6 +420,10 @@ img{-webkit-touch-callout:none}
 .ln.on.lr .nl{left:calc(50% + 58px)}
 .ln.on.ll .nl{right:calc(50% + 58px)}
 .nl i{font-weight:800}
+#cn{position:fixed;left:0;bottom:80px;z-index:5;display:none;flex-direction:column;align-items:flex-start;max-width:200px;padding:5px 11px 6px;border:0;border-radius:14px;background:#3f8f00;color:#fff;text-align:left;white-space:nowrap;cursor:pointer;box-shadow:0 0 0 2.5px light-dark(#fff,#16302a),0 5px 14px rgba(0,50,20,.3);transition:transform .3s cubic-bezier(.3,.9,.3,1),opacity .2s;will-change:transform}
+#cn.cni{display:flex}#cn.cnn{transition:none}#cn.cno{opacity:0;pointer-events:none}#cn:active{background:#357a00}
+#cn small{display:flex;align-items:center;gap:5px;font-size:11.5px;line-height:14px;font-weight:800;color:#d9f5be}#cn small::after{content:'';border:4px solid transparent;border-left:6px solid;border-right:0}#cn b{font-size:13.5px;line-height:18px;font-weight:900}
+html.lock #cn{visibility:hidden}body.cnr .fabs{justify-content:flex-start}
 .fabs{transition:opacity .2s,transform .25s;opacity:0;transform:translate(-50%,16px)}
 .fabs.on{opacity:1;transform:translate(-50%,0)}
 .fabs:not(.on) .fab{pointer-events:none}
@@ -1109,6 +1113,7 @@ body.swi1 .top,body.swi1 .tabs,body.swi1 .mhead::before{background:light-dark(#f
   <button data-act="rvtab" data-v="review" aria-label="Daily review"><span class="rvi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M26 16a10 10 0 1 1-3-7.100" fill="none" stroke="#ff9600" stroke-width="4.200" stroke-linecap="round"/><path d="M27.500 3.500v8.500H19z" fill="#ff9600" stroke="#ff9600" stroke-width="2" stroke-linejoin="round"/></svg><i id="rvn" hidden></i></span><span>Review</span></button>
   <button data-act="tab" data-v="signs"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 27H2z" fill="#ff4b4b" stroke="#ff4b4b" stroke-width="3" stroke-linejoin="round"/><path d="M16 10 24.5 24h-17z" fill="#fff"/><rect x="14.6" y="13" width="2.8" height="6.5" rx="1.4" fill="#3c3c3c"/><circle cx="16" cy="21.6" r="1.6" fill="#3c3c3c"/></svg><span>Signs</span></button>
 </div></nav>
+<button id="cn" data-act="cngo"></button>
 <div id="drw"></div>
 <div id="ses"></div>
 <canvas id="fx"></canvas>
@@ -1133,7 +1138,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 to 5 count as passed, so the first review is open */
-const BUILD='b146';
+const BUILD='b147';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1257,7 +1262,7 @@ async function gateNewPw(){gkeep();if(GT.pw.length<6){GT.err='Use at least 6 cha
 async function logOut(force){const bt=$('.mkc .go1');if(bt){bt.disabled=true;bt.textContent='Saving…'}
   if(!force){for(let k=0;k<2&&unsaved();k++)await Promise.race([syNow(),new Promise(r=>setTimeout(r,6000))]);
     if(unsaved()&&SY.rt){sheet(`${b3('no')}<h2>Not saved yet</h2><p>Your last answers could not be saved to your account. If you log out now, they are lost.</p><button class="go1" data-act="outask2">Try again</button><button class="no1" data-act="outnow">Log out anyway</button>`);return}}
-  closeSheet();clearTimeout(SYtm);const d=SY.em||'';SY={draft:d};sySave();setST({});LS.del(MRUN);LS.del('scLast');GT={m:'in',err:'',busy:false,em:d,pw:'',show:false};Object.assign(S,{tab:'learn',view:'map',sec:null,just:null});CEN=true;render();gateShow()}
+  closeSheet();clearTimeout(SYtm);const d=SY.em||'';SY={draft:d};sySave();setST({});LS.del(MRUN);LS.del('scLast');LS.del('scWk');GT={m:'in',err:'',busy:false,em:d,pw:'',show:false};Object.assign(S,{tab:'learn',view:'map',sec:null,just:null});CEN=true;render();gateShow()}
 document.addEventListener('click',e=>{const t=e.target.closest('#gate [data-act]');if(!t)return;const a=t.dataset.act;
   if(a=='gtab'){gkeep();GT.m=t.dataset.v;GT.err='';GT.noacc=false;gateShow()}else if(a=='geye'){gkeep();GT.show=!GT.show;gateShow()}
   else if(a=='gsub')gateSubmit();else if(a=='gforgot')gateForgot();else if(a=='gnewpw')gateNewPw()},true);
@@ -1800,6 +1805,45 @@ function drive(ride){
   for(let i=0;i<=n;i++){const u=ease(i/n),[x,y]=pt(u*D);let an=ang(u*D);while(an-la>180)an-=360;while(an-la<-180)an+=360;la=an;K.push({transform:place(x,y,an,1-.14*Math.max(0,(u-.7)/.3)),offset:i/n})}
   stand();sc.animate&&sc.animate(K,{duration:T})}
 
+/* ---------- Continue: a small button that stays on the home page, on every road ----------
+   It names the place where you worked last ("Hazard 5 · Part 2") and opens it right there. When that is finished it names the next one on the same road: part, lesson, review or final test; after the final test the next road that is open. Who has done nothing yet does not see it.
+   A place: {l: lesson, k: part} · {r: first lesson of a review} · {f: road of a final test} · {d: part of the riding test} */
+const cnSave=o=>LS.set('scWk',JSON.stringify(o));
+function cnAt(){
+  const road=g=>{const w=waitAt(g);if(w)return w.ok?null:w.rv?{r:w.rv[0]}:{f:g};const i=curOf(g);return i<0?null:{l:i,k:Math.min(stepN(i),NST-1)}},
+    ride=()=>rdCur()>=0?{d:rdCur()}:null,other=()=>road(grp(secs()[homeSec()][0]))||GRS().map(road).find(Boolean)||ride(),N=data.L.length,some=i=>passed(i)||stepFrac(i)>0;
+  let o=null;try{o=JSON.parse(LS.get('scWk')||'null')}catch(e){}
+  if(!o){   /* nothing kept on this phone yet: the part that was stopped last, or the road that was begun */
+    let t=0;const R=B().res;for(let i=0;i<N;i++)for(let k=0;k<NST;k++){const q=R[key(i)+'-'+k];if(q&&q.t>t&&lessonOpen(i)&&resOf(i,k)){t=q.t;o={l:i,k}}}
+    if(!o){const k=lastRoad();if(k==secs().length)return rdN()?ride():null;const a=secs()[k][0];return some(a)?road(grp(a)):GRS().some(g=>some(g0(g)))?other():null}}
+  if(o.l>=0&&o.l<N&&lessonOpen(o.l)){if(o.k>=0&&o.k<NST&&resOf(o.l,o.k))return {l:o.l,k:o.k};return stepN(o.l)<NST?{l:o.l,k:stepN(o.l)}:road(grp(o.l))||other()}
+  if(o.r>=0&&o.r<N){const g=grp(o.r),v=RVS(g).find(v=>v[0]===o.r);if(v&&rvOpen(v)&&(setRes('rv'+rvKey(o.r))||!rvDone(v)))return {r:o.r};return road(g)||other()}
+  if(o.f>=0&&o.f<3)return finOpen(o.f)&&(finSaved(o.f)||!finDone(o.f))?{f:o.f}:road(o.f)||other();
+  if(o.d>=0&&o.d<RDN.length)return rdOpen(o.d)&&!rdDone(o.d)?{d:o.d}:ride()||other();
+  return other()}
+const cnName=o=>o.l!=null?`${lname(o.l)} · ${o.k==NST-1?'Test':'Part '+(o.k+1)}`:o.r!=null?`${GRN[grp(o.r)].replace('Lesson ','')}review ${rvName(RVS(grp(o.r)).find(v=>v[0]===o.r))}`.replace(/^r/,'R'):o.f!=null?FINT[o.f]:`Riding ${o.d+1}`;
+/* where it stands: at the bottom, left or right, on the side where the road leaves more room. It looks again only when the page has come to rest.
+   Nothing that can be read or tapped may be under it: if both sides are taken it goes up a little; over the card at the end of a road it is away. The round arrow takes the other side */
+let CN=null,CNT=0,CNS=0;   /* CN what stands on this road, measured once · CNS the side: 0 left, 1 right */
+function cnDraw(){const b=$('#cn'),o=S.tab=='learn'&&S.view=='map'&&$('.map')?cnAt():null;CN=null;if(!o){b.className='';return}
+  const t=cnName(o);if(b.dataset.t!==t){b.dataset.t=t;b.innerHTML=`<small>Continue</small><b>${t}</b>`;b.setAttribute('aria-label','Continue: '+t)}
+  if(!b.classList.contains('cni'))b.className='cni cnn'}
+function cnLook(){const Y=scrollY,M=$('.map').getBoundingClientRect(),W=M.width,box=(q,a=3)=>{const r=q.getBoundingClientRect();return [r.left-a,r.top+Y-a-5,r.right+a,r.bottom+Y+a+5]},A=$('#app').getBoundingClientRect(),e=$('#app>.endc'),P=[];
+  const O=$$('#app .lb,#app .ex2>span,#app .ex2>b,#app .ln .nl,#app .ln .sb,#app .ex2 .gob').map(q=>box(q));
+  if(GEO&&GEO.at){const [x,y]=scAt(GEO,W);O.push([M.left+x-34,M.top+Y+y-34,M.left+x+34,M.top+Y+y+34])}
+  if(GEO)GEO.rsegs.forEach(g=>g.forEach(([a,c,d,z])=>{for(let j=0;j<8;j++){const u=j/8,v=1-u,p=k=>v*v*v*a[k]+3*v*v*u*c[k]+3*v*u*u*d[k]+u*u*u*z[k];P.push([M.left+p(0)*W/100,M.top+Y+p(1)])}}));
+  const b=$('#cn'),T=$('.tabs').getBoundingClientRect();return {key:cnKey(),O,P,end:e?box(e,0)[1]:1e9,w:b.offsetWidth,h:b.offsetHeight,L:Math.max(8,A.left+4),R:Math.min(innerWidth-8,A.right-4),B:T.top-10}}
+const cnKey=()=>[innerWidth,innerHeight].join();
+function cnPut(){clearTimeout(CNT);const b=$('#cn');if(!b.classList.contains('cni')||!$('.map'))return;if(SWF||SWE)return cnSoon();if(!CN||CN.key!==cnKey())CN=cnLook();
+  const {O,P,end,w,h,L,R,B:bt}=CN,Y=scrollY,near=O.filter(o=>o[3]>Y+bt-h-200&&o[1]<Y+bt+10);let best=null;
+  if(end-Y>bt)for(let up=0;up<=184&&(!best||best.c>40+up);up+=8)for(const s of [CNS,1-CNS]){const x=s?R-w:L,y=Y+bt-h-up;if(near.some(o=>o[0]<x+w&&o[2]>x&&o[1]<y+h&&o[3]>y))continue;
+    const q=P.filter(p=>p[1]>y-31&&p[1]<y+h+31&&p[0]>x-31&&p[0]<x+w+31).length,c=(up?40+up:0)+Math.min(30,q*4)+(s==CNS?0:9);if(!best||c<best.c)best={c,s,x,up}}
+  b.classList.toggle('cno',!best);if(best){CNS=best.s;b.style.bottom=innerHeight-bt+'px';b.style.transform=`translate3d(${Math.round(best.x)}px,${-best.up}px,0)`;document.body.classList.toggle('cnr',!!CNS)}
+  if(b.classList.contains('cnn'))requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.remove('cnn')))}
+const cnSoon=()=>{clearTimeout(CNT);CNT=setTimeout(cnPut,170)};
+addEventListener('scroll',()=>{if(S.tab=='learn'&&S.view=='map')cnSoon()},{passive:true});
+addEventListener('resize',()=>{if(S.tab=='learn'&&S.view=='map')cnSoon()});
+
 /* ---------- a finger to the left or right on the home page: the next road or the one before ----------
    Two pictures of the size of the screen slide side by side: this road and the next one, with only what is in sight. The roads on both sides are made ready while nothing moves (swPrep), so the finger waits for nothing.
    The real page lies still behind them. When the slide is over it is drawn anew under the pictures, and they go away when it stands there.
@@ -1886,7 +1930,7 @@ function rideMap(){
     +RDN.map((m,i)=>{const [a,c]=LCOL[i%LCOL.length],dn=rdDone(i),on=i==cur,op=rdOpen(i),unl=on&&i>0&&J==='r'+(i-1);return `<div class="ln rdl ${dn?'done':on?'on':'later'} ${op?'':'lk'} ${J==='r'+i?'just':''} ${unl?'unl':''} ${xs(i)<=CX?'lr':'ll'}" style="left:${xs(i)}%;top:${ys(i)}px;--c:${c}">${on?'<span class="sb">Start</span>':''}<button class="lb" data-act="ride" data-v="${i}" aria-label="${i+1}, ${rdName(i)}, ${dn?'done':op?'open':'locked'}"><span class="in" style="background:linear-gradient(160deg,${a},${c})"><b class="num">${i+1}</b></span>${op?'':`<span class="lkb">${IC.lock}</span>`}${unl?`<span class="lkb gone">${IC.lock}</span>`:''}${dn?`<span class="dnb">${IC.check}</span>`:''}</button><span class="nl">${m}</span></div>`}).join('')
     +`<button class="ex2 fin ${wo?'rdy':'lkx'}" data-act="ride" data-v="${n}" aria-label="Whole course, ${wo?'open':'locked'}" style="left:${CX}%;top:${ys(n-1)+36+END}px;--nx:0px"><span>${IC.crown}${wo?'':`<i class="rb">${IC.lock}</i>`}</span><b>Whole course<small>What counts everywhere</small></b></button></div>
   <div class="fabs"><button class="fab" data-act="go-cur" aria-label="Go to your next part">${IC.down}</button></div>`}
-function openRide(i){rideStop();noToast();leaveMap();S.tab='learn';S.view='ride';S.ride=i;S.just=null;S.sec=secs().length;markRoad(S.sec);render();scrollTo(0,0)}
+function openRide(i){rideStop();noToast();leaveMap();S.tab='learn';S.view='ride';S.ride=i;S.just=null;S.sec=secs().length;markRoad(S.sec);if(i<RDN.length&&!rdDone(i))cnSave({d:i});render();scrollTo(0,0)}
 /* the drawings: @S(x,y,turn,size) is the scooter of the road, @N(x,y,n) the number of a step */
 const ridePic=s=>s.replace(/@S\(([^)]+)\)/g,(_,v)=>{const [x,y,a,z]=v.split(',');return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${z}) translate(-20 -32)"><image href="scoot-top2.webp" width="40" height="64"/></g>`})
   .replace(/@N\(([^)]+)\)/g,(_,v)=>{const [x,y,k]=v.split(',');return `<g transform="translate(${x} ${y})"><circle r="12.500" fill="#fff" stroke="var(--c)" stroke-width="3"/><text y="5.500" font-size="16" font-weight="900" fill="#14241f" text-anchor="middle">${k}</text></g>`});
@@ -1996,18 +2040,18 @@ function render(){if(!ready())return;if(!SWK){SWE=null;swClear()}
   $$('#tabs button').forEach(t=>{const on=t.dataset.v==S.tab;t.classList.toggle('on',on);on?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')});
   const due=dueToday(),rn=$('#rvn'),rb=rn.closest('button');rn.textContent=due;rn.hidden=!due;rb.classList.toggle('due1',!!due);rb.setAttribute('aria-label',due?`Daily review, ${due} questions`:'Daily review, nothing due today');
   document.body.classList.toggle('home',home);goalTop();mkTop();
-  const just=home&&S.just!=null;
+  const just=home&&S.just!=null;if(!home)$('#cn').className='';
   $('#app').innerHTML=S.view=='admin'?adminView():S.view=='list'&&S.tab=='practice'?listView():S.tab=='practice'?practiceView():S.tab=='signs'?signsView():S.view=='lesson'?lessonView():S.view=='ride'?rideView():mapView();
-  if(home){drive(false);if(CIO){CIO.disconnect();CIO=null}
+  if(home){cnDraw();drive(false);if(CIO){CIO.disconnect();CIO=null}
     requestAnimationFrame(()=>{if(!$('.map'))return;
       if(CEN||S.mapY==null){if(fresh){centerMap();setTimeout(()=>{if(scrollY<5&&S.view=='map'&&S.tab=='learn')centerMap()},350)}}else scrollTo(0,S.mapY);
-      CEN=false;S.mapY=null;watchCur();drive(fresh);if(GDW){GDW=0;gdRun()}});
+      CEN=false;S.mapY=null;watchCur();drive(fresh);if(GDW){GDW=0;gdRun()}cnPut()});
     if(just)setTimeout(()=>{S.just=null},200)}
   guard()}
 const leaveMap=()=>{if($('.map'))S.mapY=scrollY};
 function setTab(v){leaveMap();noToast();if(v=='learn'&&S.tab=='learn'&&S.view=='map'){centerMap(true);return}S.tab=v;S.view='map';render();if(v!='learn')scrollTo(0,0)}
 function goMap(){noToast();S.tab='learn';S.view='map';render()}
-function openLesson(i){noToast();leaveMap();S.tab='learn';S.view='lesson';S.lesson=i;S.sec=secOf(i);keepRoad(S.sec);render();scrollTo(0,0)}
+function openLesson(i){noToast();leaveMap();S.tab='learn';S.view='lesson';S.lesson=i;S.sec=secOf(i);keepRoad(S.sec);if(lessonOpen(i)&&!passed(i))cnSave({l:i,k:stepN(i)});render();scrollTo(0,0)}
 function openList(v,from){noToast();leaveMap();S.from=from;S.tab='practice';S.view='list';S.list=v;S.listN=40;render();scrollTo(0,0)}
 function openAdmin(){noToast();leaveMap();MN.open=false;menuShow();S.from='learn';S.tab='learn';S.view='admin';ADM.rows=null;ADM.err='';render();scrollTo(0,0)}
 function listBack(){noToast();S.view='map';if(S.from=='learn'){S.tab='learn';render()}else{render();scrollTo(0,0)}}
@@ -2064,7 +2108,7 @@ function start(qs,title,o){o=o||{};if(!qs.length){toast('No questions here yet')
   showQ(true)}
 /* reviews: the questions are chosen by chance, so they are saved together with the place */
 function startSet(rk,make,title,o){const r=setRes(rk);start(r?r.i.map(n=>data.by.get(n)):make(),title,Object.assign({rk,ids:1,res:r},o))}
-function runStep(i,k,again){const st=lsteps(i)[k],rk=key(i)+'-'+k,b=B();if(again&&b.res[rk]){delete b.res[rk];save()}
+function runStep(i,k,again){cnSave({l:i,k});const st=lsteps(i)[k],rk=key(i)+'-'+k,b=B();if(again&&b.res[rk]){delete b.res[rk];save()}
   start(st.qs,`${lname(i)} · ${st.t}`,{kind:'step',step:{i,k},rk,res:again?null:resOf(i,k)})}
 /* remember where a part was stopped (the question just answered counts as done) */
 function keepPlace(){if(!X.rk)return;const q=X.queue.slice();if(X.fb){const d=q.shift();if(X.fb=='bad')q.push(d)}
@@ -2326,12 +2370,14 @@ const ACT={
   tab:v=>setTab(v),rvtab:()=>{if(dueToday())practice('review');else toast(B().dr===today()?'Your review is done for today':'No questions to review today')},map:goMap,listback:listBack,
   sec:v=>{const k=+v,home=S.tab=='learn'&&S.view=='map';if(SWE)SWE();noToast();const same=home&&S.sec===k;if(home&&!same)keepPos();S.sec=k;S.tab='learn';S.view='map';markRoad(k);const p=same?null:posOf(k);S.mapY=p?p[0]:null;CEN=!p;render();if(!p&&GEO&&GEO.cur<0&&!((GEO.ride||finOpen(grp(GEO.r0)))&&$('#app .fin.rdy')))requestAnimationFrame(()=>scrollTo(0,0))},
   lesson:(v,t)=>{const i=+v;if(!lessonOpen(i))return nope(t.closest('.ln'),`${lname(i)} is locked. Pass ${lname(curOf(grp(i)))} first.`);openLesson(i)},
+  cngo:()=>{const o=cnAt();if(!o)return;hap();if(SWE)SWE();noToast();const at=i=>{keepPos();Object.assign(S,{tab:'learn',view:'map',sec:secOf(i),mapY:null});CEN=true;render()};
+    if(o.l!=null){openLesson(o.l);runStep(o.l,o.k)}else if(o.r!=null){at(o.r);ACT.review(o.r)}else if(o.f!=null){at(g0(o.f));ACT.final(o.f)}else openRide(o.d)},
   'go-cur':()=>centerMap(true),myroad:()=>{const i=nextRoad(0).i;hap();MN.open=false;menuShow();if(i<0)return streakSheet();if(S.tab=='learn'&&S.view=='map'&&S.sec===secOf(i))return centerMap(true);keepRoad(secOf(i));ACT.road(i)},
   lsn:v=>{const b=B(),l=lessons()[S.lesson],n=lname(S.lesson);v=='cards'?cards(l,n):v=='wrong'?start(l.filter(q=>b.wrong.includes(q[0])),'Mistakes',{kind:'wrong'}):start(l.filter(q=>b.star.includes(q[0])),'Starred',{kind:'starred'})},
-  review:v=>{const i=+v,b=B();keepRoad(secOf(i));const r=RVS(grp(i)).find(r=>r[0]==i),k=rvKey(i);startSet('rv'+k,()=>{const qs=lessons().slice(i,r[1]+1).flat(),w=shuf(qs.filter(q=>b.wrong.includes(q[0]))).slice(0,20),o=shuf(qs.filter(q=>!b.wrong.includes(q[0]))),t=o.filter(tricky).slice(0,6);   /* missed ones first, then up to 6 tricky ones mixed with the others */
+  review:v=>{const i=+v,b=B();keepRoad(secOf(i));cnSave({r:i});const r=RVS(grp(i)).find(r=>r[0]==i),k=rvKey(i);startSet('rv'+k,()=>{const qs=lessons().slice(i,r[1]+1).flat(),w=shuf(qs.filter(q=>b.wrong.includes(q[0]))).slice(0,20),o=shuf(qs.filter(q=>!b.wrong.includes(q[0]))),t=o.filter(tricky).slice(0,6);   /* missed ones first, then up to 6 tricky ones mixed with the others */
     return w.concat(shuf(t.concat(o.filter(q=>!t.includes(q))).slice(0,20-w.length)))},`${grp(i)?GRN[grp(i)]+'review':'Review'} ${rvName(r)}`,{kind:'check',rev:k})},
   revlock:(v,t)=>nope(t,`Pass ${grp(+v)?GRN[grp(+v)].trim():'Lessons'} ${rvName(RVS(grp(+v)).find(r=>r[0]==+v))} to open this review`),
-  final:v=>{keepRoad(secOf(g0(+v)));startSet('fin'+v,()=>finPick(+v),FINT[v]+(finBest(+v)?` · best ${finBest(+v)}/${FINN[v]}`:''),{kind:'final',rev:+v})},
+  final:v=>{keepRoad(secOf(g0(+v)));cnSave({f:+v});startSet('fin'+v,()=>finPick(+v),FINT[v]+(finBest(+v)?` · best ${finBest(+v)}/${FINN[v]}`:''),{kind:'final',rev:+v})},
   finlock:(v,t)=>{const g=+v,n=g0(g+1)-g0(g);nope(t,`Pass all ${n} ${g?GRN[g].trim().toLowerCase()+' ':''}lessons to open the final test`)},
   finnext:v=>{X=null;S.tab='learn';S.view='map';S.sec=secOf(g0(+v+1)-1);S.mapY=null;CEN=true;render();ACT.final(v)},refin:()=>{const g=X.rev;X=null;ACT.final(g)},
   pr:v=>practice(v),mklock:(v,t)=>nope(t,mkMsg()),list:v=>openList(v,'practice'),hearts:()=>openList('wrong',S.tab=='learn'?'learn':'practice'),
@@ -2350,7 +2396,7 @@ const ACT={
   stp:v=>{if(lessonOpen(S.lesson))runStep(S.lesson,+v)},stpnew:v=>runStep(S.lesson,+v,true),
   nextstep:()=>{const {i,k}=X.step;runStep(i,k+1)},redo:()=>{const {i,k}=X.step;runStep(i,k,true)},
   ride:(v,t)=>{const i=+v;if(rdOpen(i))return openRide(i);if(i<RDN.length)nope(t.closest('.ln'),`Part ${i+1} is locked. Pass Part ${rdCur()+1} first.`);else nope(t,`Pass all ${RDN.length} parts to open the whole course`)},rback:()=>{S.view='map';S.sec=secs().length;closeSes()},rquiz:v=>rideQuiz(+v),rnext:v=>{X=null;$('#ses').innerHTML='';openRide(+v)},rtime:rideTime,
-  golesson:v=>{const i=+v;S.tab='learn';S.view='lesson';S.lesson=i;S.sec=secOf(i);markRoad(S.sec);closeSes();scrollTo(0,0)},
+  golesson:v=>{const i=+v;S.tab='learn';S.view='lesson';S.lesson=i;S.sec=secOf(i);markRoad(S.sec);if(!passed(i))cnSave({l:i,k:stepN(i)});closeSes();scrollTo(0,0)},
   road:v=>{S.tab='learn';S.view='map';S.sec=secOf(+v);S.mapY=null;CEN=true;closeSes()},
   aidtog:v=>aidToggle(+v),vtap,vfull,vsnd,zoom:(v,t)=>t.currentSrc&&zoom(t.currentSrc||t.src),unzoom:()=>{const z=$('.zoom');z&&z.remove()},
   mgo:v=>mockGo(+v),mover:mockMap,mfin:mockAsk,mend:()=>mockEnd(),mprac:()=>start(X.bad,'Mistakes',{kind:'wrong'}),
