@@ -250,23 +250,27 @@ h1.pg{font-size:34px;margin:6px 0 14px;font-weight:800}
 .sh{display:flex;align-items:center;gap:10px;height:64px;width:100%;margin-top:env(safe-area-inset-top)}
 .x{width:44px;height:44px;border:0;background:none;color:var(--mute);cursor:pointer;display:grid;place-items:center;flex:none}
 .x svg{width:22px;height:22px}
-.pbar{flex:1;height:14px;border-radius:99px;background:var(--line);position:relative}
-.pbar i{position:relative;display:block;height:100%;min-width:14px;border-radius:99px;background-image:linear-gradient(90deg,#ffd54a 0%,#ffb020 40%,#ff8a1a 72%,#ff5f2a 100%);background-repeat:no-repeat;background-size:var(--gs,100%) 100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:width .75s cubic-bezier(.34,1.45,.55,1),filter .3s}
+/* the bar: i is a window as wide as the whole bar that moves to the right, u is the color behind it and stands still. Both only move (transform), so the phone never has to paint the page again while the bar grows */
+.pbar{flex:1;height:14px;border-radius:99px;background:var(--line);position:relative;overflow:hidden;will-change:transform}
+.pbar i,.pbar u{position:absolute;inset:0;display:block;border-radius:99px;transition:transform .6s cubic-bezier(.25,.9,.3,1);will-change:transform}
+.pbar i{overflow:hidden}
+.pbar u{text-decoration:none;background:linear-gradient(90deg,#ffd54a 0%,#ffb020 40%,#ff8a1a 72%,#ff5f2a 100%)}
 .pbar .ph{position:absolute;right:4px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;opacity:.85}
-.pbar i::after{content:"";position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent) no-repeat;background-size:35% 100%;background-position:-60% 0;opacity:0;pointer-events:none}
+.pbar i::after,.pbar i::before{content:"";position:absolute;top:0;bottom:0;left:calc(100% - var(--p)*1%);width:calc(var(--p)*.4%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);opacity:0;pointer-events:none}
+.pbar i::before{z-index:1;background:linear-gradient(90deg,transparent,rgba(255,235,150,.55),transparent)}
 .pbar.up i::after{animation:prun .9s .1s cubic-bezier(.3,0,.2,1)}
 .pbar.up .ph{animation:phpop .55s .55s cubic-bezier(.34,1.8,.5,1)}
-@keyframes prun{0%{opacity:1;background-position:-60% 0}85%{opacity:1}100%{opacity:0;background-position:115% 0}}
+@keyframes prun{0%{opacity:1;transform:translateX(-110%)}85%{opacity:1}100%{opacity:0;transform:translateX(270%)}}
 @keyframes phpop{0%{transform:scale(1)}45%{transform:scale(1.6)}100%{transform:scale(1)}}
 .pbar.bad{animation:pno .42s cubic-bezier(.36,.07,.19,.97)}
 .pbar.bad i{animation:pdrain .7s}
 @keyframes pno{15%{transform:translateX(-5px)}35%{transform:translateX(4px)}55%{transform:translateX(-3px)}75%{transform:translateX(2px)}100%{transform:none}}
-@keyframes pdrain{0%,100%{filter:none}25%{filter:saturate(.15) brightness(1.08)}}
-.pbar.hot i{background-image:linear-gradient(90deg,#ffb020 0%,#ff7a1a 45%,#ff4b2b 80%,#e8233a 100%)}
-.pbar.hot i::before{content:"";position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(255,235,150,.55),transparent) no-repeat;background-size:45% 100%;animation:pember 2.4s linear infinite;pointer-events:none}
-@keyframes pember{from{background-position:-70% 0}to{background-position:170% 0}}
+@keyframes pdrain{25%{opacity:.4}}
+.pbar.hot u{background:linear-gradient(90deg,#ffb020 0%,#ff7a1a 45%,#ff4b2b 80%,#e8233a 100%)}
+.pbar.hot.up i::before{animation:pember 1.6s .7s ease-in-out}
+@keyframes pember{0%{opacity:1;transform:translateX(-110%)}90%{opacity:1}100%{opacity:0;transform:translateX(270%)}}
 .pbar.done i::before{display:none}
-.pbar.done i{background-image:linear-gradient(90deg,#9be15d,#58cc02 60%,#3fae00);background-size:100% 100%}
+.pbar.done u{background:linear-gradient(90deg,#9be15d,#58cc02 60%,#3fae00)}
 .x:disabled{opacity:.3;cursor:default}
 .opt.still{animation:none!important}
 .rvtag{display:inline-block;font-size:13px;font-weight:800;color:#1899d6;background:#e5f6ff;border-radius:8px;padding:3px 9px}
@@ -463,6 +467,7 @@ img{-webkit-touch-callout:none}
 .tag{color:var(--mute);letter-spacing:.02em;text-transform:none;font-size:14px}
 .opt{transition:background .15s,border-color .15s,transform .07s;border-radius:18px;font-size:17px;line-height:1.35}
 .opt.sel .k{background:light-dark(#fff,#0f2620)}
+.opt.ok,.opt.bad{transition:transform .07s}
 .opt.ok .k,.opt.bad .k{border-color:currentColor;color:inherit}
 .opt:disabled:not(.ok):not(.bad){opacity:.62}
 .qimg{max-width:min(100%,300px);max-height:210px;width:auto;height:auto;margin:6px auto 18px;border-radius:12px;background:none;cursor:zoom-in}
@@ -602,7 +607,7 @@ html.lock{overflow:hidden}
 .tag.ansr{color:var(--okInk)}
 .mov{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-left:-4px;padding:0 14px 0 11px;border:0;border-radius:99px;background:var(--chip);color:var(--ink);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .mov svg{width:17px;height:17px;color:var(--mute)}
-.pbar.plain i{background-image:linear-gradient(90deg,#4bb8f5,#1899d6)}
+.pbar.plain u{background:linear-gradient(90deg,#4bb8f5,#1899d6)}
 .pbar.plain i::before,.pbar.plain i::after{display:none}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin:0 0 16px;padding:2px;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
 .mgrid button{min-height:44px;border:2px solid var(--line);border-radius:13px;background:none;color:var(--mute);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
@@ -708,7 +713,7 @@ a.vid{-webkit-touch-callout:default}
 .vb.on .vbig{opacity:0}
 .vbig b{font-size:15px;line-height:1.4;text-align:center;padding:12px;font-weight:800}
 .vb.err .vbig{background:rgba(0,0,0,.72)}
-.vp{position:absolute;left:0;bottom:0;height:4px;width:0;background:#ff8a00;transition:width .25s linear}
+.vp{position:absolute;left:0;bottom:0;height:4px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:#ff8a00;transition:transform .25s linear;will-change:transform}
 .vf{position:absolute;right:8px;bottom:16px;width:40px;height:40px;border:0;border-radius:12px;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;padding:0}
 .vf svg{width:22px;height:22px}
 .vb:fullscreen{max-height:none;border-radius:0;width:100vw;height:100vh;aspect-ratio:auto}
@@ -920,8 +925,6 @@ html.lock #app,html.lock .tabs,html.lock .top{visibility:hidden;transition:visib
 .qwh .tag,.qwh .rvtag{font-size:13px;line-height:1.3;white-space:nowrap}
 .qwh .rvtag{padding:0;background:none}
 @media(max-width:374px){.mkx span{display:none}}
-/* the shine on the orange bar runs twice and rests: endless, it would redraw the bar all the time while you read */
-.pbar.hot i::before{animation-iteration-count:2;animation-fill-mode:both}
 .stat.r small{font-size:14px;font-weight:800;margin-left:-1px}
 /* menu or box open: the page behind it stays still */
 html.hold{overflow:hidden}   /* classes, set by hold(). The selector "has" is not used in this file: with it every small change makes the phone look at the whole page again */
@@ -1115,7 +1118,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b140';
+const BUILD='b141';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1774,8 +1777,8 @@ const nRoads=()=>secs().length+1,curRoad=k=>k<secs().length?curOf(grp(secs()[k][
 const keepPos=()=>{if($('.map')&&S.sec!=null)POS[S.sec]=[scrollY,curRoad(S.sec),document.documentElement.clientWidth]};
 const posOf=k=>{const p=POS[k];return p&&p[1]===curRoad(k)&&p[2]===document.documentElement.clientWidth?p:null};
 const swOff=()=>S.tab!='learn'||S.view!='map'||S.sec==null||X||F||FM||MN.open||!$('.map')||$('.mkc,.zoom,#gate');
-const swKey=()=>[S.sec,document.documentElement.clientWidth,innerHeight].join();
-const swNear=(e,y,mt)=>{const t=parseFloat(e.style.top);return !(t<y-mt-150||t>y-mt+innerHeight+150)};   /* no top: the road itself and the scooter */
+const swKey=()=>[S.sec,document.documentElement.clientWidth].join();
+const swNear=(e,y,mt)=>{const t=parseFloat(e.style.top);return !(t<y-mt-150||t>y-mt+innerHeight+270)};   /* no top: the road itself and the scooter */
 function swStage(){if(!SWG||!SWG.isConnected){SWG=document.createElement('div');SWG.className='swg';SWG.setAttribute('aria-hidden','true');SWG.innerHTML='<div class="swt"></div>';document.body.appendChild(SWG)}return SWG.firstChild}
 function swClear(){SWC=null;if(SWG)SWG.remove();SWG=null;SWP={};document.body.classList.remove('swi1')}
 function swPane(c){const app=$('#app'),cs=getComputedStyle(app),l=parseFloat(cs.paddingLeft),e=document.createElement('div');e.className='swp '+c;e.innerHTML=`<div class="swb"><div class="swi" style="left:${app.getBoundingClientRect().left+l}px;width:${app.clientWidth-l-parseFloat(cs.paddingRight)}px"></div></div>`;return e}
@@ -2000,7 +2003,7 @@ const vplay=v=>{v.muted=!VSND;const p=v.play();p&&p.catch(()=>{if(!v.muted&&!v.e
 const vsnd=()=>{const v=$('#ses .vw video'),b=$('#ses .vs');if(!v||!b)return;VSND=v.muted||v.paused&&!VSND;LS.set('scVid',VSND?'1':'0');v.muted=!VSND;b.classList.toggle('on',VSND);b.setAttribute('aria-pressed',VSND);if(VSND&&(v.paused||v.ended))vplay(v)};
 function vst(v){const b=v.closest('.vb');if(!b)return;b.classList.toggle('on',!v.paused&&!v.ended);b.classList.toggle('end',v.ended);b.classList.toggle('err',!!v.error);const g=b.querySelector('.vbig'),k=v.error?'err':v.ended?'end':'play';if(g.dataset.k!==k){g.dataset.k=k;g.innerHTML=k=='err'?'<b>The video needs internet.<br>Tap to try again.</b>':k=='end'?IC.review:IC.play}}
 function vinit(){const v=$('#ses .vw video');if(!v)return;const bar=v.parentNode.querySelector('.vp');
-  v.addEventListener('webkitendfullscreen',unshift);['play','playing','pause','ended','error'].forEach(n=>v.addEventListener(n,()=>vst(v)));v.addEventListener('timeupdate',()=>{bar.style.width=(v.duration?v.currentTime/v.duration*100:0)+'%'});
+  v.addEventListener('webkitendfullscreen',unshift);['play','playing','pause','ended','error'].forEach(n=>v.addEventListener(n,()=>vst(v)));v.addEventListener('timeupdate',()=>{bar.style.transform=`scaleX(${v.duration?v.currentTime/v.duration:0})`});
   vst(v);if(!calm()&&!(X&&(X.back!=null||X.fb)))vplay(v)}
 /* after full screen an iPhone can leave the page a little shifted, so that taps land beside the buttons */
 function unshift(){[60,400].forEach(t=>setTimeout(()=>{scrollTo(scrollX,scrollY);const s=$('#ses .ses');if(s){s.style.display='none';void s.offsetHeight;s.style.display=''}},t))}
@@ -2016,13 +2019,14 @@ const opts=(q,st,off)=>`<div class="opts">${q[3].map((o,k)=>`<button class="opt 
 const qBody=(q,tag,st,off,dir,noaid)=>`<div class="sbody"><div class="wrap ${dir==null?'':'qw'} ${dir||''}"><div class="qtop">${noaid||!X.title||X.kind=='wrong'?tag:`<span class="qwh"><b>${esc(X.title)}</b>${tag}</span>`}${noaid||X.kind=='wrong'?'':upd(q)}${mkBtn(q[0])}${noaid?'':aidBtn(q[0])}${starBtn(q[0])}</div>${vbox(q)}<p class="qh">${esc(stem(q))}</p>${vid(q)}${img(q[4],'qimg','zoom')}${opts(q,st,off)}${vsrc(q)}${noaid?'':aid(q[0])}</div></div>`;
 /* in a part or a test: the place in it (1 to 10, 1 to 20). The number in the question bank is only for the lists */
 const qtag=()=>`<span class="tag">Question ${X.queue[0]+1}</span>`;
-const barHTML=(pct,cls)=>`<div class="pbar ${cls||''}" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%;--gs:${pct?1e4/pct:100}%"><span class="ph"></span></i></div>`;
-function setBar(pct,cls){const p=$('#ses .pbar'),i=p&&p.querySelector('i');if(!i)return;p.className='pbar '+cls;p.setAttribute('aria-valuenow',Math.round(pct));i.style.width=pct+'%';i.style.setProperty('--gs',(pct?1e4/pct:100)+'%')}
+const barX=pct=>Math.max(5,Math.min(100,pct));   /* never shorter than its round end */
+const barHTML=(pct,cls)=>`<div class="pbar ${cls||''}" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="--p:${barX(pct)};transform:translateX(${barX(pct)-100}%)"><u style="transform:translateX(${100-barX(pct)}%)"></u><span class="ph"></span></i></div>`;
+function setBar(pct,cls){const p=$('#ses .pbar'),i=p&&p.querySelector('i');if(!i)return;p.className='pbar '+cls;p.setAttribute('aria-valuenow',Math.round(pct));const x=barX(pct);i.style.setProperty('--p',x);i.style.transform=`translateX(${x-100}%)`;i.firstChild.style.transform=`translateX(${100-x}%)`}
 const sbar=()=>X.ok.size/X.qs.length*100;
 const barCls=()=>(X.combo>=3?'hot ':'')+(X.ok.size>=X.qs.length?'done ':'');
 const counter=()=>{const n=X.qs.length,a=Object.keys(X.first).length;return X.first[X.queue[0]]==null?`${Math.min(a+1,n)}/${n}`:`${X.queue.length} left`};
 
-function start(qs,title,o){o=o||{};if(!qs.length){toast('No questions here yet');return}load3d();warm();noToast();
+function start(qs,title,o){o=o||{};if(!qs.length){toast('No questions here yet');return}swClear();load3d();warm();noToast();
   X={qs,title,kind:o.kind||'',queue:qs.map((_,i)=>i),first:{},ok:new Set(),sel:null,fb:null,combo:0,hist:[],back:null,step:o.step,rk:o.rk,d0:today(),rev:o.rev,more:o.more,ids:o.ids};
   const r=o.res;if(r){Object.assign(X,{queue:r.q.slice(),first:Object.assign({},r.f),ok:new Set(r.k),combo:r.c||0,wk:r.w||0,hist:r.h.map(h=>({qi:h[0],sel:h[1]})),cheered:1,motd:1});if(!X.queue.length)return finish()}
   showQ(true)}
