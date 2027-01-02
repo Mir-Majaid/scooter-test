@@ -1066,12 +1066,12 @@ body.swi1 .top,body.swi1 .tabs,body.swi1 .mhead::before{background:light-dark(#f
 .rtab button.on{font-weight:900;color:light-dark(#3d7600,#aef56a);background:light-dark(#fff,#2c5248);box-shadow:0 1px 5px rgba(0,40,60,.16)}
 .rtab i{position:absolute;top:-2px;right:1px;border-radius:50%}.rtab .rn{top:2px;right:4px;width:8px;height:8px;background:#ff5a5a}
 .rtab .rk{display:grid;place-items:center;width:13px;height:13px;background:light-dark(#58b81a,#4f9a2a);color:#fff}.rtab .rk svg{width:9px;height:9px}
-/* how far you are on this road: a green strip with a big number, a bar, and the part of the exam as a yellow label */
-.rinf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;margin:7px 0 3px;padding:7px 9px 9px 12px;border-radius:14px;white-space:nowrap;background:light-dark(#e4f7d3,#1e4b2e);box-shadow:inset 0 0 0 1.5px light-dark(#b5e38c,#3b7a46)}
-.rinf b{font-size:16px;line-height:26px;font-weight:800;color:var(--ink)}.rinf em{font-style:normal;font-size:21px;font-weight:900;color:light-dark(#3a7d00,#9cf04f)}
-.rinf span{padding:0 10px;border-radius:9px;font-size:14px;line-height:25px;font-weight:800;color:#4a3500;background:#ffd43b}
-.rinf i{flex:0 0 100%;height:7px;border-radius:4px;overflow:hidden;background:light-dark(#fff,#12301f)}.rinf u{display:block;height:100%;border-radius:4px;background:light-dark(#58b81a,#7ed53c)}
-@media(max-width:349px){.rinf{padding-left:10px}.rinf b{font-size:14.5px}.rinf em{font-size:19px}.rinf span{font-size:13px;padding:0 8px}.mhead{padding-left:8px;padding-right:8px}.rtab button{font-size:15px;padding:0 2px}}
+/* how far you are on this road: one thin green line of text, filled with a stronger green as far as you are, and the part of the exam as a yellow label */
+.rinf{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;height:26px;margin:5px 0 1px;padding:0 4px 0 11px;border-radius:9px;overflow:hidden;white-space:nowrap;background:light-dark(#e6f7d6,#1d442b)}
+.rinf b,.rinf span{position:relative}.rinf b{font-size:14px;line-height:26px;font-weight:800;color:var(--ink)}.rinf em{font-style:normal;font-size:16px;font-weight:900;color:light-dark(#2f6a00,#b4f776)}
+.rinf span{padding:0 8px;border-radius:6px;font-size:12.5px;line-height:18px;font-weight:800;color:#4a3500;background:#ffd43b}
+.rinf i{position:absolute;inset:0}.rinf u{display:block;height:100%;background:light-dark(#b5e687,#37753a)}
+@media(max-width:349px){.mhead{padding-left:8px;padding-right:8px}.rtab button{font-size:15px;padding:0 2px}}
 .rdl .nl{line-height:19px}@media(max-width:349px){.rdl .nl{font-size:14px;line-height:17px}}
 .rdp .lbar{margin-bottom:6px}.rdh{margin:0 0 14px}.rdh small{font-size:14px;font-weight:800;color:var(--ci)}.rdh h1{margin:1px 0 0;font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.01em}.rdh p{margin:8px 0 0;font-size:17px;font-weight:700;line-height:1.4}
 .rdd{--rr:#5a6472;--rg:light-dark(#e6f5d8,#1f4a2c);--rt:light-dark(#2d5a12,#d6f5b8);--rh:#48515d;overflow:hidden;border-radius:22px;background:var(--rg)}.rdd svg{display:block;width:100%;height:auto;font-family:inherit}
@@ -1126,7 +1126,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 to 5 count as passed, so the first review is open */
-const BUILD='b143';
+const BUILD='b144';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1703,7 +1703,7 @@ function roadBar(){const L=lessons(),R=secs(),K=R.length,T=R.map((r,k)=>{const h
     return {k,t:['Rules','Hazard','Situation'][h],p,n,w:'passed',e:`${[MOCK.n-MOCK.haz-MOCK.sit,MOCK.haz,MOCK.sit][h]} questions in exam`,nw:h&&!p&&!LS.get(h==1?'scHz':'scSt')}});
   T.push({k:K,t:'Riding',p:rdN(),n:RDN.length,w:'done',e:'After the exam',nw:!rdN()&&!LS.get('scRd')});
   const c=T[S.sec]||T[0];
-  return `<div class="mhead"><div class="rbar"><div class="seg rtab">${T.map(x=>`<button class="${x===c?'on':''}" data-act="sec" data-v="${x.k}" aria-pressed="${x===c}" aria-label="${x.t}, ${x.p} of ${x.n} ${x.w}, ${x.e}${x.nw&&x!==c?', new':''}"><span>${x.t}</span>${x.p==x.n?`<i class="rk">${IC.check}</i>`:x.nw&&x!==c?'<i class="rn"></i>':''}</button>`).join('')}</div><p class="rinf"><b>${c.p==c.n?`<em>All ${c.n}</em> ${c.w}`:`<em>${c.p}</em> of ${c.n} ${c.w}`}</b><span>${c.e}</span><i><u style="width:${c.p?Math.max(4,c.p/c.n*100):0}%"></u></i></p></div></div>`}
+  return `<div class="mhead"><div class="rbar"><div class="seg rtab">${T.map(x=>`<button class="${x===c?'on':''}" data-act="sec" data-v="${x.k}" aria-pressed="${x===c}" aria-label="${x.t}, ${x.p} of ${x.n} ${x.w}, ${x.e}${x.nw&&x!==c?', new':''}"><span>${x.t}</span>${x.p==x.n?`<i class="rk">${IC.check}</i>`:x.nw&&x!==c?'<i class="rn"></i>':''}</button>`).join('')}</div><p class="rinf"><i><u style="width:${c.p?Math.max(3,c.p/c.n*100):0}%"></u></i><b>${c.p==c.n?`<em>All ${c.n}</em> ${c.w}`:`<em>${c.p}</em> of ${c.n} ${c.w}`}</b><span>${c.e}</span></p></div></div>`}
 
 function mapView(){
   const L=lessons(),b=B(),R=secs();if(S.sec===R.length)return rideMap();if(S.sec==null||S.sec>R.length)S.sec=homeSec();
@@ -1761,7 +1761,7 @@ function centerMap(smooth){
 /* the round arrow shows only while your lesson is out of sight */
 let CIO=null;
 function watchCur(){swSoon(700);if($('.map'))$('.map').addEventListener('touchmove',swHold,{passive:false});if(CIO){CIO.disconnect();CIO=null}const f=$('.fabs'),el=$('#app .ex2.wt')||$('#app .ln.on .lb');if(!f||!el||!window.IntersectionObserver)return;
-  CIO=new IntersectionObserver(es=>{const e=es[es.length-1];f.classList.toggle('on',!e.isIntersecting);if(!e.isIntersecting)f.classList.toggle('up',e.boundingClientRect.top<innerHeight/2)},{rootMargin:'-170px 0px -90px 0px'});CIO.observe(el)}
+  CIO=new IntersectionObserver(es=>{const e=es[es.length-1];f.classList.toggle('on',!e.isIntersecting);if(!e.isIntersecting)f.classList.toggle('up',e.boundingClientRect.top<innerHeight/2)},{rootMargin:'-140px 0px -90px 0px'});CIO.observe(el)}
 const scAt=(G,W)=>[G.at[0]*W/100+G.off[0],G.at[1]+G.off[1]],scTf=E=>`translate(${E[0]}px,${E[1]}px) translate(-50%,-50%) rotate(180deg) scale(.86)`;
 /* the scooter rides from the last passed lesson, or the last review, to the place where he goes now (a lesson, a review or the final test) and then stands next to it */
 function drive(ride){
