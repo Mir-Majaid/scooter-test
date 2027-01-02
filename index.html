@@ -89,8 +89,12 @@ svg.pr{position:absolute;inset:-5px;width:82px;height:82px;transform:rotate(-90d
 .nl{font-size:16px;font-weight:900;color:var(--ink);line-height:1.2}
 .nl small{display:block;font-size:11.5px;font-weight:700;opacity:.7;letter-spacing:.04em;text-transform:uppercase}
 .nl i{font-style:normal;font-size:13px;font-weight:800;color:var(--okInk)}
-.sb{position:absolute;z-index:3;top:-44px;background:#fff;color:#58cc02;font-weight:900;font-size:14px;padding:6px 14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.15);white-space:nowrap;animation:bob 1.6s ease-in-out infinite;z-index:2}
-.sb::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+/* Start stands beside the circle, because the scooter stops on the road behind it */
+.sb{position:absolute;z-index:3;top:21px;background:#fff;color:#58cc02;font-weight:900;font-size:14px;line-height:18px;padding:6px 13px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.15);white-space:nowrap;animation:bob 1.6s ease-in-out infinite}
+.ln.lr .sb{left:calc(50% + 56px)}.ln.ll .sb{right:calc(50% + 56px)}
+.sb::after{content:"";position:absolute;top:50%;width:11px;height:11px;margin-top:-5.5px;background:#fff;transform:rotate(45deg)}
+.ln.lr .sb::after{left:-4px}.ln.ll .sb::after{right:-4px}
+.ln.on.rdl .sb{top:0}.ln.on.rdl .nl{top:58px}   /* riding: the name stands under it */
 @keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.05)}}
 .deco{position:absolute;width:54px;height:58px;margin:-29px 0 0 -27px;z-index:0;pointer-events:none}
 .deco svg{width:100%;height:100%;display:block}
@@ -902,12 +906,15 @@ p.bst+p{margin-top:10px}
 .ex2.fin b{top:84px;font-size:15px;line-height:19px;text-align:center}
 .ex2.fin b small{display:block;font-size:12.5px;line-height:16px;font-weight:700;color:light-dark(#6d7875,#a9c2b9)}
 .ex2.fin .rb{right:-3px;bottom:-3px}
-.ex2 .gob{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);z-index:3;padding:5px 11px 6px;border-radius:11px;background:#fff;color:#a86500;font-size:14px;font-weight:900;line-height:17px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.16)}
+.ex2 .gob{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(calc(-50% + var(--gx,0px)));z-index:3;padding:5px 11px 6px;border-radius:11px;background:#fff;color:#a86500;font-size:14px;font-weight:900;line-height:17px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.16)}
 .ex2.wt .gob{animation:gbob 1.6s ease-in-out infinite}
-@keyframes gbob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+@keyframes gbob{0%,100%{transform:translate(calc(-50% + var(--gx,0px)),0)}50%{transform:translate(calc(-50% + var(--gx,0px)),-5px)}}
+.ex2.fin .gob{left:auto;bottom:auto;top:24px;transform:none}.ex2.fin.gor .gob{left:calc(100% + 13px)}.ex2.fin.gol .gob{right:calc(100% + 13px)}
+.ex2.fin.wt .gob{animation-name:fbob}@keyframes fbob{50%{transform:translateY(-5px)}}
 /* the scooter waits at the review: the next lesson is open, but quiet */
 .ln.hu .lb,.ln.hu .lb::before,.ln.hu .lb::after,.ln.hu .in::after{animation:none}.ln.hu .lb{box-shadow:0 6px 0 rgba(0,0,0,.08),0 10px 24px rgba(0,60,40,.18)}
-.ex2 .gob:after{content:'';position:absolute;left:50%;top:100%;margin:-1px 0 0 -6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
+.ex2 .gob:after{content:'';position:absolute;left:calc(50% - var(--gx,0px));top:100%;margin:-1px 0 0 -6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
+.ex2.fin .gob:after{left:auto;top:50%;margin:-6px 0 0;border:6px solid transparent}.ex2.fin.gor .gob:after{right:100%;border-right-color:#fff;border-left:0}.ex2.fin.gol .gob:after{left:100%;border-left-color:#fff;border-right:0}
 /* locked lessons in dark mode: darker than the lesson to do now, and not brighter than the finished ones */
 .ln.lk .in{background:linear-gradient(160deg,light-dark(#eef0f2,#28493f),light-dark(#cfd5da,#203d34))!important}
 .ln.lk .num{color:light-dark(#8b949c,#6f8a81)!important}
@@ -1126,7 +1133,7 @@ const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 to 5 count as passed, so the first review is open */
-const BUILD='b145';
+const BUILD='b146';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1700,7 +1707,7 @@ function roadSegs(pts,MW){
       rsegs.push(cut([[x0,y0],[x0,y0+d],[x1,y1-d],[x1,y1]]).flatMap(cut));continue}
     rsegs.push([L3([x0,y0],P1),CR(P1,[x0,m],P2),L3(P2,P3),CR(P3,[x1,m],P4),L3(P4,[x1,y1])])}
   return rsegs}
-const roadD=(pts,rsegs)=>`M${pts[0][0]} ${pts[0][1]}`+rsegs.flat().map(([a,c1,c2,b])=>` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${b[0]} ${b[1]}`).join('');
+const roadD=(pts,rsegs)=>`M${pts[0][0]} -60 L${pts[0][0]} ${pts[0][1]}`+rsegs.flat().map(([a,c1,c2,b])=>` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${b[0]} ${b[1]}`).join('');
 const roadSvg=(road,H)=>`<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${road}" fill="none" style="stroke:light-dark(#d4f5b8,#1f4a2c)" stroke-width="62" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#5a6472" stroke-width="40" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${road}" fill="none" stroke="#ffd43b" stroke-width="3.5" stroke-dasharray="16 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
 /* the bar above the road: four names, and one line under them about the chosen road: how many are done, and how many questions of it are in the exam.
    A green tick on a name = that road is done, a red dot = new. The riding test comes after the written exam and is not counted in the lessons */
@@ -1713,29 +1720,29 @@ function roadBar(){const L=lessons(),R=secs(),K=R.length,T=R.map((r,k)=>{const h
 function mapView(){
   const L=lessons(),b=B(),R=secs();if(S.sec==null||S.sec>R.length)S.sec=lastRoad();if(S.sec===R.length)return rideMap();
   const [r0,r1]=R[S.sec],G=grp(r0),hz=G>0,n=r1-r0,cur=curOf(G),curIn=cur>=r0&&cur<r1;
-  const MW=Math.min(940,document.documentElement.clientWidth)||400,step=MW<600?232:190,/* a phone is narrow, so the lessons stand further apart from top to bottom */top0=22+(curIn&&cur===r0?44:0),RX=MW<600?64:88,RV=RVS(G).filter(v=>v[0]>=r0&&v[1]<r1),nv=i=>RV.filter(v=>v[1]<i).length,/* review stops above lesson i */last=RV.some(v=>v[1]==r1-1)?RX:0,END=step*.8+last,/* from the last lesson to the end of the road: the final test */
+  const MW=Math.min(940,document.documentElement.clientWidth)||400,step=MW<600?232:190,/* a phone is narrow, so the lessons stand further apart from top to bottom */top0=22+(curIn&&cur===r0?56:0),RX=MW<600?64:88,RV=RVS(G).filter(v=>v[0]>=r0&&v[1]<r1),nv=i=>RV.filter(v=>v[1]<i).length,/* review stops above lesson i */last=RV.some(v=>v[1]==r1-1)?RX+(MW<600?44:0):0,/* a review on the short piece before the final test: room for the scooter on both sides of it */END=step*.8+last,/* from the last lesson to the end of the road: the final test */
     H=top0+(n-1)*step+nv(r1-1)*RX+END+150,CX=50,
-    /* the lessons stand left, right, left, right, all equally far from the middle, so both sides of the screen are used alike and the scooter has room beside every lesson */
+    /* the lessons stand left, right, left, right, all equally far from the middle, so both sides of the screen are used alike */
     AP=Math.max(60,Math.min(190,MW*.205)),AMP=AP/MW*100,side=i=>(i-r0)%2?1:-1,xs=i=>CX+AMP*side(i),px=v=>CX+v/MW*100,ys=i=>top0+(i-r0)*step+nv(i)*RX;   /* RX: a longer road where a review stop stands */
   /* road like the Chinese app: straight down, a rounded corner, across, a rounded corner, straight down (x in %, y in px) */
   const pts=[];for(let i=r0;i<r1;i++)pts.push([xs(i),ys(i)+36]);pts.push([CX,ys(r1-1)+36+END]);
   const rsegs=roadSegs(pts,MW);
   const WT=waitAt(G),wv=WT&&WT.rv,END1=ys(r1-1)+36+END,rvPt=v=>{const i=v[1];return [(xs(i)+(i+1<r1?xs(i+1):CX))/2,ys(i)+36+(i+1<r1?ys(i+1)-ys(i):END)/2]},from=v=>RV.some(r=>r[1]===v)?2:0;   /* from: he starts at the review that is done, half way */
   GEO={rsegs,cur:curIn?cur:-1,r0,r1};
-  /* at: the place he goes to · off: where he stands beside it, in px · seg: the piece of road he rides · cut: 1 its first half, 2 its second half, 0 all of it · still: no ride */
-  if(wv){const q=rvPt(wv),d=xs(wv[1])-q[0],far=Math.abs(d)/100*MW>100;Object.assign(GEO,{wait:1,at:q,off:[Math.sign(d)*62,far?20:-2],far,seg:wv[1]-r0,cut:1})}
-  else if(WT)Object.assign(GEO,{wait:WT.ok?0:1,still:WT.ok,at:[CX,END1],off:[xs(r1-1)<CX?-68:68,8],seg:n-1,cut:from(r1-1)});
-  else if(curIn)Object.assign(GEO,{at:[xs(cur),ys(cur)+36],off:[xs(cur)<=CX?-64:64,14],seg:cur-r0-1,cut:from(cur-1)});
+  /* at: the place he goes to · rad, box: how big it is, so he stops behind it · seg: the piece of road he rides, -1: he comes from the top edge · cut: 1 its first half, 2 its second half, 0 all of it · still: no ride */
+  if(wv)Object.assign(GEO,{wait:1,at:rvPt(wv),box:34,seg:wv[1]-r0,cut:1});
+  else if(WT)Object.assign(GEO,{wait:WT.ok?0:1,still:WT.ok,at:[CX,END1],rad:45,seg:n-1,cut:from(r1-1)});
+  else if(curIn)Object.assign(GEO,{at:[xs(cur),ys(cur)+36],rad:48,seg:cur-r0-1,cut:from(cur-1)});
   const road=roadD(pts,rsegs);
   const J=S.just;
   const nodes=L.slice(r0,r1).map((l,k)=>{const i=r0+k,[a,c]=LCOL[i%LCOL.length],dn=passed(i),op=lessonOpen(i),on=i==cur,fr=on?stepFrac(i):0,hu=on&&wv,C=2*Math.PI*49,unl=on&&J!=null&&J===i-1&&i>g0(G);
     return `<div class="ln ${dn?'done':on?'on':'later'} ${op?'':'lk'} ${xs(i)<=CX?'lr':'ll'} ${J===i?'just':''} ${unl?'unl':''} ${hu?'hu':''}" style="left:${xs(i)}%;top:${ys(i)}px;--c:${c}">${on&&!(hu&&!fr)?`<span class="sb">${fr?'Continue':'Start'}</span>`:''}<button class="lb" data-act="lesson" data-v="${i}" aria-label="${lname(i)}, ${dn?'passed':op?'open':'locked'}">${fr?`<svg class="pr" viewBox="0 0 106 106"><circle cx="53" cy="53" r="49" fill="none" stroke="rgba(120,130,130,.25)" stroke-width="6"/><circle cx="53" cy="53" r="49" fill="none" stroke="#ffc800" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*fr} ${C}"/></svg>`:''}<span class="in" style="background:linear-gradient(160deg,${a},${c})"><b class="num">${lnum(i)}</b></span>${op?'':`<span class="lkb">${IC.lock}</span>`}${unl?`<span class="lkb gone">${IC.lock}</span>`:''}${dn?`<span class="dnb">${IC.check}</span>`:''}${on&&!hu?'<span class="spk a">'+SPK+'</span><span class="spk b">'+SPK+'</span><span class="spk c">'+SPK+'</span>':''}</button></div>`}).join('');   /* the question numbers and the test score stand on the page of the lesson */
   /* the review stops, and the final test at the end of the road */
-  const stop=(c,act,v,st,lab,x,y,nx,go,ic,sub)=>`<button class="ex2 ${c} ${st}" data-act="${act}" data-v="${v}" aria-label="${lab}, ${st=='dn'?'done':st=='rdy'?'open':'locked'}" style="left:${x}%;top:${y}px;--nx:${nx}px">${go?`<i class="gob">${go}</i>`:''}<span>${ic}<i class="rb">${st=='dn'?IC.check:st=='rdy'?'':IC.lock}</i></span><b>${lab}${sub?`<small>${sub}</small>`:''}</b></button>`;
+  const stop=(c,act,v,st,lab,x,y,nx,go,ic,sub,gx)=>`<button class="ex2 ${c} ${st}" data-act="${act}" data-v="${v}" aria-label="${lab}, ${st=='dn'?'done':st=='rdy'?'open':'locked'}" style="left:${x}%;top:${y}px;--nx:${nx}px;--gx:${gx||0}px">${go?`<i class="gob">${go}</i>`:''}<span>${ic}<i class="rb">${st=='dn'?IC.check:st=='rdy'?'':IC.lock}</i></span><b>${lab}${sub?`<small>${sub}</small>`:''}</b></button>`;
   const chests=RV.map(v=>{const i=v[1],ro=rvOpen(v),dn=ro&&rvDone(v),sv=ro&&setRes('rv'+rvKey(v[0])),x0=xs(i),x1=i+1<r1?xs(i+1):CX,sd=Math.sign(x1-x0),gap=Math.abs(x1-x0)/100*MW/2;   /* it stands on the road, half way to the next lesson; its name moves to the side where the road does not go down */
-    return stop(v===wv||wv&&v[0]===wv[0]?'wt':'',ro?'review':'revlock',v[0],ro?dn?'dn':'rdy':'lkx','Review '+rvName(v),...rvPt(v),-sd*Math.max(0,86-gap),ro&&(!dn||sv)?sv?'Continue':'Start':'',IC.trophy)});
+    return stop(v===wv||wv&&v[0]===wv[0]?'wt':'',ro?'review':'revlock',v[0],ro?dn?'dn':'rdy':'lkx','Review '+rvName(v),...rvPt(v),-sd*Math.max(0,86-gap),ro&&(!dn||sv)?sv?'Continue':'Start':'',IC.trophy,'',sd*Math.min(sv?34:28,Math.max(0,86-gap)))});   /* the word Start moves away from the road that comes in, because the scooter stops there */
   {const o=finOpen(G)||PREV,dn=finDone(G),sv=o&&finSaved(G),N=FINN[G];   /* in the Claude test version it is open from the start, to try it */
-    chests.push(stop('fin'+(WT&&WT.fin&&!WT.ok?' wt':''),o||dn?'final':'finlock',G,dn?'dn':o?'rdy':'lkx','Final test',CX,END1,0,(o||dn)&&(!dn||sv)?sv?'Continue':'Start':'',IC.crown,`${N} questions`))}
+    chests.push(stop('fin '+(xs(r1-1)<CX?'gor':'gol')+(WT&&WT.fin&&!WT.ok?' wt':''),o||dn?'final':'finlock',G,dn?'dn':o?'rdy':'lkx','Final test',CX,END1,0,(o||dn)&&(!dn||sv)?sv?'Continue':'Start':'',IC.crown,`${N} questions`))}
   /* one small picture on the empty side across from every lesson */
   const decos=[];for(let i=r0;i<r1;i++){
     decos.push(`<span class="deco" style="left:${px(-side(i)*Math.min(210,MW*.31))}%;top:${ys(i)+36}px">${DECO[(i-r0)%DECO.length]}</span>`)}
@@ -1767,32 +1774,31 @@ function centerMap(smooth){
 let CIO=null;
 function watchCur(){swSoon(700);if($('.map'))$('.map').addEventListener('touchmove',swHold,{passive:false});if(CIO){CIO.disconnect();CIO=null}const f=$('.fabs'),el=$('#app .ex2.wt')||$('#app .ln.on .lb');if(!f||!el||!window.IntersectionObserver)return;
   CIO=new IntersectionObserver(es=>{const e=es[es.length-1];f.classList.toggle('on',!e.isIntersecting);if(!e.isIntersecting)f.classList.toggle('up',e.boundingClientRect.top<innerHeight/2)},{rootMargin:'-140px 0px -90px 0px'});CIO.observe(el)}
-const scAt=(G,W)=>[G.at[0]*W/100+G.off[0],G.at[1]+G.off[1]],scTf=E=>`translate(${E[0]}px,${E[1]}px) translate(-50%,-50%) rotate(180deg) scale(.86)`;
-/* the scooter rides from the last passed lesson, or the last review, to the place where he goes now (a lesson, a review or the final test) and then stands next to it */
-function drive(ride){
-  const m=$('.map');if(!m||!GEO)return;m.querySelectorAll('.scoot').forEach(e=>e.remove());const {rsegs,at:N,seg:sg,cut,far,still}=GEO;if(!N)return;
-  const W=m.clientWidth,E=scAt(GEO,W),sc=document.createElement('div');sc.className='scoot';sc.innerHTML=SCOOT;m.appendChild(sc);
-  const stand=()=>{sc.style.transform=scTf(E)};
-  if(!ride||calm()||still||sg<0)return stand();
-  let PL=[];const add=q=>{const l=PL[PL.length-1];if(!l||Math.hypot(q[0]-l[0],q[1]-l[1])>.05)PL.push(q)};   /* no double points: a step of length 0 has no direction and the scooter would flip for one frame */
+/* the scooter stays on the road. He comes from the last passed lesson, or from the last review, and stops behind the place where he goes now (a lesson, a review or the final test), in line with the road.
+   scPath works out the way: pt the place after d px, ang the direction there (0 = up), D where he stops: as near as he can be without touching the circle. Behind the first lesson of a road he stands on the piece that comes from the top edge */
+function scPath(G,W){
+  let PL=[];const N=[G.at[0]*W/100,G.at[1]],add=q=>{const l=PL[PL.length-1];if(!l||Math.hypot(q[0]-l[0],q[1]-l[1])>.05)PL.push(q)};   /* no double points: a step of length 0 has no direction */
   const cub=(A,C1,C2,Bp)=>{for(let j=0;j<=24;j++){const u=j/24,a=1-u;add([0,1].map(d=>a*a*a*A[d]+3*a*a*u*C1[d]+3*a*u*u*C2[d]+u*u*u*Bp[d]))}};
-  rsegs[sg].forEach(s=>cub(...s.map(([x,y])=>[x*W/100,y])));
+  if(G.seg<0){add([N[0],-60]);add(N)}else G.rsegs[G.seg].forEach(s=>cub(...s.map(([x,y])=>[x*W/100,y])));
   /* a review stands exactly half way between two lessons: he rides only the half before it or the half after it */
-  if(cut){const H=(PL[0][1]+PL[PL.length-1][1])/2,M=(PL[0][0]+PL[PL.length-1][0])/2,X=Math.sign(M-PL[0][0]),j=PL.findIndex(p=>p[1]>=H-.5&&(p[0]-M)*X>=0);PL=cut==1?PL.slice(0,j+1):PL.slice(j)}
-  /* on the road into the lesson (he goes under the circle) and out at the side in one soft bend: he rides down all the time and stops facing down */
-  const ut=N[1]-(cut==1?54:36);while(PL.length>9&&(far?Math.abs(PL[PL.length-1][0]-N[0]*W/100)<108:PL[PL.length-1][1]>ut))PL.pop();
-  const c=PL[PL.length-1],b=PL[PL.length-2],l=Math.hypot(c[0]-b[0],c[1]-b[1])||1;cub(c,[c[0]+(c[0]-b[0])/l*18,c[1]+(c[1]-b[1])/l*18],[E[0],E[1]-20],E);
+  if(G.cut){const H=(PL[0][1]+PL[PL.length-1][1])/2,M=(PL[0][0]+PL[PL.length-1][0])/2,X=Math.sign(M-PL[0][0]),j=PL.findIndex(p=>p[1]>=H-.5&&(p[0]-M)*X>=0);PL=G.cut==1?PL.slice(0,j+1):PL.slice(j)}
   const CL=[0];for(let j=1;j<PL.length;j++)CL.push(CL[j-1]+Math.hypot(PL[j][0]-PL[j-1][0],PL[j][1]-PL[j-1][1]));const TL=CL[CL.length-1];
-  const at=u=>{const d=u*TL;let j=1;while(j<CL.length-1&&CL[j]<d)j++;return j};
-  const pt=u=>{const j=at(u),d=u*TL,f=(d-CL[j-1])/((CL[j]-CL[j-1])||1);return [0,1].map(k=>PL[j-1][k]+(PL[j][k]-PL[j-1][k])*f)};
-  const tan=u=>{const e=7/TL,a=pt(Math.max(0,u-e)),b=pt(Math.min(1,u+e));return [b[0]-a[0],b[1]-a[1]]};   /* looks a little ahead and back, so he turns softly */
-  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,T=Math.min(5600,2400+TL*6);gdRun(T,!GDW);GDW=0;
+  const pt=d=>{let j=1;while(j<CL.length-1&&CL[j]<d)j++;const f=(d-CL[j-1])/((CL[j]-CL[j-1])||1);return [0,1].map(k=>PL[j-1][k]+(PL[j][k]-PL[j-1][k])*f)};
+  const ang=d=>{const a=pt(Math.max(0,d-13)),b=pt(Math.min(TL,d+13));return Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+90};   /* from the back wheel to the front wheel, so he turns softly */
+  const hit=d=>{const [x,y]=pt(d),a=ang(d)*Math.PI/180,c=Math.cos(a),z=Math.sin(a);return [[0,-29],[-12,-25],[12,-25],[-18,-8],[18,-8],[-14,20],[14,20]].some(([p,q])=>{const u=x+p*c-q*z-N[0],v=y+p*z+q*c-N[1];return G.box?Math.abs(u)<G.box&&Math.abs(v)<G.box:Math.hypot(u,v)<G.rad})};
+  let D=TL;while(D>20&&hit(D))D-=1;
+  return {W,pt,ang,D}}
+const scWay=(G,W)=>G.way&&G.way.W===W?G.way:G.way=scPath(G,W),scAt=(G,W)=>{const P=scWay(G,W);return [...P.pt(P.D),P.ang(P.D)]},scTf=E=>`translate(${E[0]}px,${E[1]}px) translate(-50%,-50%) rotate(${E[2]}deg) scale(.86)`;
+function drive(ride){
+  const m=$('.map');if(!m||!GEO)return;m.querySelectorAll('.scoot').forEach(e=>e.remove());if(!GEO.at)return;
+  const W=m.clientWidth,{pt,ang,D}=scWay(GEO,W),E=scAt(GEO,W),sc=document.createElement('div');sc.className='scoot';sc.innerHTML=SCOOT;m.appendChild(sc);
+  const stand=()=>{sc.style.transform=scTf(E)};
+  if(!ride||calm()||GEO.still||GEO.seg<0)return stand();
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,T=Math.min(5600,2400+D*6);gdRun(T,!GDW);GDW=0;
   /* the whole ride is worked out first and then played by the graphics chip: it stays smooth when the phone is busy with something else */
-  const place=(x,y,a,z)=>`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) translate(-50%,-50%) rotate(${a.toFixed(2)}deg) scale(${z.toFixed(4)})`,n=Math.ceil(T/33),K=[];let la=180;
-  for(let i=0;i<n;i++){const u=ease(i/n),[x,y]=pt(u),[dx,dy]=tan(Math.min(.999,Math.max(.001,u))),k=Math.min(1,Math.max(0,1-(1-u)*TL/34));
-    let an=Math.atan2(dy,dx)*180/Math.PI+90;an+=(180-an)*k*k*(3-2*k);   /* the last 34 px: he straightens to exactly down, so nothing snaps when he stops */
-    while(an-la>180)an-=360;while(an-la<-180)an+=360;la=an;K.push({transform:place(x,y,an,1-.14*Math.max(0,(u-.7)/.3)),offset:i/n})}
-  K.push({transform:place(E[0],E[1],180+360*Math.round((la-180)/360),.86),offset:1});stand();sc.animate&&sc.animate(K,{duration:T})}
+  const place=(x,y,a,z)=>`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) translate(-50%,-50%) rotate(${a.toFixed(2)}deg) scale(${z.toFixed(4)})`,n=Math.ceil(T/33),K=[];let la=ang(0);
+  for(let i=0;i<=n;i++){const u=ease(i/n),[x,y]=pt(u*D);let an=ang(u*D);while(an-la>180)an-=360;while(an-la<-180)an+=360;la=an;K.push({transform:place(x,y,an,1-.14*Math.max(0,(u-.7)/.3)),offset:i/n})}
+  stand();sc.animate&&sc.animate(K,{duration:T})}
 
 /* ---------- a finger to the left or right on the home page: the next road or the one before ----------
    Two pictures of the size of the screen slide side by side: this road and the next one, with only what is in sight. The roads on both sides are made ready while nothing moves (swPrep), so the finger waits for nothing.
@@ -1870,11 +1876,11 @@ const rdDone=i=>!!(B().rd||{})[i],rdN=()=>RDN.filter((_,i)=>rdDone(i)).length,rd
 const rdOpen=i=>{if(i<RDN.length&&rdDone(i))return true;for(let j=0;j<Math.min(i,RDN.length);j++)if(!rdDone(j))return false;return true};
 const rdWhy=no=>{const s=data.ride&&data.ride.stops[(no-RQ0)/10|0];return s?s.q[(no-RQ0)%10][3]:''};
 function rideMap(){
-  const MW=Math.min(940,document.documentElement.clientWidth)||400,step=MW<600?232:190,n=RDN.length,cur=rdCur(),top0=22+(cur==0?44:0),END=step*.8,CX=50,AMP=Math.max(60,Math.min(190,MW*.205))/MW*100,
+  const MW=Math.min(940,document.documentElement.clientWidth)||400,step=MW<600?232:190,n=RDN.length,cur=rdCur(),top0=22+(cur==0?56:0),END=step*.8,CX=50,AMP=Math.max(60,Math.min(190,MW*.205))/MW*100,
     side=i=>i%2?1:-1,xs=i=>CX+AMP*side(i),px=v=>CX+v/MW*100,ys=i=>top0+i*step,H=ys(n-1)+END+150;
   const pts=RDN.map((_,i)=>[xs(i),ys(i)+36]);pts.push([CX,ys(n-1)+36+END]);const rsegs=roadSegs(pts,MW);
   const J=S.just,wo=rdOpen(n);
-  GEO={rsegs,ride:1,cur,r0:0,r1:n,at:cur<0?null:[xs(cur),ys(cur)+36],off:[cur>=0&&xs(cur)<=CX?-64:64,14],seg:cur-1,cut:0};
+  GEO={rsegs,ride:1,cur,r0:0,r1:n,at:cur<0?null:[xs(cur),ys(cur)+36],rad:48,seg:cur-1,cut:0};
   return `${roadBar()}<div class="map" style="height:${H}px;width:${MW}px;margin:0 calc((100% - ${MW}px)/2)">${roadSvg(roadD(pts,rsegs),H)}`
     +RDN.map((m,i)=>`<span class="deco" style="left:${px(-side(i)*Math.min(210,MW*.31))}%;top:${ys(i)+36}px">${DECO[i%DECO.length]}</span>`).join('')
     +RDN.map((m,i)=>{const [a,c]=LCOL[i%LCOL.length],dn=rdDone(i),on=i==cur,op=rdOpen(i),unl=on&&i>0&&J==='r'+(i-1);return `<div class="ln rdl ${dn?'done':on?'on':'later'} ${op?'':'lk'} ${J==='r'+i?'just':''} ${unl?'unl':''} ${xs(i)<=CX?'lr':'ll'}" style="left:${xs(i)}%;top:${ys(i)}px;--c:${c}">${on?'<span class="sb">Start</span>':''}<button class="lb" data-act="ride" data-v="${i}" aria-label="${i+1}, ${rdName(i)}, ${dn?'done':op?'open':'locked'}"><span class="in" style="background:linear-gradient(160deg,${a},${c})"><b class="num">${i+1}</b></span>${op?'':`<span class="lkb">${IC.lock}</span>`}${unl?`<span class="lkb gone">${IC.lock}</span>`:''}${dn?`<span class="dnb">${IC.check}</span>`:''}</button><span class="nl">${m}</span></div>`}).join('')
