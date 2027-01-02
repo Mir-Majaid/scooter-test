@@ -903,6 +903,10 @@ p.bst+p{margin-top:10px}
 .ex2.fin b small{display:block;font-size:12.5px;line-height:16px;font-weight:700;color:light-dark(#6d7875,#a9c2b9)}
 .ex2.fin .rb{right:-3px;bottom:-3px}
 .ex2 .gob{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);z-index:3;padding:5px 11px 6px;border-radius:11px;background:#fff;color:#a86500;font-size:14px;font-weight:900;line-height:17px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.16)}
+.ex2.wt .gob{animation:gbob 1.6s ease-in-out infinite}
+@keyframes gbob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+/* the scooter waits at the review: the next lesson is open, but quiet */
+.ln.hu .lb,.ln.hu .lb::before,.ln.hu .lb::after,.ln.hu .in::after{animation:none}.ln.hu .lb{box-shadow:0 6px 0 rgba(0,0,0,.08),0 10px 24px rgba(0,60,40,.18)}
 .ex2 .gob:after{content:'';position:absolute;left:50%;top:100%;margin:-1px 0 0 -6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
 /* locked lessons in dark mode: darker than the lesson to do now, and not brighter than the finished ones */
 .ln.lk .in{background:linear-gradient(160deg,light-dark(#eef0f2,#28493f),light-dark(#cfd5da,#203d34))!important}
@@ -1062,8 +1066,12 @@ body.swi1 .top,body.swi1 .tabs,body.swi1 .mhead::before{background:light-dark(#f
 .rtab button.on{font-weight:900;color:light-dark(#3d7600,#aef56a);background:light-dark(#fff,#2c5248);box-shadow:0 1px 5px rgba(0,40,60,.16)}
 .rtab i{position:absolute;top:-2px;right:1px;border-radius:50%}.rtab .rn{top:2px;right:4px;width:8px;height:8px;background:#ff5a5a}
 .rtab .rk{display:grid;place-items:center;width:13px;height:13px;background:light-dark(#58b81a,#4f9a2a);color:#fff}.rtab .rk svg{width:9px;height:9px}
-.rinf{display:flex;justify-content:space-between;gap:10px;margin:3px 6px 0;font-size:13px;line-height:17px;font-weight:700;white-space:nowrap;color:var(--mute)}.rinf b{font-weight:800;color:var(--ink)}.rinf b.ok{color:light-dark(#3f8a00,#8ee53f)}
-@media(max-width:349px){.mhead{padding-left:8px;padding-right:8px}.rtab button{font-size:15px;padding:0 2px}}
+/* how far you are on this road: a green strip with a big number, a bar, and the part of the exam as a yellow label */
+.rinf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;margin:7px 0 3px;padding:7px 9px 9px 12px;border-radius:14px;white-space:nowrap;background:light-dark(#e4f7d3,#1e4b2e);box-shadow:inset 0 0 0 1.5px light-dark(#b5e38c,#3b7a46)}
+.rinf b{font-size:16px;line-height:26px;font-weight:800;color:var(--ink)}.rinf em{font-style:normal;font-size:21px;font-weight:900;color:light-dark(#3a7d00,#9cf04f)}
+.rinf span{padding:0 10px;border-radius:9px;font-size:14px;line-height:25px;font-weight:800;color:#4a3500;background:#ffd43b}
+.rinf i{flex:0 0 100%;height:7px;border-radius:4px;overflow:hidden;background:light-dark(#fff,#12301f)}.rinf u{display:block;height:100%;border-radius:4px;background:light-dark(#58b81a,#7ed53c)}
+@media(max-width:349px){.rinf{padding-left:10px}.rinf b{font-size:14.5px}.rinf em{font-size:19px}.rinf span{font-size:13px;padding:0 8px}.mhead{padding-left:8px;padding-right:8px}.rtab button{font-size:15px;padding:0 2px}}
 .rdl .nl{line-height:19px}@media(max-width:349px){.rdl .nl{font-size:14px;line-height:17px}}
 .rdp .lbar{margin-bottom:6px}.rdh{margin:0 0 14px}.rdh small{font-size:14px;font-weight:800;color:var(--ci)}.rdh h1{margin:1px 0 0;font-size:30px;font-weight:900;line-height:1.1;letter-spacing:-.01em}.rdh p{margin:8px 0 0;font-size:17px;font-weight:700;line-height:1.4}
 .rdd{--rr:#5a6472;--rg:light-dark(#e6f5d8,#1f4a2c);--rt:light-dark(#2d5a12,#d6f5b8);--rh:#48515d;overflow:hidden;border-radius:22px;background:var(--rg)}.rdd svg{display:block;width:100%;height:auto;font-family:inherit}
@@ -1117,8 +1125,8 @@ const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Stri
 const today=()=>ds(new Date());
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 and 2 count as passed */
-const BUILD='b142';
+const PREV=!/github\.io$/.test(location.hostname);   /* Claude test version: no login, Lessons 1 to 5 count as passed, so the first review is open */
+const BUILD='b143';
 
 /* settings of this phone */
 let THEME=LS.get('scTheme')||'auto',SNDON=LS.get('scSnd')!=='0',TAP1=LS.get('scTap')==='1';
@@ -1289,7 +1297,7 @@ const bfile=p=>`baov-${p=='no'?'no2':p}.webp`;
 const b3=(p,c)=>`<img class="b3i ${c||''}" src="${bfile(p)}" alt="" draggable="false">`;
 
 /* ---------- what is passed, open, due ---------- */
-const passed=i=>{const l=lessons()[i];if(!l)return false;if(PREV&&i<=1)return true;return (B().best[key(i)]||0)>=need(l.length)};
+const passed=i=>{const l=lessons()[i];if(!l)return false;if(PREV&&i<=4)return true;return (B().best[key(i)]||0)>=need(l.length)};
 const curOf=g=>{for(let i=g0(g),e=g0(g+1);i<e;i++)if(!passed(i))return i;return -1};   /* first lesson not passed yet; -1 = road finished */
 function lessonOpen(i){if(passed(i))return true;for(let j=g0(grp(i));j<i;j++)if(!passed(j))return false;return true}
 /* review stops on the roads: one after every five lessons; the short roads (hazard, situation) have two. [first lesson, last lesson] */
@@ -1297,6 +1305,10 @@ const RVS=g=>{const a=g0(g),e=g0(g+1),n=e-a,o=[];if(g){const h=Math.ceil(n/2);if
 const rvKey=i=>grp(i)?key(i):i,rvName=([a,e])=>`${lnum(a)}–${lnum(e)}`,rvOpen=([a,e])=>{for(let i=a;i<=e;i++)if(!passed(i))return false;return true};
 /* the final test at the end of each road: 35 questions for the lessons, 20 for hazard and 20 for situation. It opens when every lesson of the road is passed */
 const FINN=[35,20,20],finBest=g=>(B().fin[g]||[0])[0],finDone=g=>finBest(g)>=need(FINN[g]),finOpen=g=>curOf(g)<0,finSaved=g=>setRes('fin'+g),FINT=['Final test','Hazard final test','Situation final test'];
+/* where the scooter waits: at the review right before the open lesson while it is not done, and at the final test when every lesson of the road is passed. The next lesson is open all the time; when it is passed too, the scooter goes on and an older review does not call him back.
+   rv: the review, fin: the final test, ok: that one is passed, he stays there. null: he goes to the open lesson */
+const rvDone=v=>!!B().rev[rvKey(v[0])];
+function waitAt(g){const c=curOf(g),v=RVS(g).find(v=>v[1]===(c<0?g0(g+1):c)-1);if(c<0&&finDone(g))return {fin:1,ok:1};return v&&!rvDone(v)?{rv:v}:c<0?{fin:1}:null}
 /* questions where a wrong answer is easy: fines and penalties, numbers, "which is incorrect", answers that look alike */
 const HARDQ=[[6,8,10,17,30,34,35,38,47,51,56,58,68,69,73,75,83,84,85,88,94,98,101,102,103,104,105,106,107,108,110,111,113,115,118,119,121,133,135,138,142,143,146,147,153,156,157,158,159,164,165,170,180,183,191,194,196,202,204,205,207,208,209,213,214,215,220,228,233,235,236,240,242,243,256,258,261,266,268,270,285,287,290,299,303,304,305,320,329,330,332,333,344,354,356,357,365,375,377,378,381,388,389,401,409,410,415,434,437,439,440,441,442,453,457,463,465,467,479,486,495,497,499,502,507,508,518,523,529,535,537,545,546,547,548,562,564,569,576,584,587,588,599,601,602,603,620,630,636,637,638,642,645,652,653,663,668,674,675,683,685,686,703,712,713,714,734,735,736,737,745,748,751,760,767,769,776,777,787,788,793,798,805,808],
  [1003,1006,1009,1010,1017,1018,1019,1020,1022,1025,1026,1030,1033,1034,1036,1040,1046,1049,1050,1054,1060,1063,1071,1073,1080,1086,1088,1089,1090,1092,1094,1096,1098,1104,1110,1111,1112,1113,1114,1115,1116,1117,1118,1119,1120,1121,1123,1124,1125],
@@ -1667,7 +1679,7 @@ let GEO=null,CEN=true;try{history.scrollRestoration='manual'}catch(e){}
 const LCOL=[['#8ee000','#58cc02'],['#3fc6ff','#1899f6'],['#d78bff','#a855f7'],['#ffb02e','#ff8a00'],['#ff6fa3','#ff3d7f'],['#20e3c2','#00b8a0']];
 const secs=()=>GRS().map(g=>[g0(g),g0(g+1)]);   /* the roads: lessons 1 to 41, Hazard, Situation */
 const secOf=i=>Math.max(0,secs().findIndex(r=>i>=r[0]&&i<r[1]));
-function homeSec(){for(const g of GRS()){const c=curOf(g);if(c>=0)return secOf(c)}return secOf(NG()-1)}
+function homeSec(){const A=GRS();for(const g of A){const c=curOf(g);if(c<0)continue;const w=g>A[0]&&c===g0(g)&&!stepFrac(c)?waitAt(g-1):null;return secOf(w&&!w.ok?c-1:c)}const w=A.find(g=>!finDone(g));return w==null?secOf(NG()-1):secOf(g0(w))}   /* the next road is not begun and the scooter still waits at the end of this one: this one. Every lesson passed: the first road without its final test */
 /* a road that was opened once has no "New" any more */
 const seenRoad=i=>{const g=grp(i);g&&LS.set(g==1?'scHz':'scSt','1')};
 /* the shape of a road through the points pts: straight down, a rounded corner, across, a rounded corner, straight down (x in %, y in px) */
@@ -1691,7 +1703,7 @@ function roadBar(){const L=lessons(),R=secs(),K=R.length,T=R.map((r,k)=>{const h
     return {k,t:['Rules','Hazard','Situation'][h],p,n,w:'passed',e:`${[MOCK.n-MOCK.haz-MOCK.sit,MOCK.haz,MOCK.sit][h]} questions in exam`,nw:h&&!p&&!LS.get(h==1?'scHz':'scSt')}});
   T.push({k:K,t:'Riding',p:rdN(),n:RDN.length,w:'done',e:'After the exam',nw:!rdN()&&!LS.get('scRd')});
   const c=T[S.sec]||T[0];
-  return `<div class="mhead"><div class="rbar"><div class="seg rtab">${T.map(x=>`<button class="${x===c?'on':''}" data-act="sec" data-v="${x.k}" aria-pressed="${x===c}" aria-label="${x.t}, ${x.p} of ${x.n} ${x.w}, ${x.e}${x.nw&&x!==c?', new':''}"><span>${x.t}</span>${x.p==x.n?`<i class="rk">${IC.check}</i>`:x.nw&&x!==c?'<i class="rn"></i>':''}</button>`).join('')}</div><p class="rinf"><b class="${c.p==c.n?'ok':''}">${c.p==c.n?`All ${c.n} ${c.w}`:`${c.p} of ${c.n} ${c.w}`}</b><span>${c.e}</span></p></div></div>`}
+  return `<div class="mhead"><div class="rbar"><div class="seg rtab">${T.map(x=>`<button class="${x===c?'on':''}" data-act="sec" data-v="${x.k}" aria-pressed="${x===c}" aria-label="${x.t}, ${x.p} of ${x.n} ${x.w}, ${x.e}${x.nw&&x!==c?', new':''}"><span>${x.t}</span>${x.p==x.n?`<i class="rk">${IC.check}</i>`:x.nw&&x!==c?'<i class="rn"></i>':''}</button>`).join('')}</div><p class="rinf"><b>${c.p==c.n?`<em>All ${c.n}</em> ${c.w}`:`<em>${c.p}</em> of ${c.n} ${c.w}`}</b><span>${c.e}</span><i><u style="width:${c.p?Math.max(4,c.p/c.n*100):0}%"></u></i></p></div></div>`}
 
 function mapView(){
   const L=lessons(),b=B(),R=secs();if(S.sec===R.length)return rideMap();if(S.sec==null||S.sec>R.length)S.sec=homeSec();
@@ -1703,17 +1715,22 @@ function mapView(){
   /* road like the Chinese app: straight down, a rounded corner, across, a rounded corner, straight down (x in %, y in px) */
   const pts=[];for(let i=r0;i<r1;i++)pts.push([xs(i),ys(i)+36]);pts.push([CX,ys(r1-1)+36+END]);
   const rsegs=roadSegs(pts,MW);
-  GEO={rsegs,cur:curIn?cur:-1,r0,r1,at:curIn?[xs(cur),ys(cur)+36]:null,sd:curIn&&xs(cur)<=CX?-1:1};
+  const WT=waitAt(G),wv=WT&&WT.rv,END1=ys(r1-1)+36+END,rvPt=v=>{const i=v[1];return [(xs(i)+(i+1<r1?xs(i+1):CX))/2,ys(i)+36+(i+1<r1?ys(i+1)-ys(i):END)/2]},from=v=>RV.some(r=>r[1]===v)?2:0;   /* from: he starts at the review that is done, half way */
+  GEO={rsegs,cur:curIn?cur:-1,r0,r1};
+  /* at: the place he goes to · off: where he stands beside it, in px · seg: the piece of road he rides · cut: 1 its first half, 2 its second half, 0 all of it · still: no ride */
+  if(wv){const q=rvPt(wv),d=xs(wv[1])-q[0],far=Math.abs(d)/100*MW>100;Object.assign(GEO,{wait:1,at:q,off:[Math.sign(d)*62,far?20:-2],far,seg:wv[1]-r0,cut:1})}
+  else if(WT)Object.assign(GEO,{wait:WT.ok?0:1,still:WT.ok,at:[CX,END1],off:[xs(r1-1)<CX?-68:68,8],seg:n-1,cut:from(r1-1)});
+  else if(curIn)Object.assign(GEO,{at:[xs(cur),ys(cur)+36],off:[xs(cur)<=CX?-64:64,14],seg:cur-r0-1,cut:from(cur-1)});
   const road=roadD(pts,rsegs);
   const J=S.just;
-  const nodes=L.slice(r0,r1).map((l,k)=>{const i=r0+k,[a,c]=LCOL[i%LCOL.length],dn=passed(i),op=lessonOpen(i),on=i==cur,sc=b.last[key(i)]??b.best[key(i)],fr=on?stepFrac(i):0,C=2*Math.PI*49,unl=on&&J!=null&&J===i-1&&i>g0(G);
-    return `<div class="ln ${dn?'done':on?'on':'later'} ${op?'':'lk'} ${xs(i)<=CX?'lr':'ll'} ${J===i?'just':''} ${unl?'unl':''}" style="left:${xs(i)}%;top:${ys(i)}px;--c:${c}">${on?`<span class="sb">${fr?'Continue':'Start'}</span>`:''}<button class="lb" data-act="lesson" data-v="${i}" aria-label="${lname(i)}, ${dn?'passed':op?'open':'locked'}">${fr?`<svg class="pr" viewBox="0 0 106 106"><circle cx="53" cy="53" r="49" fill="none" stroke="rgba(120,130,130,.25)" stroke-width="6"/><circle cx="53" cy="53" r="49" fill="none" stroke="#ffc800" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*fr} ${C}"/></svg>`:''}<span class="in" style="background:linear-gradient(160deg,${a},${c})"><b class="num">${lnum(i)}</b></span>${op?'':`<span class="lkb">${IC.lock}</span>`}${unl?`<span class="lkb gone">${IC.lock}</span>`:''}${dn?`<span class="dnb">${IC.check}</span>`:''}${on?'<span class="spk a">'+SPK+'</span><span class="spk b">'+SPK+'</span><span class="spk c">'+SPK+'</span>':''}</button>${sc!=null&&(dn||on)?`<span class="nl"><i>Test ${sc}/${l.length}</i></span>`:''}</div>`}).join('');   /* the question numbers stand on the page of the lesson */
+  const nodes=L.slice(r0,r1).map((l,k)=>{const i=r0+k,[a,c]=LCOL[i%LCOL.length],dn=passed(i),op=lessonOpen(i),on=i==cur,fr=on?stepFrac(i):0,hu=on&&wv,C=2*Math.PI*49,unl=on&&J!=null&&J===i-1&&i>g0(G);
+    return `<div class="ln ${dn?'done':on?'on':'later'} ${op?'':'lk'} ${xs(i)<=CX?'lr':'ll'} ${J===i?'just':''} ${unl?'unl':''} ${hu?'hu':''}" style="left:${xs(i)}%;top:${ys(i)}px;--c:${c}">${on&&!(hu&&!fr)?`<span class="sb">${fr?'Continue':'Start'}</span>`:''}<button class="lb" data-act="lesson" data-v="${i}" aria-label="${lname(i)}, ${dn?'passed':op?'open':'locked'}">${fr?`<svg class="pr" viewBox="0 0 106 106"><circle cx="53" cy="53" r="49" fill="none" stroke="rgba(120,130,130,.25)" stroke-width="6"/><circle cx="53" cy="53" r="49" fill="none" stroke="#ffc800" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*fr} ${C}"/></svg>`:''}<span class="in" style="background:linear-gradient(160deg,${a},${c})"><b class="num">${lnum(i)}</b></span>${op?'':`<span class="lkb">${IC.lock}</span>`}${unl?`<span class="lkb gone">${IC.lock}</span>`:''}${dn?`<span class="dnb">${IC.check}</span>`:''}${on&&!hu?'<span class="spk a">'+SPK+'</span><span class="spk b">'+SPK+'</span><span class="spk c">'+SPK+'</span>':''}</button></div>`}).join('');   /* the question numbers and the test score stand on the page of the lesson */
   /* the review stops, and the final test at the end of the road */
   const stop=(c,act,v,st,lab,x,y,nx,go,ic,sub)=>`<button class="ex2 ${c} ${st}" data-act="${act}" data-v="${v}" aria-label="${lab}, ${st=='dn'?'done':st=='rdy'?'open':'locked'}" style="left:${x}%;top:${y}px;--nx:${nx}px">${go?`<i class="gob">${go}</i>`:''}<span>${ic}<i class="rb">${st=='dn'?IC.check:st=='rdy'?'':IC.lock}</i></span><b>${lab}${sub?`<small>${sub}</small>`:''}</b></button>`;
-  const chests=RV.map(v=>{const i=v[1],ro=rvOpen(v),dn=ro&&b.rev[rvKey(v[0])],sv=ro&&setRes('rv'+rvKey(v[0])),x0=xs(i),x1=i+1<r1?xs(i+1):CX,sd=Math.sign(x1-x0),gap=Math.abs(x1-x0)/100*MW/2;   /* it stands on the road, half way to the next lesson; its name moves to the side where the road does not go down */
-    return stop('',ro?'review':'revlock',v[0],ro?dn?'dn':'rdy':'lkx','Review '+rvName(v),(x0+x1)/2,ys(i)+36+(i+1<r1?ys(i+1)-ys(i):END)/2,-sd*Math.max(0,86-gap),ro&&(!dn||sv)?sv?'Continue':'Start':'',IC.trophy)});
-  {const o=finOpen(G)||PREV,dn=finDone(G),sv=o&&finSaved(G),bs=finBest(G),N=FINN[G];   /* in the Claude test version it is open from the start, to try it */
-    chests.push(stop('fin',o||dn?'final':'finlock',G,dn?'dn':o?'rdy':'lkx','Final test',CX,ys(r1-1)+36+END,0,(o||dn)&&(!dn||sv)?sv?'Continue':'Start':'',IC.crown,bs?`Best ${bs}/${N}`:`${N} questions`))}
+  const chests=RV.map(v=>{const i=v[1],ro=rvOpen(v),dn=ro&&rvDone(v),sv=ro&&setRes('rv'+rvKey(v[0])),x0=xs(i),x1=i+1<r1?xs(i+1):CX,sd=Math.sign(x1-x0),gap=Math.abs(x1-x0)/100*MW/2;   /* it stands on the road, half way to the next lesson; its name moves to the side where the road does not go down */
+    return stop(v===wv||wv&&v[0]===wv[0]?'wt':'',ro?'review':'revlock',v[0],ro?dn?'dn':'rdy':'lkx','Review '+rvName(v),...rvPt(v),-sd*Math.max(0,86-gap),ro&&(!dn||sv)?sv?'Continue':'Start':'',IC.trophy)});
+  {const o=finOpen(G)||PREV,dn=finDone(G),sv=o&&finSaved(G),N=FINN[G];   /* in the Claude test version it is open from the start, to try it */
+    chests.push(stop('fin'+(WT&&WT.fin&&!WT.ok?' wt':''),o||dn?'final':'finlock',G,dn?'dn':o?'rdy':'lkx','Final test',CX,END1,0,(o||dn)&&(!dn||sv)?sv?'Continue':'Start':'',IC.crown,`${N} questions`))}
   /* one small picture on the empty side across from every lesson */
   const decos=[];for(let i=r0;i<r1;i++){
     decos.push(`<span class="deco" style="left:${px(-side(i)*Math.min(210,MW*.31))}%;top:${ys(i)+36}px">${DECO[(i-r0)%DECO.length]}</span>`)}
@@ -1727,34 +1744,38 @@ function endCard(G,r1){if(curOf(G)>=0||r1!==g0(G+1))return '';const N=nextRoad(G
 function nextRoad(G){const n=g0(G+1)-g0(G),g=GRS().find(k=>curOf(k)>=0)??-1,i=g<0?-1:curOf(g),left=g<0?0:g0(g+1)-i;
   return {g,i,h:g<0?'You passed every lesson!':G?`${GRN[G].trim()} lessons done!`:`All ${n} lessons passed!`,b:i<0?'':`Go to ${lname(i)}`,
     p:g<0?`Last step: pass ${RDY} mock tests in a row. Then you are ready.`:g?`Next: ${left} ${GRN[g].trim().toLowerCase()} lesson${left==1?'':'s'}. ${g==1?MOCK.haz:MOCK.sit} of the 50 questions in the real test are like this.`:'Finish the other lessons too, then take a mock test.'}}
+/* where the road begins to be in sight: under the bar with the four names */
+const topB=()=>{const t=$('.top'),m=$('.mhead');return (t?t.getBoundingClientRect().bottom:0)+(m?m.offsetHeight:0)};
 /* scroll so the previous lesson and the current one sit together in the middle of the visible area */
 function centerMap(smooth){
   const m=$('.map');if(!m||!GEO)return;const {cur,r0}=GEO;CEN=false;
-  const f=m.querySelector('.fin.rdy');
-  if(cur<0&&f&&(GEO.ride||finOpen(grp(r0)))){const t=$('.top'),b=$('.tabs'),r=f.getBoundingClientRect();return scrollTo({top:Math.max(0,scrollY+r.top+r.height/2-((t?t.getBoundingClientRect().bottom:0)+(b?b.getBoundingClientRect().top:innerHeight))/2),behavior:smooth?'smooth':'auto'})}   /* every lesson passed, the final test not yet: the final test stands in the middle */
+  const w=m.querySelector('.ex2.wt'),f=w||m.querySelector('.fin.rdy');
+  if(w||cur<0&&f&&(GEO.ride||finOpen(grp(r0)))){const b=$('.tabs'),r=f.getBoundingClientRect();return scrollTo({top:Math.max(0,scrollY+r.top+r.height/2-(topB()+(b?b.getBoundingClientRect().top:innerHeight))/2),behavior:smooth?'smooth':'auto'})}   /* the review or the final test where the scooter waits stands in the middle */
   if(cur<0){const e=$('#app>.endc');scrollTo({top:e?document.documentElement.scrollHeight:0,behavior:smooth?'smooth':'auto'});return}
   if(cur===r0){scrollTo({top:0,behavior:smooth?'smooth':'auto'});return}   /* the first lesson of a road: from the top, with the note about the test */
   const N=m.querySelectorAll('.ln'),el=N[cur-r0];if(!el)return;
   const c=e=>{const r=e.getBoundingClientRect();return r.top+r.height/2};
   const y=cur>r0?(c(el)+c(N[cur-r0-1]))/2:c(el);
-  const t=$('.top'),b=$('.tabs'),vt=t?t.getBoundingClientRect().bottom:0,vb=b?b.getBoundingClientRect().top:innerHeight;
+  const b=$('.tabs'),vt=topB(),vb=b?b.getBoundingClientRect().top:innerHeight;
   scrollTo({top:Math.max(0,scrollY+y-(vt+vb)/2),behavior:smooth?'smooth':'auto'})}
 /* the round arrow shows only while your lesson is out of sight */
 let CIO=null;
-function watchCur(){swSoon(700);if($('.map'))$('.map').addEventListener('touchmove',swHold,{passive:false});if(CIO){CIO.disconnect();CIO=null}const f=$('.fabs'),el=$('#app .ln.on .lb');if(!f||!el||!window.IntersectionObserver)return;
-  CIO=new IntersectionObserver(es=>{const e=es[es.length-1];f.classList.toggle('on',!e.isIntersecting);if(!e.isIntersecting)f.classList.toggle('up',e.boundingClientRect.top<innerHeight/2)},{rootMargin:'-130px 0px -90px 0px'});CIO.observe(el)}
-const scAt=(G,W)=>[G.at[0]*W/100+G.sd*64,G.at[1]+14],scTf=E=>`translate(${E[0]}px,${E[1]}px) translate(-50%,-50%) rotate(180deg) scale(.86)`;
-/* the scooter rides from the last passed lesson to the current one and then stands next to it, on the side without the question numbers */
+function watchCur(){swSoon(700);if($('.map'))$('.map').addEventListener('touchmove',swHold,{passive:false});if(CIO){CIO.disconnect();CIO=null}const f=$('.fabs'),el=$('#app .ex2.wt')||$('#app .ln.on .lb');if(!f||!el||!window.IntersectionObserver)return;
+  CIO=new IntersectionObserver(es=>{const e=es[es.length-1];f.classList.toggle('on',!e.isIntersecting);if(!e.isIntersecting)f.classList.toggle('up',e.boundingClientRect.top<innerHeight/2)},{rootMargin:'-170px 0px -90px 0px'});CIO.observe(el)}
+const scAt=(G,W)=>[G.at[0]*W/100+G.off[0],G.at[1]+G.off[1]],scTf=E=>`translate(${E[0]}px,${E[1]}px) translate(-50%,-50%) rotate(180deg) scale(.86)`;
+/* the scooter rides from the last passed lesson, or the last review, to the place where he goes now (a lesson, a review or the final test) and then stands next to it */
 function drive(ride){
-  const m=$('.map');if(!m||!GEO)return;m.querySelectorAll('.scoot').forEach(e=>e.remove());const {rsegs,cur,r0,at:N,sd}=GEO;if(cur<0||!N)return;
+  const m=$('.map');if(!m||!GEO)return;m.querySelectorAll('.scoot').forEach(e=>e.remove());const {rsegs,at:N,seg:sg,cut,far,still}=GEO;if(!N)return;
   const W=m.clientWidth,E=scAt(GEO,W),sc=document.createElement('div');sc.className='scoot';sc.innerHTML=SCOOT;m.appendChild(sc);
   const stand=()=>{sc.style.transform=scTf(E)};
-  if(!ride||calm()||cur<=r0)return stand();
+  if(!ride||calm()||still||sg<0)return stand();
   let PL=[];const add=q=>{const l=PL[PL.length-1];if(!l||Math.hypot(q[0]-l[0],q[1]-l[1])>.05)PL.push(q)};   /* no double points: a step of length 0 has no direction and the scooter would flip for one frame */
   const cub=(A,C1,C2,Bp)=>{for(let j=0;j<=24;j++){const u=j/24,a=1-u;add([0,1].map(d=>a*a*a*A[d]+3*a*a*u*C1[d]+3*a*u*u*C2[d]+u*u*u*Bp[d]))}};
-  rsegs[cur-r0-1].forEach(seg=>cub(...seg.map(([x,y])=>[x*W/100,y])));
+  rsegs[sg].forEach(s=>cub(...s.map(([x,y])=>[x*W/100,y])));
+  /* a review stands exactly half way between two lessons: he rides only the half before it or the half after it */
+  if(cut){const H=(PL[0][1]+PL[PL.length-1][1])/2,M=(PL[0][0]+PL[PL.length-1][0])/2,X=Math.sign(M-PL[0][0]),j=PL.findIndex(p=>p[1]>=H-.5&&(p[0]-M)*X>=0);PL=cut==1?PL.slice(0,j+1):PL.slice(j)}
   /* on the road into the lesson (he goes under the circle) and out at the side in one soft bend: he rides down all the time and stops facing down */
-  while(PL.length>9&&PL[PL.length-1][1]>N[1]-36)PL.pop();
+  const ut=N[1]-(cut==1?54:36);while(PL.length>9&&(far?Math.abs(PL[PL.length-1][0]-N[0]*W/100)<108:PL[PL.length-1][1]>ut))PL.pop();
   const c=PL[PL.length-1],b=PL[PL.length-2],l=Math.hypot(c[0]-b[0],c[1]-b[1])||1;cub(c,[c[0]+(c[0]-b[0])/l*18,c[1]+(c[1]-b[1])/l*18],[E[0],E[1]-20],E);
   const CL=[0];for(let j=1;j<PL.length;j++)CL.push(CL[j-1]+Math.hypot(PL[j][0]-PL[j-1][0],PL[j][1]-PL[j-1][1]));const TL=CL[CL.length-1];
   const at=u=>{const d=u*TL;let j=1;while(j<CL.length-1&&CL[j]<d)j++;return j};
@@ -1773,7 +1794,7 @@ function drive(ride){
    The real page lies still behind them. When the slide is over it is drawn anew under the pictures, and they go away when it stands there.
    Every road comes back where you left it; the first time, and after a lesson is passed, it opens at the open lesson. Up and down is left to the phone (touch-action) */
 let POS={},SWE=null,SWT=0,SWG=null,SWP={},SWW=0,SWF=null,SWC=null;   /* SWE ends a slide that is going on · SWG the stage · SWP the roads that are ready: -1 and 1 · SWF the finger */
-const nRoads=()=>secs().length+1,curRoad=k=>k<secs().length?curOf(grp(secs()[k][0])):rdCur(),markRoad=k=>k<secs().length?seenRoad(secs()[k][0]):LS.set('scRd','1');
+const nRoads=()=>secs().length+1,curRoad=k=>{if(k>=secs().length)return rdCur();const g=grp(secs()[k][0]),w=waitAt(g);return curOf(g)+(w?w.rv?'r':w.ok?'d':'f':'')},markRoad=k=>k<secs().length?seenRoad(secs()[k][0]):LS.set('scRd','1');
 const keepPos=()=>{if($('.map')&&S.sec!=null)POS[S.sec]=[scrollY,curRoad(S.sec),document.documentElement.clientWidth]};
 const posOf=k=>{const p=POS[k];return p&&p[1]===curRoad(k)&&p[2]===document.documentElement.clientWidth?p:null};
 const swOff=()=>S.tab!='learn'||S.view!='map'||S.sec==null||X||F||FM||MN.open||!$('.map')||$('.mkc,.zoom,#gate');
@@ -1786,11 +1807,11 @@ function swPane(c){const app=$('#app'),cs=getComputedStyle(app),l=parseFloat(cs.
 function swMake(v){const D=document.documentElement,T=swStage(),mt=$('.map').getBoundingClientRect().top+scrollY,k=S.sec+v,e=swPane(v>0?'r':'l'),B=e.firstChild.firstChild,c0=$('#app>.endc'),tail=D.scrollHeight-mt-$('.map').offsetHeight-(c0?c0.offsetHeight+(parseFloat(getComputedStyle(c0).marginTop)||0)+(parseFloat(getComputedStyle(c0).marginBottom)||0):0);
   const s=S.sec,g=GEO,j=S.just;S.sec=k;S.just=null;const t=document.createElement('template');t.innerHTML=mapView();const G=GEO;S.sec=s;GEO=g;S.just=j;
   const N=t.content.querySelector('.map'),c1=t.content.querySelector('.endc'),kids=[...N.children],f=N.querySelector('.fin.rdy');N.textContent='';B.appendChild(N);if(c1)B.appendChild(c1);T.appendChild(e);
-  const p=posOf(k),a=$('.top').getBoundingClientRect().bottom,b=$('.tabs').getBoundingClientRect().top,cu=G.cur;
-  let y=p?p[0]:cu<0?(f&&(G.ride||finOpen(grp(G.r0)))?mt+parseFloat(f.style.top)-(a+b)/2:0):cu===G.r0?0:mt+(G.at[1]+G.rsegs[cu-G.r0-1][0][0][1])/2-(a+b)/2;
+  const p=posOf(k),a=topB(),b=$('.tabs').getBoundingClientRect().top,cu=G.cur;
+  let y=p?p[0]:G.wait?mt+G.at[1]-(a+b)/2:cu<0?(f&&(G.ride||finOpen(grp(G.r0)))?mt+parseFloat(f.style.top)-(a+b)/2:0):cu===G.r0?0:mt+(G.at[1]+G.rsegs[cu-G.r0-1][0][0][1])/2-(a+b)/2;
   y=Math.round(Math.max(0,Math.min(y,mt+B.offsetHeight+tail-innerHeight)));
   kids.forEach(e=>{if(swNear(e,y,mt))N.appendChild(e)});
-  const ride=!p&&cu>G.r0&&!calm();if(cu>=0&&!ride){const c=document.createElement('div');c.className='scoot';c.innerHTML=SCOOT;c.style.transform=scTf(scAt(G,N.clientWidth));N.appendChild(c)}
+  const ride=!p&&G.at&&G.seg>=0&&!G.still&&!calm();if(G.at&&!ride){const c=document.createElement('div');c.className='scoot';c.innerHTML=SCOOT;c.style.transform=scTf(scAt(G,N.clientWidth));N.appendChild(c)}
   B.style.transform=`translateY(${mt-y}px)`;return SWP[v]={el:e,k,y,ride,key:swKey()}}
 /* make the roads on both sides ready, one at a time, when the page has stood still for a moment */
 function swSoon(ms){clearTimeout(SWW);if(!calm())SWW=setTimeout(swPrep,ms)}
@@ -1848,7 +1869,7 @@ function rideMap(){
     side=i=>i%2?1:-1,xs=i=>CX+AMP*side(i),px=v=>CX+v/MW*100,ys=i=>top0+i*step,H=ys(n-1)+END+150;
   const pts=RDN.map((_,i)=>[xs(i),ys(i)+36]);pts.push([CX,ys(n-1)+36+END]);const rsegs=roadSegs(pts,MW);
   const J=S.just,wo=rdOpen(n);
-  GEO={rsegs,ride:1,cur,r0:0,r1:n,at:cur<0?null:[xs(cur),ys(cur)+36],sd:cur>=0&&xs(cur)<=CX?-1:1};
+  GEO={rsegs,ride:1,cur,r0:0,r1:n,at:cur<0?null:[xs(cur),ys(cur)+36],off:[cur>=0&&xs(cur)<=CX?-64:64,14],seg:cur-1,cut:0};
   return `${roadBar()}<div class="map" style="height:${H}px;width:${MW}px;margin:0 calc((100% - ${MW}px)/2)">${roadSvg(roadD(pts,rsegs),H)}`
     +RDN.map((m,i)=>`<span class="deco" style="left:${px(-side(i)*Math.min(210,MW*.31))}%;top:${ys(i)+36}px">${DECO[i%DECO.length]}</span>`).join('')
     +RDN.map((m,i)=>{const [a,c]=LCOL[i%LCOL.length],dn=rdDone(i),on=i==cur,op=rdOpen(i),unl=on&&i>0&&J==='r'+(i-1);return `<div class="ln rdl ${dn?'done':on?'on':'later'} ${op?'':'lk'} ${J==='r'+i?'just':''} ${unl?'unl':''} ${xs(i)<=CX?'lr':'ll'}" style="left:${xs(i)}%;top:${ys(i)}px;--c:${c}">${on?'<span class="sb">Start</span>':''}<button class="lb" data-act="ride" data-v="${i}" aria-label="${i+1}, ${rdName(i)}, ${dn?'done':op?'open':'locked'}"><span class="in" style="background:linear-gradient(160deg,${a},${c})"><b class="num">${i+1}</b></span>${op?'':`<span class="lkb">${IC.lock}</span>`}${unl?`<span class="lkb gone">${IC.lock}</span>`:''}${dn?`<span class="dnb">${IC.check}</span>`:''}</button><span class="nl">${m}</span></div>`}).join('')
@@ -1890,7 +1911,7 @@ function lessonView(){
   return `<div class="lp" style="--a:${a};--c:${c}"><div class="lbar"><button class="lback" data-act="map">${IC.back}Lessons</button></div>
   <section class="lh p-${pose}"><span class="lh-bg"><i></i></span><div class="lh-t"><small>${['Questions','Videos','Pictures'][grp(i)]} ${qnum(l[0])}–${qnum(l[l.length-1])}</small><h1>${lname(i)}</h1><div class="lh-p" role="img" aria-label="${Math.max(0,n)} of ${NST} steps done">${P.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div><b>${dn?'Lesson passed':op?(n?`${n} of ${NST} steps done`:`${NST} short steps`):'Locked'}</b></div><img src="baov-${pose}.webp" alt="" draggable="false"></section>
   <section class="ls">`+P.map((st,k)=>{const done=k<n,open=k<=n,on=k==n&&!dn,test=k==NST-1,r=open?resOf(i,k):null,m=r?Object.keys(r.f).length:0;
-    const sub=on&&r?`${m} of ${r.n} done`:test?(done&&sc!=null?`Last score ${sc} of ${l.length}`:`${l.length} questions, pass with ${need(l.length)}`):`${st.qs.length} questions · ${st.s}`;
+    const sub=on&&r?`${m} of ${r.n} done`:test?(sc!=null?`Last score ${sc} of ${l.length}${done?'':`, pass with ${need(l.length)}`}`:`${l.length} questions, pass with ${need(l.length)}`):`${st.qs.length} questions · ${st.s}`;
     const row=`<span class="nd">${done?IC.check:!open?IC.lock:test?IC.trophy:k+1}</span><span class="tx"><b>${st.t}</b><small>${sub}</small></span>`;
     return on?`<div class="st cur"><div class="rw">${row}</div><button class="lgo" data-act="stp" data-v="${k}">${r?'Continue':test?'Start the test':`Start ${st.t}`}</button>${r?`<button class="lre" data-act="stpnew" data-v="${k}">Start again from question 1</button>`:''}</div>`
       :`<button class="st ${done?'done':'lock'}" data-act="stp" data-v="${k}" ${open?'':'disabled'}><span class="rw">${row}${done?`<span class="ag">${r?'Continue':test?'Retake':'Redo'}</span>`:''}</span></button>`}).join('')+`</section>
@@ -2138,7 +2159,7 @@ function endFinal(sc,n){const g=X.rev,b=B(),nd=need(n),ok=sc>=nd,was=finDone(g),
   if(!ok)return endScreen({pose:'think',h:sc/n>=.7?'Almost there!':'Not passed yet',p:`You need ${nd} of ${n} to pass. ${ms} saved in Mistakes. The next try has new questions too.`,ring:ringHTML(sc,n,'#ff9600',`pass ${nd}`),rows:missRows(),btn:`<button class="go" data-act="refin">Try again</button>`+road});
   endScreen({pose:'cup',h:`${FINT[g]} passed!`,p:all?'Perfect. Every answer right the first time.':`You needed ${nd}. ${ms} saved in Mistakes.`,ring:ringHTML(sc,n,'#58cc02','passed'),rows:missRows(),
     btn:(was||curOf(g)>=0?'':N.g<0?`<button class="go" data-act="pr" data-v="mock">Take a mock test</button>`:`<button class="go" data-act="golesson" data-v="${N.i}">${N.b}</button>`)+road})}
-function endSet(sc,n){const b=B(),k=X.kind,all=sc==n;if(k=='review')b.dr=today();if(k=='check')b.rev[X.rev]=today();if(k=='sq'){b.sq=b.sq||{};b.sq[X.rev]=(b.sq[X.rev]||0)+1}save();fin(sc/n>=PASS?'done':'pop');if(all&&n>=5)setTimeout(confetti,250);
+function endSet(sc,n){const b=B(),k=X.kind,all=sc==n;if(k=='review')b.dr=today();if(k=='check'){if(!b.rev[X.rev]){CEN=true;S.mapY=null}b.rev[X.rev]=today()}if(k=='sq'){b.sq=b.sq||{};b.sq[X.rev]=(b.sq[X.rev]||0)+1}save();fin(sc/n>=PASS?'done':'pop');if(all&&n>=5)setTimeout(confetti,250);
   let p=all?(n==1?'You got it right.':`All ${n} right the first time.`):`You got ${sc} of ${n} right the first time.`,rows=missRows();
   if(k=='review')p+=' That was your review for today.';
   const sg=k=='sq'&&X.rev,round=sg&&!sqAt(sg);if(round)p+=` You did all ${sqN(sg)} quizzes of this group.`;
@@ -2299,7 +2320,7 @@ const ACT={
   review:v=>{const i=+v,b=B(),r=RVS(grp(i)).find(r=>r[0]==i),k=rvKey(i);startSet('rv'+k,()=>{const qs=lessons().slice(i,r[1]+1).flat(),w=shuf(qs.filter(q=>b.wrong.includes(q[0]))).slice(0,20),o=shuf(qs.filter(q=>!b.wrong.includes(q[0]))),t=o.filter(tricky).slice(0,6);   /* missed ones first, then up to 6 tricky ones mixed with the others */
     return w.concat(shuf(t.concat(o.filter(q=>!t.includes(q))).slice(0,20-w.length)))},`${grp(i)?GRN[grp(i)]+'review':'Review'} ${rvName(r)}`,{kind:'check',rev:k})},
   revlock:(v,t)=>nope(t,`Pass ${grp(+v)?GRN[grp(+v)].trim():'Lessons'} ${rvName(RVS(grp(+v)).find(r=>r[0]==+v))} to open this review`),
-  final:v=>startSet('fin'+v,()=>finPick(+v),FINT[v],{kind:'final',rev:+v}),
+  final:v=>startSet('fin'+v,()=>finPick(+v),FINT[v]+(finBest(+v)?` · best ${finBest(+v)}/${FINN[v]}`:''),{kind:'final',rev:+v}),
   finlock:(v,t)=>{const g=+v,n=g0(g+1)-g0(g);nope(t,`Pass all ${n} ${g?GRN[g].trim().toLowerCase()+' ':''}lessons to open the final test`)},
   finnext:v=>{X=null;S.tab='learn';S.view='map';S.sec=secOf(g0(+v+1)-1);S.mapY=null;CEN=true;render();ACT.final(v)},refin:()=>{const g=X.rev;X=null;ACT.final(g)},
   pr:v=>practice(v),mklock:(v,t)=>nope(t,mkMsg()),list:v=>openList(v,'practice'),hearts:()=>openList('wrong',S.tab=='learn'?'learn':'practice'),
